@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cobblemon berry mutation tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#F1EEF6; --surface:#FFFFFF; --ink:#2A1B3D; --muted:#675B78; --line:#D4CBE0;
+  --accent:#5B2A86; --accent-ink:#FFFFFF; --soft:#E7E0F1;
+  --sweet:#D63F8C; --spicy:#D8481F; --dry:#2F6EA8; --sour:#A88700; --bitter:#3F8A4E;
+  --up:#5B2A86; --down:#C2410C; --ready:#2E8B57;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#17111F; --surface:#221A2E; --ink:#EFE9F7; --muted:#A99DBD; --line:#3A2F4A;
+    --accent:#B98CF0; --accent-ink:#17111F; --soft:#2C2239;
+    --sweet:#F27DB5; --spicy:#FF8A5C; --dry:#6DB0EE; --sour:#E0C03A; --bitter:#6FC283;
+    --up:#B98CF0; --down:#FF9A5C; --ready:#5FD08F;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17111F; --surface:#221A2E; --ink:#EFE9F7; --muted:#A99DBD; --line:#3A2F4A;
+  --accent:#B98CF0; --accent-ink:#17111F; --soft:#2C2239;
+  --sweet:#F27DB5; --spicy:#FF8A5C; --dry:#6DB0EE; --sour:#E0C03A; --bitter:#6FC283;
+  --up:#B98CF0; --down:#FF9A5C; --ready:#5FD08F;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{
+  margin:0;min-height:100%;background:var(--bg);color:var(--ink);
+  font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.45;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.top{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
+  background:var(--bg);border-bottom:1px solid var(--line);
+  padding:14px clamp(14px,3vw,32px) 12px;
+}
+.top-row{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between}
+h1{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.05;font-weight:800;letter-spacing:-.02em;font-variation-settings:"opsz" 72}
+.sub{margin:4px 0 0;color:var(--muted);font-size:14px}
+.meters{display:flex;gap:22px;flex-wrap:wrap}
+.meter{min-width:150px}
+.meter-label{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600}
+.meter-label span:last-child{font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:99px;background:var(--soft);margin-top:5px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s ease}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.chip-btn{
+  border:1px solid var(--line);background:var(--surface);border-radius:99px;
+  padding:6px 13px;font-size:14px;cursor:pointer;font-weight:500;
+}
+.chip-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.search{
+  flex:1 1 180px;max-width:280px;border:1px solid var(--line);background:var(--surface);
+  border-radius:99px;padding:6px 14px;font-size:14px;
+}
+.spacer{flex:1}
+.reset{border-color:transparent;background:transparent;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.reset.armed{color:var(--down);font-weight:700}
+
+main{padding:16px clamp(14px,3vw,32px) 48px}
+.howto{
+  display:grid;gap:10px 28px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  margin:0 0 14px;font-size:14px;color:var(--muted);
+}
+.howto p{margin:0}
+.howto strong{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--muted);margin:0 0 12px}
+.legend .k{display:inline-flex;align-items:center;gap:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;background:var(--muted)}
+.dot[data-f="Sweet"]{background:var(--sweet)}
+.dot[data-f="Spicy"]{background:var(--spicy)}
+.dot[data-f="Dry"]{background:var(--dry)}
+.dot[data-f="Sour"]{background:var(--sour)}
+.dot[data-f="Bitter"]{background:var(--bitter)}
+.berry{width:20px;height:20px;flex:none;image-rendering:pixelated;image-rendering:crisp-edges}
+.detail h3 .berry{width:32px;height:32px;vertical-align:-6px;margin-right:8px}
+.key-line{display:inline-block;width:22px;height:0;border-top:3px solid var(--up);vertical-align:middle;margin-right:5px;border-radius:2px}
+.key-line.down{border-color:var(--down)}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+.map-scroll{overflow-x:auto;padding-bottom:10px}
+.map{position:relative;display:grid;grid-template-columns:repeat(5,minmax(178px,1fr));gap:0 52px;min-width:1130px}
+.lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:1}
+.col{position:relative;z-index:2;display:flex;flex-direction:column;gap:6px}
+.col h2{
+  margin:0 0 4px;font-size:15px;font-weight:700;display:flex;justify-content:space-between;gap:8px;
+  border-bottom:2px solid var(--ink);padding-bottom:5px;
+}
+.col h2 small{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
+.col-note{margin:-2px 0 4px;font-size:12px;color:var(--muted)}
+
+.node{
+  display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;min-height:38px;transition:opacity .15s,border-color .15s,background .15s;
+}
+.node .pick{
+  flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:0;background:transparent;
+  text-align:left;cursor:pointer;padding:8px 10px 8px 2px;font-weight:600;font-size:15px;border-radius:0 10px 10px 0;
+}
+.node .pick span.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tick{position:relative;display:flex;align-items:center;justify-content:center;width:40px;align-self:stretch;cursor:pointer;flex:none}
+.tick input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.box{width:20px;height:20px;border:2px solid var(--muted);border-radius:6px;display:block;position:relative;background:var(--surface)}
+.tick input:checked+.box{background:var(--accent);border-color:var(--accent)}
+.tick input:checked+.box::after{
+  content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;
+  border:solid var(--accent-ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);
+}
+.tick input:focus-visible+.box{outline:3px solid var(--accent);outline-offset:2px}
+.node.owned{background:var(--soft);border-color:transparent}
+.node.owned .nm{color:var(--muted)}
+.node.ready{border-color:var(--ready);box-shadow:inset 3px 0 0 var(--ready)}
+.node.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.node.rel-up{border-color:var(--up);box-shadow:0 0 0 2px var(--up)}
+.node.rel-down{border-color:var(--down);box-shadow:0 0 0 2px var(--down)}
+.node.dim{opacity:.28}
+.has-sel .node:not(.sel):not(.rel-up):not(.rel-down){opacity:.55}
+.has-sel .node.dim:not(.sel){opacity:.2}
+
+path.edge{fill:none;stroke-width:2.5;stroke-linecap:round;opacity:.85}
+path.edge.up{stroke:var(--up)}
+path.edge.down{stroke:var(--down);stroke-dasharray:6 5}
+
+.detail{
+  position:sticky;top:calc(env(safe-area-inset-top,0px) + 150px);
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;
+  max-height:calc(100vh - 170px);overflow:auto;
+}
+.detail h3{margin:0;font-size:24px;line-height:1.1;font-weight:800;letter-spacing:-.01em;font-variation-settings:"opsz" 48}
+.detail .meta{margin:4px 0 10px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.detail h4{margin:16px 0 6px;font-size:14px;font-weight:700}
+.detail p{margin:6px 0;font-size:14px}
+.detail .empty{color:var(--muted);font-size:14px}
+.got{
+  width:100%;margin-top:4px;border:2px solid var(--accent);background:transparent;color:var(--accent);
+  border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;
+}
+.got[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.recipe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px;padding:8px;background:var(--bg);border-radius:10px}
+.recipe .plus{color:var(--muted);font-weight:700}
+.recipe .res{margin-left:auto;font-size:12px;color:var(--ready);font-weight:700}
+.link{
+  border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:3px 11px 3px 9px;
+  font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:600;
+}
+.link.have{background:var(--soft);border-color:transparent;color:var(--muted)}
+.link.have::after{content:"\2713";font-size:12px;color:var(--accent)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin:0}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:600}
+.close{display:none}
+.foot{margin-top:26px;font-size:13px;color:var(--muted);max-width:78ch}
+.foot p{margin:6px 0}
+
+@media (max-width:1000px){
+  .layout{grid-template-columns:1fr}
+  .detail{
+    position:fixed;left:0;right:0;bottom:0;top:auto;z-index:25;border-radius:16px 16px 0 0;
+    max-height:52vh;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));
+    box-shadow:0 -8px 30px rgba(0,0,0,.25);
+  }
+  .detail.hidden{display:none}
+  .close{display:inline-flex;position:absolute;right:10px;top:10px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:3px 12px;cursor:pointer;font-size:14px}
+  body.sheet-open main{padding-bottom:56vh}
+}
+@media (max-width:760px){
+  .map{grid-template-columns:1fr;min-width:0;gap:22px}
+  .lines{display:none}
+  .col{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+  .col h2,.col-note{grid-column:1/-1}
+  .meters{gap:14px}
+  .meter{min-width:130px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <div>
+      <h1>berry mutation tracker</h1>
+      <p class="sub">30 natural berries, 40 mutations, 77 recipes. tick a berry when you have it.</p>
+    </div>
+    <div class="meters">
+      <div class="meter"><div class="meter-label"><span>mutations</span><span id="mutCount">0/40</span></div><div class="bar"><i id="mutBar"></i></div></div>
+      <div class="meter"><div class="meter-label"><span>natural</span><span id="natCount">0/30</span></div><div class="bar"><i id="natBar"></i></div></div>
+    </div>
+  </div>
+  <div class="controls">
+    <button class="chip-btn" data-filter="all" aria-pressed="true">all</button>
+    <button class="chip-btn" data-filter="missing" aria-pressed="false">missing</button>
+    <button class="chip-btn" data-filter="ready" aria-pressed="false" id="readyBtn">ready to plant</button>
+    <input class="search" id="q" type="search" placeholder="search a berry" aria-label="search a berry" autocomplete="off">
+    <span class="spacer"></span>
+    <button class="chip-btn reset" id="reset">clear all ticks</button>
+  </div>
+</header>
+
+<main>
+  <section class="howto" aria-label="how mutation works">
+    <p><strong>how it works.</strong> plant the two parent berries on farmland side by side. diagonal does not count.</p>
+    <p><strong>the odds.</strong> each harvest has a 12.5% chance to give the mutated berry instead. surprise mulch raises that chance.</p>
+    <p><strong>reading the map.</strong> columns show how many mutation steps a berry is from the natural ones. tap a berry to see its recipes.</p>
+  </section>
+  <p class="legend">
+    <span class="k"><span class="dot" data-f="Sweet"></span>sweet</span>
+    <span class="k"><span class="dot" data-f="Spicy"></span>spicy</span>
+    <span class="k"><span class="dot" data-f="Dry"></span>dry</span>
+    <span class="k"><span class="dot" data-f="Sour"></span>sour</span>
+    <span class="k"><span class="dot" data-f="Bitter"></span>bitter</span>
+    <span>aprijuice: sweet is speed, spicy is acceleration, dry is skill, sour is stamina, bitter is jump</span>
+  </p>
+  <p class="legend">
+    <span><span class="key-line"></span>made from</span>
+    <span><span class="key-line down"></span>used to make</span>
+    <span class="k"><span class="dot" style="background:var(--ready)"></span>green edge: you have both parents</span>
+  </p>
+
+  <div class="layout" id="layout">
+    <div class="map-scroll"><div class="map" id="map"><svg class="lines" id="lines" aria-hidden="true"></svg></div></div>
+    <aside class="detail" id="detail" aria-live="polite"></aside>
+  </div>
+
+  <section class="foot">
+    <p id="storeNote" hidden>this browser is blocking saved progress, so ticks reset when you close the page.</p>
+    <p>recipes, growth times and mulch come from the official Cobblemon wiki (Berry and Berry Tree pages), and all 77 recipes were cross-checked against a second full list. flavors come from cobblewiki.com. servers can change spawn or mutation rules with datapacks or mods, so check in game if something does not match.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+"use strict";
+var D = {"natural":{"Oran":{"biomes":["All biomes"],"mulch":["Peat","Loamy"],"y":"2-3","flavor":"Spicy"},"Cheri":{"biomes":["Plains"],"mulch":["Loamy"],"y":"2-3","flavor":"Spicy"},"Chesto":{"biomes":["Forest"],"mulch":["Peat"],"y":"2-3","flavor":"Dry"},"Pecha":{"biomes":["Jungle","Swamp"],"mulch":["Humid"],"y":"2-3","flavor":"Sweet"},"Rawst":{"biomes":["Arid"],"mulch":["Sandy"],"y":"2-3","flavor":"Bitter"},"Aspear":{"biomes":["Mountain"],"mulch":["Coarse"],"y":"2-3","flavor":"Sour"},"Persim":{"biomes":["All biomes"],"mulch":["Sandy"],"y":"2-3","flavor":"Spicy"},"Razz":{"biomes":["Forest"],"mulch":["Peat"],"y":"2-3","flavor":"Spicy"},"Bluk":{"biomes":["Mountain","Taiga"],"mulch":["Coarse"],"y":"2-3","flavor":"Dry"},"Nanab":{"biomes":["Jungle","Swamp"],"mulch":["Humid"],"y":"2-3","flavor":"Sweet"},"Wepear":{"biomes":["Plains"],"mulch":["Loamy"],"y":"2-3","flavor":"Bitter"},"Pinap":{"biomes":["Arid"],"mulch":["Sandy"],"y":"2-3","flavor":"Sour"},"Occa":{"biomes":["Jungle","Sandy","Thermal","Volcanic"],"mulch":["Humid","Sandy"],"y":"1-3","flavor":"Spicy"},"Passho":{"biomes":["Coast","Freshwater","Island","Ocean"],"mulch":["Humid","Sandy"],"y":"1-3","flavor":"Dry"},"Wacan":{"biomes":["Grassland","Hills","Sky"],"mulch":["Coarse","Loamy","Sandy"],"y":"1-3","flavor":"Sweet"},"Rindo":{"biomes":["Jungle","Temperate","Lush"],"mulch":["Humid","Loamy","Peat"],"y":"1-3","flavor":"Bitter"},"Yache":{"biomes":["Freezing","Taiga"],"mulch":["Coarse"],"y":"1-3","flavor":"Sour"},"Chople":{"biomes":["Mountain","Bamboo","Taiga"],"mulch":["Coarse"],"y":"1-3","flavor":"Spicy"},"Kebia":{"biomes":["Forest","Mushroom","Spooky","Swamp"],"mulch":["Humid","Peat"],"y":"1-3","flavor":"Dry"},"Shuca":{"biomes":["Arid","Grassland"],"mulch":["Loamy","Sandy"],"y":"1-3","flavor":"Sweet"},"Coba":{"biomes":["Peak","Temperate","Sky"],"mulch":["Loamy","Peat"],"y":"1-3","flavor":"Bitter"},"Payapa":{"biomes":["Desert","Floral","Magical","Savanna","Spooky"],"mulch":["Loamy","Sandy"],"y":"1-3","flavor":"Sour"},"Tanga":{"biomes":["Forest","Jungle","Swamp"],"mulch":["Humid","Peat"],"y":"1-3","flavor":"Spicy"},"Charti":{"biomes":["Dripstone","Mountain","Sandy","Volcanic"],"mulch":["Coarse","Sandy"],"y":"1-3","flavor":"Dry"},"Kasib":{"biomes":["Dripstone","Lush","Spooky","Swamp","Taiga"],"mulch":["Coarse","Humid"],"y":"1-3","flavor":"Sweet"},"Haban":{"biomes":["Jungle","Magical","Mountain","Sky","Volcanic"],"mulch":["Coarse","Humid"],"y":"1-3","flavor":"Bitter"},"Colbur":{"biomes":["Badlands","Spooky","Taiga"],"mulch":["Coarse","Sandy"],"y":"1-3","flavor":"Sour"},"Babiri":{"biomes":["Bamboo","Mountain","Taiga"],"mulch":["Coarse"],"y":"1-3","flavor":"Spicy"},"Chilan":{"biomes":["Temperate","Grassland"],"mulch":["Loamy","Peat"],"y":"1-3","flavor":"Dry"},"Roseli":{"biomes":["Floral","Island","Magical","Mushroom"],"mulch":["Loamy","Peat"],"y":"1-3","flavor":"Sweet"}},"mut":{"Figy":["Loamy","2-3","60","20","Spicy"],"Touga":["Peat","1-3","60","20","Spicy"],"Spelon":["Sandy","1-2","80","20","Spicy"],"Tamato":["Loamy","1-2","100","25","Spicy"],"Lansat":["Coarse","1","80","23","Spicy"],"Salac":["Sandy","1","80","23","Sweet"],"Wiki":["Sandy","2-3","60","20","Dry"],"Cornn":["Loamy","1-3","60","20","Dry"],"Pamtre":["Humid","1-2","80","20","Dry"],"Kelpsy":["Coarse","1-2","100","25","Dry"],"Micle":["Loamy","1","80","20","Dry"],"Liechi":["Humid","1","80","23","Spicy"],"Mago":["Peat","2-3","60","20","Sweet"],"Magost":["Humid","1-3","60","20","Sweet"],"Watmel":["Humid","1-2","80","20","Sweet"],"Qualot":["Humid","1-2","100","25","Spicy"],"Custap":["Peat","1","80","20","Sweet"],"Ganlon":["Loamy","1","80","23","Dry"],"Aguav":["Humid","2-3","60","20","Bitter"],"Rabuta":["Sandy","1-3","60","20","Bitter"],"Durin":["Peat","1-2","80","20","Bitter"],"Hondew":["Sandy","1-2","100","25","Spicy"],"Jaboca":["Loamy","1","80","20","Bitter"],"Petaya":["Sandy","1","80","23","Spicy"],"Iapapa":["Sandy","2-3","60","20","Sour"],"Nomel":["Coarse","1-3","60","20","Sour"],"Belue":["Coarse","1-2","80","20","Sour"],"Grepa":["Peat","1-2","100","25","Dry"],"Rowap":["Coarse","1","80","20","Sour"],"Apicot":["Coarse","1","80","23","Dry"],"Lum":["Humid","1-2","80","22","Spicy"],"Leppa":["Loamy","1-2","80","22","Spicy"],"Sitrus":["Coarse","1-3","80","22","Dry"],"Hopo":["Coarse","1-2","120","25","Spicy"],"Enigma":["Peat","1","80","20","Spicy"],"Maranga":["Humid","1-2","80","20","Sweet"],"Kee":["Peat","1-2","80","20","Spicy"],"Pomeg":["Peat","1-2","100","25","Spicy"],"Starf":["Loamy","1","80","21.5","Spicy"],"Eggant":["Humid","1-3","60","20","Spicy"]},"rec":[["Persim","Rawst","Aguav"],["Belue","Grepa","Apicot"],["Nomel","Payapa","Belue"],["Bluk","Wiki","Cornn"],["Chilan","Watmel","Custap"],["Babiri","Rabuta","Durin"],["Aguav","Leppa","Eggant"],["Figy","Leppa","Eggant"],["Iapapa","Leppa","Eggant"],["Leppa","Mago","Eggant"],["Leppa","Wiki","Eggant"],["Hopo","Babiri","Enigma"],["Hopo","Charti","Enigma"],["Hopo","Chilan","Enigma"],["Hopo","Chople","Enigma"],["Hopo","Coba","Enigma"],["Hopo","Colbur","Enigma"],["Hopo","Haban","Enigma"],["Hopo","Kasib","Enigma"],["Hopo","Kebia","Enigma"],["Hopo","Occa","Enigma"],["Hopo","Passho","Enigma"],["Hopo","Payapa","Enigma"],["Hopo","Rindo","Enigma"],["Hopo","Roseli","Enigma"],["Hopo","Shuca","Enigma"],["Hopo","Tanga","Enigma"],["Hopo","Wacan","Enigma"],["Hopo","Yache","Enigma"],["Cheri","Persim","Figy"],["Qualot","Watmel","Ganlon"],["Nomel","Yache","Grepa"],["Rabuta","Shuca","Hondew"],["Leppa","Lum","Hopo"],["Aspear","Persim","Iapapa"],["Charti","Durin","Jaboca"],["Enigma","Kasib","Kee"],["Cornn","Rindo","Kelpsy"],["Chople","Spelon","Lansat"],["Oran","Bluk","Leppa"],["Oran","Nanab","Leppa"],["Oran","Pinap","Leppa"],["Oran","Razz","Leppa"],["Oran","Wepear","Leppa"],["Kelpsy","Pamtre","Liechi"],["Oran","Aspear","Lum"],["Oran","Cheri","Lum"],["Oran","Chesto","Lum"],["Oran","Pecha","Lum"],["Oran","Rawst","Lum"],["Pecha","Persim","Mago"],["Mago","Nanab","Magost"],["Enigma","Wacan","Maranga"],["Kebia","Pamtre","Micle"],["Iapapa","Pinap","Nomel"],["Cornn","Passho","Pamtre"],["Durin","Hondew","Petaya"],["Haban","Sitrus","Pomeg"],["Magost","Roseli","Qualot"],["Aguav","Wepear","Rabuta"],["Belue","Coba","Rowap"],["Spelon","Tamato","Salac"],["Lum","Aguav","Sitrus"],["Lum","Figy","Sitrus"],["Lum","Iapapa","Sitrus"],["Lum","Mago","Sitrus"],["Lum","Wiki","Sitrus"],["Colbur","Touga","Spelon"],["Pomeg","Grepa","Starf"],["Pomeg","Hondew","Starf"],["Pomeg","Kelpsy","Starf"],["Pomeg","Qualot","Starf"],["Pomeg","Tamato","Starf"],["Occa","Touga","Tamato"],["Figy","Razz","Touga"],["Magost","Tanga","Watmel"],["Chesto","Persim","Wiki"]],"tier":{"Oran":0,"Cheri":0,"Chesto":0,"Pecha":0,"Rawst":0,"Aspear":0,"Persim":0,"Razz":0,"Bluk":0,"Nanab":0,"Wepear":0,"Pinap":0,"Occa":0,"Passho":0,"Wacan":0,"Rindo":0,"Yache":0,"Chople":0,"Kebia":0,"Shuca":0,"Coba":0,"Payapa":0,"Tanga":0,"Charti":0,"Kasib":0,"Haban":0,"Colbur":0,"Babiri":0,"Chilan":0,"Roseli":0,"Aguav":1,"Figy":1,"Iapapa":1,"Leppa":1,"Lum":1,"Mago":1,"Magost":2,"Nomel":2,"Qualot":3,"Rabuta":2,"Sitrus":2,"Touga":2,"Watmel":3,"Wiki":1,"Belue":3,"Cornn":2,"Custap":4,"Durin":3,"Eggant":2,"Ganlon":4,"Grepa":3,"Hondew":3,"Hopo":2,"Jaboca":4,"Kelpsy":3,"Pamtre":3,"Petaya":4,"Pomeg":3,"Rowap":4,"Spelon":3,"Starf":4,"Tamato":3,"Apicot":4,"Enigma":3,"Kee":4,"Lansat":4,"Liechi":4,"Maranga":4,"Micle":4,"Salac":4}};
+var KEY = "cobblemon-berry-tracker-v1";
+var TIER_LABEL = ["natural berries","1 step","2 steps","3 steps","4 steps"];
+var TIER_NOTE = ["found growing in the world","made from natural berries only","needs a 1 step berry","needs a 2 or 3 step berry","needs a 3 step berry"];
+
+function sprite(n){
+  return "<img class='berry' src='berries/"+n.toLowerCase()+".png' alt='' width='16' height='16' loading='lazy' onerror='this.style.visibility=\"hidden\"'>";
+}
+
+var berries = {};
+Object.keys(D.natural).forEach(function(n){
+  var v = D.natural[n];
+  berries[n] = {name:n, kind:"natural", tier:0, flavor:v.flavor, biomes:v.biomes, mulch:v.mulch, y:v.y};
+});
+Object.keys(D.mut).forEach(function(n){
+  var v = D.mut[n];
+  berries[n] = {name:n, kind:"mutated", tier:D.tier[n], mulch:[v[0]], y:v[1], mature:v[2], repl:v[3], flavor:v[4]};
+});
+var recipesFor = {}, usedIn = {};
+D.rec.forEach(function(r){
+  var a=r[0], b=r[1], res=r[2];
+  (recipesFor[res] = recipesFor[res] || []).push([a,b]);
+  (usedIn[a] = usedIn[a] || []).push(res);
+  (usedIn[b] = usedIn[b] || []).push(res);
+});
+Object.keys(usedIn).forEach(function(k){
+  usedIn[k] = usedIn[k].filter(function(v,i,s){return s.indexOf(v)===i}).sort();
+});
+
+var storageOK = true;
+function load(){
+  try{
+    var s = localStorage.getItem(KEY);
+    if(!s) return {};
+    var a = JSON.parse(s), o = {};
+    a.forEach(function(n){ if(berries[n]) o[n] = true; });
+    return o;
+  }catch(e){ storageOK = false; return {}; }
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(Object.keys(owned))); }
+  catch(e){ storageOK = false; document.getElementById("storeNote").hidden = false; }
+}
+var owned = load();
+if(!storageOK) document.getElementById("storeNote").hidden = false;
+
+var state = {sel:null, filter:"all", q:""};
+var $ = function(id){ return document.getElementById(id); };
+var map = $("map"), svg = $("lines"), detail = $("detail");
+var nodeEls = {};
+
+var tiers = [[],[],[],[],[]];
+Object.keys(berries).forEach(function(n){ tiers[berries[n].tier].push(n); });
+tiers.forEach(function(t){ t.sort(); });
+
+function buildColumns(){
+  tiers.forEach(function(names, t){
+    var col = document.createElement("section");
+    col.className = "col";
+    col.setAttribute("aria-label", TIER_LABEL[t]);
+    var h = document.createElement("h2");
+    h.innerHTML = "<span>"+TIER_LABEL[t]+"</span><small data-tier-count='"+t+"'></small>";
+    col.appendChild(h);
+    var note = document.createElement("p");
+    note.className = "col-note";
+    note.textContent = TIER_NOTE[t];
+    col.appendChild(note);
+    names.forEach(function(n){
+      var b = berries[n];
+      var el = document.createElement("div");
+      el.className = "node";
+      el.innerHTML =
+        "<label class='tick'><input type='checkbox' aria-label='have "+n+" berry'><span class='box'></span></label>"+
+        "<button class='pick' type='button'>"+sprite(n)+"<span class='nm'>"+n+"</span></button>";
+      el.querySelector("input").addEventListener("change", function(e){ setOwned(n, e.target.checked); });
+      el.querySelector(".pick").addEventListener("click", function(){ select(n === state.sel ? null : n); });
+      col.appendChild(el);
+      nodeEls[n] = el;
+    });
+    map.appendChild(col);
+  });
+}
+
+function parentsOf(n){
+  var set = {};
+  (recipesFor[n] || []).forEach(function(r){ set[r[0]] = true; set[r[1]] = true; });
+  return set;
+}
+function isReady(n){
+  if(berries[n].kind !== "mutated" || owned[n]) return false;
+  return (recipesFor[n] || []).some(function(r){ return owned[r[0]] && owned[r[1]]; });
+}
+function setOwned(n, v){
+  if(v) owned[n] = true; else delete owned[n];
+  save(); update();
+}
+
+function update(){
+  var up = {}, down = {};
+  if(state.sel){
+    up = parentsOf(state.sel);
+    (usedIn[state.sel] || []).forEach(function(c){ down[c] = true; });
+  }
+  var q = state.q.trim().toLowerCase();
+  var readyCount = 0;
+  Object.keys(berries).forEach(function(n){
+    var el = nodeEls[n];
+    var ready = isReady(n);
+    if(ready) readyCount++;
+    var dim = false;
+    if(q && n.toLowerCase().indexOf(q) === -1) dim = true;
+    if(state.filter === "missing" && owned[n]) dim = true;
+    if(state.filter === "ready" && !ready) dim = true;
+    el.classList.toggle("owned", !!owned[n]);
+    el.classList.toggle("ready", ready);
+    el.classList.toggle("sel", state.sel === n);
+    el.classList.toggle("rel-up", !!up[n]);
+    el.classList.toggle("rel-down", !!down[n]);
+    el.classList.toggle("dim", dim);
+    el.querySelector("input").checked = !!owned[n];
+  });
+  map.classList.toggle("has-sel", !!state.sel);
+  var mutOwned = 0, natOwned = 0;
+  Object.keys(owned).forEach(function(n){ if(berries[n].kind === "mutated") mutOwned++; else natOwned++; });
+  $("mutCount").textContent = mutOwned + "/40";
+  $("natCount").textContent = natOwned + "/30";
+  $("mutBar").style.width = (mutOwned/40*100) + "%";
+  $("natBar").style.width = (natOwned/30*100) + "%";
+  $("readyBtn").textContent = "ready to plant (" + readyCount + ")";
+  tiers.forEach(function(names, t){
+    var c = names.filter(function(n){ return owned[n]; }).length;
+    var el = document.querySelector("[data-tier-count='"+t+"']");
+    if(el) el.textContent = c + "/" + names.length;
+  });
+  renderDetail();
+  drawLines();
+}
+
+function select(n){
+  state.sel = n;
+  update();
+}
+
+function chip(n){
+  return "<button type='button' class='link"+(owned[n] ? " have" : "")+"' data-go='"+n+"'>"+sprite(n)+n+"</button>";
+}
+function renderDetail(){
+  var n = state.sel;
+  document.body.classList.toggle("sheet-open", !!n);
+  detail.classList.toggle("hidden", !n);
+  if(!n){
+    detail.innerHTML = "<p class='empty'>tap a berry to see how to get it, what it makes, and where to grow it.</p>";
+    return;
+  }
+  var b = berries[n];
+  var h = "<button type='button' class='close' id='closeSheet'>close</button>";
+  h += "<h3>"+sprite(n)+n+" Berry</h3>";
+  h += "<div class='meta'><span class='dot' data-f='"+b.flavor+"'></span>"+b.flavor.toLowerCase()+" &middot; "+(b.kind === "natural" ? "grows naturally" : (b.tier === 1 ? "1 step from natural" : b.tier+" steps from natural"))+"</div>";
+  h += "<button type='button' class='got' id='gotBtn' aria-pressed='"+(!!owned[n])+"'>"+(owned[n] ? "got it" : "mark as got")+"</button>";
+  if(b.kind === "mutated"){
+    var rs = recipesFor[n];
+    h += "<h4>"+(rs.length === 1 ? "recipe" : rs.length+" recipes, any one works")+"</h4>";
+    rs.forEach(function(r){
+      var ok = owned[r[0]] && owned[r[1]];
+      h += "<div class='recipe'>"+chip(r[0])+"<span class='plus'>+</span>"+chip(r[1])+(ok ? "<span class='res'>ready</span>" : "")+"</div>";
+    });
+    h += "<p>plant both next to each other, then harvest. mutated berries show up instead of the usual ones.</p>";
+    h += "<h4>growing it</h4><dl class='facts'>"+
+      "<dt>preferred mulch</dt><dd>"+b.mulch.join(", ")+"</dd>"+
+      "<dt>yield</dt><dd>"+b.y+" (+0-1 bonus with preferred mulch)</dd>"+
+      "<dt>fully mature</dt><dd>"+b.mature+" min</dd>"+
+      "<dt>replenishes</dt><dd>every "+b.repl+" min</dd></dl>";
+  }else{
+    h += "<h4>where to find it</h4><dl class='facts'>"+
+      "<dt>biomes</dt><dd>"+b.biomes.join(", ")+"</dd>"+
+      "<dt>preferred mulch</dt><dd>"+b.mulch.join(", ")+"</dd>"+
+      "<dt>yield</dt><dd>"+b.y+" (+0-1 bonus with preferred mulch)</dd></dl>";
+  }
+  var used = usedIn[n] || [];
+  if(used.length){
+    h += "<h4>used to make ("+used.length+")</h4><div>"+used.map(chip).join(" ")+"</div>";
+  }else{
+    h += "<h4>used to make</h4><p class='empty'>nothing. it is only an end of the line.</p>";
+  }
+  detail.innerHTML = h;
+  detail.querySelector("#gotBtn").addEventListener("click", function(){ setOwned(n, !owned[n]); });
+  var cl = detail.querySelector("#closeSheet");
+  if(cl) cl.addEventListener("click", function(){ select(null); });
+  Array.prototype.forEach.call(detail.querySelectorAll("[data-go]"), function(btn){
+    btn.addEventListener("click", function(){ select(btn.getAttribute("data-go")); });
+  });
+}
+
+function drawLines(){
+  var w = map.scrollWidth, h = map.scrollHeight;
+  svg.setAttribute("width", w);
+  svg.setAttribute("height", h);
+  svg.setAttribute("viewBox", "0 0 "+w+" "+h);
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  if(!state.sel || window.matchMedia("(max-width:760px)").matches) return;
+  var mr = map.getBoundingClientRect();
+  function pt(name, side){
+    var el = nodeEls[name]; if(!el) return null;
+    var r = el.getBoundingClientRect();
+    return {x:(side === "r" ? r.right : r.left) - mr.left, y:r.top - mr.top + r.height/2};
+  }
+  function edge(from, to, cls, ready){
+    var a = pt(from,"r"), b = pt(to,"l"); if(!a || !b) return;
+    var dx = Math.max(30, Math.abs(b.x - a.x) * 0.5);
+    var p = document.createElementNS("http://www.w3.org/2000/svg","path");
+    p.setAttribute("d","M"+a.x+","+a.y+" C"+(a.x+dx)+","+a.y+" "+(b.x-dx)+","+b.y+" "+b.x+","+b.y);
+    p.setAttribute("class","edge "+cls);
+    if(ready) p.style.stroke = "var(--ready)";
+    svg.appendChild(p);
+  }
+  var upEdges = {};
+  (recipesFor[state.sel] || []).forEach(function(r){
+    var ok = !!(owned[r[0]] && owned[r[1]]);
+    upEdges[r[0]] = upEdges[r[0]] || ok;
+    upEdges[r[1]] = upEdges[r[1]] || ok;
+  });
+  Object.keys(upEdges).forEach(function(p){ edge(p, state.sel, "up", upEdges[p]); });
+  (usedIn[state.sel] || []).forEach(function(c){ edge(state.sel, c, "down", false); });
+}
+
+buildColumns();
+Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"), function(btn){
+  btn.addEventListener("click", function(){
+    state.filter = btn.getAttribute("data-filter");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"), function(o){
+      o.setAttribute("aria-pressed", o === btn ? "true" : "false");
+    });
+    update();
+  });
+});
+$("q").addEventListener("input", function(e){ state.q = e.target.value; update(); });
+var armed = null;
+$("reset").addEventListener("click", function(){
+  var btn = $("reset");
+  if(!armed){
+    btn.textContent = "tap again to clear everything";
+    btn.classList.add("armed");
+    armed = setTimeout(function(){ armed = null; btn.textContent = "clear all ticks"; btn.classList.remove("armed"); }, 3500);
+    return;
+  }
+  clearTimeout(armed); armed = null;
+  btn.textContent = "clear all ticks"; btn.classList.remove("armed");
+  owned = {}; save(); update();
+});
+document.addEventListener("keydown", function(e){ if(e.key === "Escape" && state.sel) select(null); });
+window.addEventListener("resize", drawLines);
+if(window.ResizeObserver) new ResizeObserver(drawLines).observe(map);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(drawLines);
+update();
+})();
+</script>
+</body>
+</html>
