@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cobblemon aprijuice guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#F1EEF6; --surface:#FFFFFF; --ink:#2A1B3D; --muted:#675B78; --line:#D4CBE0;
+  --accent:#5B2A86; --accent-ink:#FFFFFF; --soft:#E7E0F1;
+  --sweet:#D63F8C; --spicy:#D8481F; --dry:#2F6EA8; --sour:#A88700; --bitter:#3F8A4E;
+  --up:#2E8B57; --down:#C2410C;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#17111F; --surface:#221A2E; --ink:#EFE9F7; --muted:#A99DBD; --line:#3A2F4A;
+    --accent:#B98CF0; --accent-ink:#17111F; --soft:#2C2239;
+    --sweet:#F27DB5; --spicy:#FF8A5C; --dry:#6DB0EE; --sour:#E0C03A; --bitter:#6FC283;
+    --up:#5FD08F; --down:#FF9A5C;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17111F; --surface:#221A2E; --ink:#EFE9F7; --muted:#A99DBD; --line:#3A2F4A;
+  --accent:#B98CF0; --accent-ink:#17111F; --soft:#2C2239;
+  --sweet:#F27DB5; --spicy:#FF8A5C; --dry:#6DB0EE; --sour:#E0C03A; --bitter:#6FC283;
+  --up:#5FD08F; --down:#FF9A5C;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:120px;height:100%;scroll-behavior:smooth}
+body{
+  margin:0;min-height:100%;background:var(--bg);color:var(--ink);
+  font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.45;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+img.px{image-rendering:pixelated;image-rendering:crisp-edges;flex:none}
+
+.top{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
+  background:var(--bg);border-bottom:1px solid var(--line);
+  padding:14px clamp(14px,3vw,32px) 12px;
+}
+.top-row{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-end;justify-content:space-between}
+h1{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.05;font-weight:800;letter-spacing:-.02em;font-variation-settings:"opsz" 72;display:flex;align-items:center;gap:10px}
+h1 img{width:40px;height:40px}
+.sub{margin:4px 0 0;color:var(--muted);font-size:14px}
+.back{font-size:14px;font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{
+  border:1px solid var(--line);background:var(--surface);border-radius:99px;
+  padding:5px 12px;font-size:14px;cursor:pointer;font-weight:500;text-decoration:none;color:var(--ink);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+main{padding:20px clamp(14px,3vw,32px) 56px;max-width:1280px;margin:0 auto}
+section.block{margin:0 0 44px}
+h2{margin:0 0 4px;font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.01em;font-variation-settings:"opsz" 48}
+.lede{margin:0 0 16px;color:var(--muted);max-width:75ch}
+h3{margin:0 0 8px;font-size:17px;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.card p{margin:6px 0;font-size:15px}
+.card ul{margin:6px 0;padding-left:20px;font-size:15px}
+.card li{margin:3px 0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* flavour tags */
+.fl{font-weight:700}
+.fl.sweet{color:var(--sweet)} .fl.spicy{color:var(--spicy)} .fl.dry{color:var(--dry)} .fl.sour{color:var(--sour)} .fl.bitter{color:var(--bitter)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.dot.sweet{background:var(--sweet)} .dot.spicy{background:var(--spicy)} .dot.dry{background:var(--dry)} .dot.sour{background:var(--sour)} .dot.bitter{background:var(--bitter)}
+.pos{color:var(--up);font-weight:700} .neg{color:var(--down);font-weight:700} .zero{color:var(--muted)}
+
+/* juice sprite stack */
+.juice{position:relative;display:inline-block;flex:none}
+.juice img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:16px;align-items:start}
+.label{font-size:13px;font-weight:700;color:var(--muted);text-transform:lowercase;margin:0 0 6px;display:block}
+.apri-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.apri{
+  display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--line);background:var(--bg);
+  border-radius:12px;padding:6px 8px 4px;cursor:pointer;font-size:12px;font-weight:600;min-width:62px;
+}
+.apri img{width:32px;height:32px}
+.apri[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}
+.pot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.slot{
+  width:58px;height:58px;border:2px dashed var(--line);border-radius:12px;background:var(--bg);
+  display:grid;place-items:center;cursor:pointer;position:relative;padding:0;
+}
+.slot img{width:36px;height:36px}
+.slot.fixed{border-style:solid;cursor:default}
+.slot.filled{border-style:solid;border-color:var(--accent)}
+.slot .x{position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:12px;line-height:18px;text-align:center;font-weight:700}
+.slot .empty-plus{color:var(--muted);font-size:22px;font-weight:300}
+.pot .plus{color:var(--muted);font-weight:700}
+.pot .sep{width:1px;height:40px;background:var(--line);margin:0 4px}
+.picker-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.search{
+  flex:1 1 160px;max-width:260px;border:1px solid var(--line);background:var(--bg);
+  border-radius:99px;padding:5px 13px;font-size:14px;
+}
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:5px;max-height:330px;overflow:auto;padding:2px}
+.pb{
+  display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:9px;
+  padding:4px 6px;cursor:pointer;text-align:left;font-size:13px;font-weight:600;min-width:0;
+}
+.pb:hover{border-color:var(--accent)}
+.pb img{width:22px;height:22px}
+.pb .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini{display:flex;align-items:flex-end;gap:1px;height:16px;flex:none}
+.mini i{display:block;width:3px;border-radius:1px;min-height:1px}
+.mini i.sweet{background:var(--sweet)} .mini i.spicy{background:var(--spicy)} .mini i.dry{background:var(--dry)} .mini i.sour{background:var(--sour)} .mini i.bitter{background:var(--bitter)}
+.pb.have{box-shadow:inset 3px 0 0 var(--up)}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+
+.result-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.result-head .juice{width:64px;height:64px}
+.result-name{font-size:21px;font-weight:800;line-height:1.1}
+.qpill{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--soft);margin-top:4px}
+.stat{display:grid;grid-template-columns:96px 1fr 34px;gap:4px 10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.stat .sn{font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+.stat .num{text-align:right;font-variant-numeric:tabular-nums;font-size:17px}
+.track{position:relative;height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.track .z{position:absolute;top:-2px;bottom:-2px;left:20%;width:2px;background:var(--muted);opacity:.6}
+.track .f{position:absolute;top:0;bottom:0;border-radius:99px}
+.stat .why{grid-column:1/-1;font-size:12.5px;color:var(--muted)}
+.result-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+
+/* best recipes */
+.best-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));margin-bottom:22px}
+.rec{display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px}
+.rec:hover{border-color:var(--accent)}
+.rec .top-line{display:flex;align-items:center;gap:10px}
+.rec .juice{width:40px;height:40px}
+.rec .title{font-weight:800;font-size:15px;line-height:1.15}
+.ings{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.ings img{width:24px;height:24px}
+.ings .nm{font-size:12.5px;color:var(--muted)}
+.gains{font-size:13px;display:flex;flex-wrap:wrap;gap:2px 10px}
+.finder{display:grid;gap:12px}
+.finder-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.finder-row .label{margin:0 6px 0 0}
+.results{display:grid;gap:6px}
+.rrow{
+  display:grid;grid-template-columns:34px minmax(140px,1.2fr) minmax(170px,1.6fr) minmax(150px,1.4fr) auto;gap:10px;align-items:center;
+  border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:7px 10px;
+}
+.rrow .juice{width:32px;height:32px}
+.rrow .rn{font-weight:700;font-size:14px;line-height:1.2}
+.rrow button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:4px 11px;font-size:13px;cursor:pointer;font-weight:600}
+.rrow button:hover{border-color:var(--accent)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--surface);position:sticky;top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+th button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+th[aria-sort] button::after{content:"\2193";font-size:11px}
+th[aria-sort="ascending"] button::after{content:"\2191"}
+td .cell{display:flex;align-items:center;gap:8px}
+td img{width:22px;height:22px}
+td.v0{color:var(--muted);opacity:.55}
+td.hi{font-weight:800}
+.mini-tbl td,.mini-tbl th{padding:6px 10px}
+.ladder{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.ladder span{flex:1 1 60px;background:var(--soft);border-radius:8px;padding:6px 8px;text-align:center;font-size:13px}
+.ladder b{display:block;font-size:17px}
+
+
+.foot{margin-top:26px;font-size:13px;color:var(--muted);max-width:85ch}
+.foot p{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.toast.show{opacity:1}
+
+@media (max-width:900px){
+  .calc{grid-template-columns:minmax(0,1fr)}
+  .rrow{grid-template-columns:34px minmax(0,1fr);}
+  .stat{grid-template-columns:96px minmax(0,1fr) 34px}
+  .rrow > :nth-child(n+3){grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <div>
+      <h1><img class="px" src="img/juice_pink.png" alt="">aprijuice</h1>
+      <p class="sub">everything about cooking aprijuice and using it to boost your Cobblemon mounts.</p>
+    </div>
+    <a class="back" href="../">berry mutation tracker &rarr;</a>
+  </div>
+  <nav class="nav" aria-label="sections">
+    <a class="chip" href="#make">calculator</a>
+    <a class="chip" href="#best">best recipes</a>
+    <a class="chip" href="#rules">how it works</a>
+    <a class="chip" href="#stats">riding stats</a>
+    <a class="chip" href="#berries">berry flavours</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="block" id="make" aria-labelledby="make-h">
+  <h2 id="make-h">calculator</h2>
+  <p class="lede">pick an apricorn and up to three berries, the same as in the campfire pot. the result updates as you go.</p>
+  <div class="calc">
+    <div class="card">
+      <span class="label">apricorn</span>
+      <div class="apri-row" id="apriRow"></div>
+      <span class="label">campfire pot</span>
+      <div class="pot" id="pot"></div>
+      <span class="label">berries</span>
+      <div class="picker-tools">
+        <input class="search" id="q" type="search" placeholder="search a berry or flavour" aria-label="search a berry or flavour" autocomplete="off">
+        <button class="chip" id="ownedOnlyPick" aria-pressed="false" type="button">only ones I have</button>
+      </div>
+      <div class="picker" id="picker"></div>
+      <p class="hint" id="pickHint">tap a berry to drop it in the next empty slot. tap a slot to empty it.</p>
+    </div>
+    <div class="card" id="result" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="block" id="best" aria-labelledby="best-h">
+  <h2 id="best-h">best recipes</h2>
+  <p class="lede">the top recipe for each stat with no stat going down, worked out by trying every apricorn with every mix of berries. when recipes tie, the one with easier berries wins. tap one to load it into the calculator.</p>
+  <div class="best-grid" id="bestGrid"></div>
+
+  <div class="card finder">
+    <h3>find your own</h3>
+    <div class="finder-row"><span class="label">I want</span><span id="wantRow" class="finder-row"></span></div>
+    <div class="finder-row">
+      <span class="label">berries</span>
+      <button class="chip" type="button" data-tier="4" aria-pressed="true">any</button>
+      <button class="chip" type="button" data-tier="2" aria-pressed="false">up to 2 mutation steps</button>
+      <button class="chip" type="button" data-tier="0" aria-pressed="false">natural only</button>
+      <button class="chip" type="button" id="ownedOnlyFind" aria-pressed="false">only ones I have</button>
+    </div>
+    <div class="finder-row">
+      <span class="label">rules</span>
+      <button class="chip" type="button" id="noDrops" aria-pressed="true">no stat goes down</button>
+    </div>
+    <div class="results" id="results"></div>
+  </div>
+</section>
+
+<section class="block" id="rules" aria-labelledby="rules-h">
+  <h2 id="rules-h">how it works</h2>
+  <p class="lede">aprijuice gives ride stat points. the apricorn sets a fixed bonus, and the berries add more based on their flavour.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>the recipe</h3>
+      <p>cook it in a campfire pot sitting on a lit campfire. every aprijuice needs:</p>
+      <ul>
+        <li>1 apricorn (its colour picks the juice)</li>
+        <li>1 pep-up flower</li>
+        <li>1 energy root</li>
+        <li>up to 3 berries in the seasoning slots (optional)</li>
+      </ul>
+      <p>the order doesn't matter. one cook makes one juice, and juices stack to 16. only berries count as seasoning for aprijuice.</p>
+    </div>
+    <div class="card">
+      <h3>flavour becomes a stat</h3>
+      <table class="mini-tbl"><tbody id="flavMap"></tbody></table>
+      <p class="small muted">each berry has some of every flavour, often 0. a berry with spicy and dry boosts both acceleration and skill.</p>
+    </div>
+    <div class="card">
+      <h3>flavour points</h3>
+      <p>add up each flavour across all three berries, then check the total against this ladder. you only get the highest step you reach, not every step.</p>
+      <div class="ladder" id="ladder"></div>
+      <p class="small muted">so 104 spicy is still +5. going past 105 does nothing, so +6 from berries is the most any one stat can get.</p>
+    </div>
+    <div class="card">
+      <h3>apricorn colour</h3>
+      <table class="mini-tbl"><tbody id="apriTbl"></tbody></table>
+      <p class="small muted">this is added after the berries. berry points can cancel out a minus, so +1 skill from berries undoes yellow's -1 skill.</p>
+    </div>
+    <div class="card">
+      <h3>quality</h3>
+      <p>add up all five stat changes on the juice (minuses count against it). that total picks the name and look. it doesn't change the stats.</p>
+      <table class="mini-tbl"><tbody id="qualTbl"></tbody></table>
+    </div>
+    <div class="card">
+      <h3>worked example</h3>
+      <p>red apricorn with 2 enigma and 1 kee:</p>
+      <ul>
+        <li><span class="fl spicy">spicy</span> 40 + 40 + 30 = 110, so +6. red adds +2. <b>acceleration +8</b></li>
+        <li><span class="fl dry">dry</span> 10 + 10 + 30 = 50, so <b>skill +3</b></li>
+        <li><span class="fl sour">sour</span> 0 + 0 + 10 = 10, no points. red takes 1. <b>stamina -1</b></li>
+        <li><span class="fl sweet">sweet</span> 10, <span class="fl bitter">bitter</span> 10, no points</li>
+      </ul>
+      <p>8 + 3 - 1 = 10 total, so it's a delicious red aprijuice. <a href="#c=red&amp;b=enigma,enigma,kee" data-load="red|enigma,enigma,kee">load it</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="stats" aria-labelledby="stats-h">
+  <h2 id="stats-h">riding stats</h2>
+  <p class="lede">ride stats aren't battle stats. each species has its own range for each ride style (land, water and air), and a mount that can do more than one style has a separate set for each.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>stat</th><th>flavour</th><th>what it does</th></tr></thead>
+      <tbody>
+        <tr><td><b>speed</b></td><td><span class="fl sweet">sweet</span></td><td style="white-space:normal">top speed.</td></tr>
+        <tr><td><b>acceleration</b></td><td><span class="fl spicy">spicy</span></td><td style="white-space:normal">how fast it gets up to top speed.</td></tr>
+        <tr><td><b>skill</b></td><td><span class="fl dry">dry</span></td><td style="white-space:normal">how sharply it turns. hover mounts use it for slowing down instead.</td></tr>
+        <tr><td><b>stamina</b></td><td><span class="fl sour">sour</span></td><td style="white-space:normal">how long the special move lasts: sprint time on land, oxygen for submarine mounts, flight time for bird and jet mounts, max height for hover and rocket mounts.</td></tr>
+        <tr><td><b>jump</b></td><td><span class="fl bitter">bitter</span></td><td style="white-space:normal">jump height on land. for submarine and dolphin mounts it's how fast they dive and surface (dolphins jump with it too). for birds it's gliding, for jets the speed needed to take off, for hover mounts the height before stamina drains, and for rockets climb speed.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="block" id="berries" aria-labelledby="berries-h">
+  <h2 id="berries-h">berry flavours</h2>
+  <p class="lede">every berry's flavour values, straight from Cobblemon's data files. tap a column to sort by it, and tap a berry to add it to the calculator.</p>
+  <div class="picker-tools">
+    <input class="search" id="tq" type="search" placeholder="search a berry" aria-label="search the berry table" autocomplete="off">
+    <button class="chip" id="ownedOnlyTbl" aria-pressed="false" type="button">only ones I have</button>
+  </div>
+  <div class="tbl-wrap">
+    <table id="btable">
+      <thead><tr id="bthead"></tr></thead>
+      <tbody id="btbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="foot">
+  <p id="ownedNote"></p>
+  <p>numbers come straight from Cobblemon's own data files: apricorn effects, the flavour ladder and quality cutoffs (mechanics/aprijuices.json), each berry's flavours (berries/*.json), and the recipe (campfire_pot/*_aprijuice.json). ride stat descriptions come from the official Cobblemon wiki. sprites are Cobblemon's own textures. servers can change any of this with datapacks, so trust the in-game tooltip if something doesn't match.</p>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+
+// stat order everywhere: speed, acceleration, skill, stamina, jump
+var STATS = [
+  {name:"speed", fl:"sweet"},
+  {name:"acceleration", fl:"spicy"},
+  {name:"skill", fl:"dry"},
+  {name:"stamina", fl:"sour"},
+  {name:"jump", fl:"bitter"}
+];
+var SHORT = ["speed","accel","skill","stamina","jump"];
+var LADDER = [15,35,45,55,75,105];
+var COLOURS = ["red","blue","pink","yellow","green","black","white"];
+var APRI = {
+  red:[0,2,0,-1,0], blue:[0,0,2,0,-1], pink:[2,-1,0,0,0], yellow:[0,0,-1,2,0],
+  green:[-1,0,0,0,2], black:[0,0,0,0,0], white:[-2,-2,-2,-2,-2]
+};
+
+// from Cobblemon data: [SPICY, DRY, SWEET, BITTER, SOUR]
+var RAW = {"aguav":[0,0,0,15,0],"apicot":[10,30,0,0,30],"aspear":[0,0,0,0,10],"babiri":[25,10,0,0,0],"belue":[10,0,0,0,30],"bluk":[0,10,5,0,0],"charti":[10,20,0,0,0],"cheri":[10,0,0,0,0],"chesto":[0,10,0,0,0],"chilan":[0,25,10,0,0],"chople":[15,0,0,10,0],"coba":[0,10,0,15,0],"colbur":[0,0,0,10,20],"cornn":[0,20,10,0,0],"custap":[0,0,40,10,0],"durin":[0,0,0,30,10],"eggant":[5,5,5,5,5],"enigma":[40,10,0,0,0],"figy":[15,0,0,0,0],"ganlon":[0,30,10,30,0],"grepa":[0,10,10,0,10],"haban":[0,0,10,20,0],"hondew":[10,10,0,10,0],"hopo":[10,10,10,10,10],"iapapa":[0,0,0,0,15],"jaboca":[0,0,0,40,10],"kasib":[0,10,20,0,0],"kebia":[0,15,0,0,10],"kee":[30,30,10,10,10],"kelpsy":[0,10,0,10,10],"lansat":[30,10,30,10,30],"leppa":[10,0,10,10,10],"liechi":[30,10,30,0,0],"lum":[10,10,10,10,0],"magost":[0,0,20,10,0],"mago":[0,0,15,0,0],"maranga":[10,10,30,30,10],"micle":[0,40,10,0,0],"nanab":[0,0,10,5,0],"nomel":[10,0,0,0,20],"occa":[15,0,10,0,0],"oran":[10,10,0,10,10],"pamtre":[0,30,10,0,0],"passho":[0,15,0,10,0],"payapa":[0,0,10,0,15],"pecha":[0,0,10,0,0],"persim":[10,10,10,0,10],"petaya":[30,0,0,30,10],"pinap":[5,0,0,0,10],"pomeg":[10,0,10,10,0],"qualot":[10,0,10,0,10],"rabuta":[0,0,0,20,10],"rawst":[0,0,0,10,0],"razz":[10,5,0,0,0],"rindo":[10,0,0,15,0],"roseli":[0,0,25,10,0],"rowap":[10,0,0,0,40],"salac":[0,0,30,10,30],"shuca":[10,0,15,0,0],"sitrus":[0,10,10,10,10],"spelon":[30,10,0,0,0],"starf":[30,10,30,10,30],"tamato":[20,10,0,0,0],"tanga":[20,0,0,0,10],"touga":[20,10,0,0,0],"wacan":[0,0,15,0,10],"watmel":[0,0,30,10,0],"wepear":[0,0,0,10,5],"wiki":[0,15,0,0,0],"yache":[0,10,0,0,15]};
+// mutation steps from natural berries (same as the tracker)
+var TIER = {"oran":0,"cheri":0,"chesto":0,"pecha":0,"rawst":0,"aspear":0,"persim":0,"razz":0,"bluk":0,"nanab":0,"wepear":0,"pinap":0,"occa":0,"passho":0,"wacan":0,"rindo":0,"yache":0,"chople":0,"kebia":0,"shuca":0,"coba":0,"payapa":0,"tanga":0,"charti":0,"kasib":0,"haban":0,"colbur":0,"babiri":0,"chilan":0,"roseli":0,"aguav":1,"figy":1,"iapapa":1,"leppa":1,"lum":1,"mago":1,"wiki":1,"magost":2,"nomel":2,"rabuta":2,"sitrus":2,"touga":2,"cornn":2,"eggant":2,"hopo":2,"qualot":3,"watmel":3,"belue":3,"durin":3,"grepa":3,"hondew":3,"kelpsy":3,"pamtre":3,"pomeg":3,"spelon":3,"tamato":3,"enigma":3,"custap":4,"ganlon":4,"jaboca":4,"petaya":4,"rowap":4,"starf":4,"apicot":4,"kee":4,"lansat":4,"liechi":4,"maranga":4,"micle":4,"salac":4};
+
+var IDS = Object.keys(RAW).sort();
+var FLV = {};   // id -> [sweet, spicy, dry, sour, bitter] (stat order)
+IDS.forEach(function(id){ var r = RAW[id]; FLV[id] = [r[2], r[0], r[1], r[4], r[3]]; });
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+
+function pts(v){ var p = 0; for(var i=0;i<LADDER.length;i++) if(v >= LADDER[i]) p = i+1; return p; }
+function nextStep(v){ for(var i=0;i<LADDER.length;i++) if(v < LADDER[i]) return [LADDER[i], i+1]; return null; }
+function quality(total){ return total >= 8 ? "delicious" : (total >= 4 ? "tasty" : "plain"); }
+
+function compute(colour, list){
+  var fl = [0,0,0,0,0];
+  list.forEach(function(id){ if(id) for(var i=0;i<5;i++) fl[i] += FLV[id][i]; });
+  var bp = fl.map(pts), mod = APRI[colour], fin = [], total = 0;
+  for(var i=0;i<5;i++){ fin[i] = bp[i] + mod[i]; total += fin[i]; }
+  return {fl:fl, bp:bp, mod:mod, fin:fin, total:total, q:quality(total)};
+}
+
+// owned berries from the mutation tracker (same site, same storage)
+var owned = {};
+try{
+  var s = localStorage.getItem("cobblemon-berry-tracker-v1");
+  if(s) JSON.parse(s).forEach(function(n){ var id = String(n).toLowerCase(); if(RAW[id]) owned[id] = true; });
+}catch(e){}
+var ownedCount = Object.keys(owned).length;
+
+var $ = function(id){ return document.getElementById(id); };
+function berryImg(id, cls){ return "<img class='px"+(cls?" "+cls:"")+"' src='../berries/"+id+".png' alt='' width='16' height='16'>"; }
+function juiceHTML(colour, q){
+  var h = "<span class='juice' aria-hidden='true'><img src='img/juice_"+colour+".png' alt=''><img src='img/base_overlay.png' alt=''>";
+  if(q === "tasty") h += "<img src='img/leaf.png' alt=''>";
+  if(q === "delicious") h += "<img src='img/umbrella_"+colour+".png' alt=''>";
+  return h + "</span>";
+}
+function sign(v){ return v > 0 ? "+"+v : String(v); }
+function cls(v){ return v > 0 ? "pos" : (v < 0 ? "neg" : "zero"); }
+function juiceName(colour, q){ return cap(q)+" "+cap(colour)+" Aprijuice"; }
+function gainsHTML(fin){
+  var out = [];
+  fin.forEach(function(v,i){ if(v) out.push("<span class='"+cls(v)+"'>"+SHORT[i]+" "+sign(v)+"</span>"); });
+  return out.length ? out.join("") : "<span class='zero'>no changes</span>";
+}
+function ingsHTML(colour, list){
+  var h = "<img class='px' src='img/apricorn_"+colour+".png' alt='"+colour+" apricorn' title='"+colour+" apricorn'>";
+  var names = [];
+  list.forEach(function(id){ if(id){ h += "<img class='px' src='../berries/"+id+".png' alt='"+id+"' title='"+cap(id)+"'>"; names.push(cap(id)); } });
+  return h + "<span class='nm'>"+(names.length ? names.join(", ") : "no berries")+"</span>";
+}
+
+var toastT;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("show"); }, 1600);
+}
+
+/* ---------- calculator ---------- */
+var state = {colour:"red", slots:[null,null,null]};
+var touched = false; // only put the recipe in the address bar once someone uses the calculator
+
+function readHash(){
+  var h = location.hash.replace(/^#/, ""), c = null, b = null;
+  h.split("&").forEach(function(p){
+    var kv = p.split("=");
+    if(kv[0] === "c" && APRI[kv[1]]) c = kv[1];
+    if(kv[0] === "b") b = kv[1].split(",").map(function(x){ return RAW[x] ? x : null; });
+  });
+  if(!c) return false;
+  state.colour = c;
+  state.slots = [null,null,null];
+  (b || []).slice(0,3).forEach(function(x,i){ state.slots[i] = x; });
+  return true;
+}
+function writeHash(){
+  if(!touched) return;
+  var b = state.slots.filter(Boolean).join(",");
+  history.replaceState(null, "", "#c="+state.colour+(b ? "&b="+b : ""));
+}
+
+COLOURS.forEach(function(c){
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "apri"; btn.dataset.c = c;
+  btn.innerHTML = "<img class='px' src='img/apricorn_"+c+".png' alt=''>"+c;
+  btn.addEventListener("click", function(){ state.colour = c; renderCalc(); });
+  $("apriRow").appendChild(btn);
+});
+
+var pickerQ = "", pickOwned = false;
+function flavourWords(id){
+  var f = FLV[id], out = [];
+  for(var i=0;i<5;i++) if(f[i]) out.push(STATS[i].fl);
+  return out.join(" ");
+}
+function miniBars(id){
+  return "<span class='mini' aria-hidden='true'>"+FLV[id].map(function(v,i){
+    return "<i class='"+STATS[i].fl+"' style='height:"+Math.max(1, Math.round(v/40*16))+"px'></i>";
+  }).join("")+"</span>";
+}
+function renderPicker(){
+  var q = pickerQ.trim().toLowerCase(), h = "";
+  IDS.forEach(function(id){
+    if(pickOwned && !owned[id]) return;
+    if(q){
+      var hit = id.indexOf(q) === 0;
+      if(!hit){ var i = STATS.findIndex(function(s){ return s.fl.indexOf(q) === 0 || s.name.indexOf(q) === 0; }); hit = i >= 0 && FLV[id][i] > 0; }
+      if(!hit) return;
+    }
+    var f = FLV[id], title = STATS.map(function(s,i){ return s.fl+" "+f[i]; }).join(", ");
+    h += "<button type='button' class='pb"+(owned[id] ? " have" : "")+"' data-id='"+id+"' title='"+title+"'>"+berryImg(id)+"<span class='nm'>"+cap(id)+"</span>"+miniBars(id)+"</button>";
+  });
+  $("picker").innerHTML = h || "<p class='hint'>no berries match.</p>";
+}
+$("picker").addEventListener("click", function(e){
+  var b = e.target.closest(".pb"); if(!b) return;
+  addBerry(b.dataset.id);
+});
+function addBerry(id){
+  var i = state.slots.indexOf(null);
+  if(i < 0){ toast("all 3 slots are full. tap one to empty it"); return; }
+  state.slots[i] = id; renderCalc();
+}
+$("q").addEventListener("input", function(e){ pickerQ = e.target.value; renderPicker(); });
+$("ownedOnlyPick").addEventListener("click", function(){
+  if(!ownedCount){ toast("tick berries in the tracker first"); return; }
+  pickOwned = !pickOwned; this.setAttribute("aria-pressed", pickOwned); renderPicker();
+});
+
+function renderCalc(){
+  Array.prototype.forEach.call(document.querySelectorAll(".apri"), function(b){
+    b.setAttribute("aria-pressed", b.dataset.c === state.colour);
+  });
+  var pot = "<span class='slot fixed' title='"+state.colour+" apricorn'><img class='px' src='img/apricorn_"+state.colour+".png' alt='"+state.colour+" apricorn'></span>"+
+    "<span class='plus'>+</span><span class='slot fixed' title='pep-up flower'><img class='px' src='img/pep_up_flower.png' alt='pep-up flower'></span>"+
+    "<span class='plus'>+</span><span class='slot fixed' title='energy root'><img class='px' src='img/energy_root.png' alt='energy root'></span>"+
+    "<span class='sep'></span>";
+  state.slots.forEach(function(id, i){
+    pot += id
+      ? "<button type='button' class='slot filled' data-slot='"+i+"' aria-label='remove "+id+" berry' title='"+cap(id)+"'>"+berryImg(id)+"<span class='x' aria-hidden='true'>&times;</span></button>"
+      : "<button type='button' class='slot' data-slot='"+i+"' aria-label='empty seasoning slot'><span class='empty-plus'>+</span></button>";
+  });
+  $("pot").innerHTML = pot;
+  renderResult();
+  writeHash();
+}
+$("pot").addEventListener("click", function(e){
+  var s = e.target.closest("[data-slot]"); if(!s) return;
+  state.slots[+s.dataset.slot] = null; renderCalc();
+});
+
+function renderResult(){
+  var r = compute(state.colour, state.slots), h = "";
+  h += "<div class='result-head'>"+juiceHTML(state.colour, r.q)+"<div><div class='result-name'>"+juiceName(state.colour, r.q)+"</div>"+
+       "<span class='qpill'>"+sign(r.total)+" total &middot; "+r.q+"</span></div></div>";
+  for(var i=0;i<5;i++){
+    var v = r.fin[i], left = 20 + Math.min(0, v)*8, width = Math.abs(v)*8;
+    var why = "<span class='fl "+STATS[i].fl+"'>"+STATS[i].fl+"</span> "+r.fl[i]+" &rarr; "+sign(r.bp[i]);
+    if(r.mod[i]) why += ", "+state.colour+" "+sign(r.mod[i]);
+    var nx = nextStep(r.fl[i]);
+    if(nx && r.fl[i] > 0) why += " &middot; "+(nx[0]-r.fl[i])+" more for +"+nx[1];
+    if(!nx) why += " &middot; maxed";
+    h += "<div class='stat'><span class='sn'><span class='dot "+STATS[i].fl+"'></span>"+STATS[i].name+"</span>"+
+         "<span class='track'><span class='z'></span><span class='f' style='left:"+left+"%;width:"+width+"%;background:var(--"+(v<0?"down":"up")+")'></span></span>"+
+         "<span class='num "+cls(v)+"'>"+sign(v)+"</span><span class='why'>"+why+"</span></div>";
+  }
+  h += "<div class='result-actions'><button class='chip' type='button' id='share'>copy link to this recipe</button><button class='chip' type='button' id='clearSlots'>empty the pot</button></div>";
+  $("result").innerHTML = h;
+  $("share").addEventListener("click", function(){
+    var url = location.href;
+    if(navigator.clipboard) navigator.clipboard.writeText(url).then(function(){ toast("link copied"); }, function(){ toast("couldn't copy, use the address bar"); });
+    else toast("copy the link from the address bar");
+  });
+  $("clearSlots").addEventListener("click", function(){ state.slots = [null,null,null]; renderCalc(); });
+}
+
+function load(colour, list){
+  state.colour = colour; state.slots = [null,null,null];
+  list.slice(0,3).forEach(function(x,i){ state.slots[i] = x || null; });
+  renderCalc();
+  $("make").scrollIntoView({block:"start"});
+}
+document.addEventListener("click", function(e){
+  var a = e.target.closest("[data-load]"); if(!a) return;
+  e.preventDefault();
+  var p = a.dataset.load.split("|");
+  load(p[0], p[1] ? p[1].split(",") : []);
+});
+
+/* ---------- recipe search ---------- */
+// tries every apricorn with every mix of 0 to 3 berries
+function search(opt){
+  var pool = [null].concat(IDS.filter(function(id){
+    return TIER[id] <= opt.maxTier && (!opt.ownedOnly || owned[id]);
+  }));
+  var want = opt.want, top = [], LIMIT = opt.limit || 10;
+  function better(a, b){ // true if a ranks above b
+    if(a.w !== b.w) return a.w > b.w;
+    if(a.minW !== b.minW) return a.minW > b.minW;
+    if(a.neg !== b.neg) return a.neg < b.neg;
+    if(a.n !== b.n) return a.n < b.n;
+    if(a.tier !== b.tier) return a.tier < b.tier;
+    if(a.sumTier !== b.sumTier) return a.sumTier < b.sumTier;
+    return a.extra > b.extra;
+  }
+  var fl = [0,0,0,0,0], bp = [0,0,0,0,0];
+  for(var i=0;i<pool.length;i++) for(var j=i;j<pool.length;j++) for(var k=j;k<pool.length;k++){
+    var a = pool[i], b = pool[j], c = pool[k]; // pool[0] is an empty slot
+    for(var f=0;f<5;f++){
+      fl[f] = (a?FLV[a][f]:0) + (b?FLV[b][f]:0) + (c?FLV[c][f]:0);
+      bp[f] = pts(fl[f]);
+    }
+    for(var ci=0;ci<COLOURS.length;ci++){
+      var col = COLOURS[ci], mod = APRI[col], w = 0, minW = 99, neg = 0, extra = 0, fin = [];
+      for(f=0;f<5;f++){
+        var v = bp[f] + mod[f]; fin.push(v);
+        if(v < 0) neg -= v;
+        if(want[f]){ w += v; if(v < minW) minW = v; } else if(v > 0) extra += v;
+      }
+      if(w <= 0 || (opt.noDrops && neg)) continue;
+      if(top.length === LIMIT && w < top[LIMIT-1].w) continue;
+      var list = [a,b,c].filter(Boolean);
+      var tier = 0, sumTier = 0;
+      list.forEach(function(x){ tier = Math.max(tier, TIER[x]); sumTier += TIER[x]; });
+      var cand = {colour:col, list:list, fin:fin, w:w, minW:minW, neg:neg, n:list.length, tier:tier, sumTier:sumTier, extra:extra};
+      if(top.length === LIMIT && !better(cand, top[LIMIT-1])) continue;
+      var pos = top.length;
+      while(pos > 0 && better(cand, top[pos-1])) pos--;
+      top.splice(pos, 0, cand);
+      if(top.length > LIMIT) top.pop();
+    }
+  }
+  return top;
+}
+
+function total(fin){ return fin.reduce(function(s,v){ return s+v; }, 0); }
+
+function renderBest(){
+  var h = "";
+  STATS.forEach(function(s, i){
+    var want = [0,0,0,0,0]; want[i] = 1;
+    var r = search({want:want, maxTier:4, noDrops:true, limit:1})[0];
+    if(!r) return;
+    var q = quality(total(r.fin));
+    h += "<button type='button' class='rec' data-load='"+r.colour+"|"+r.list.join(",")+"'>"+
+      "<span class='top-line'>"+juiceHTML(r.colour, q)+"<span class='title'>best "+s.name+"<br><span class='"+cls(r.fin[i])+"'>"+sign(r.fin[i])+" "+s.name+"</span></span></span>"+
+      "<span class='ings'>"+ingsHTML(r.colour, r.list)+"</span><span class='gains'>"+gainsHTML(r.fin)+"</span></button>";
+  });
+  var all = search({want:[1,1,1,1,1], maxTier:4, noDrops:true, limit:1})[0];
+  if(all){
+    var q = quality(total(all.fin));
+    h += "<button type='button' class='rec' data-load='"+all.colour+"|"+all.list.join(",")+"'>"+
+      "<span class='top-line'>"+juiceHTML(all.colour, q)+"<span class='title'>most total points<br><span class='pos'>"+sign(total(all.fin))+" across all stats</span></span></span>"+
+      "<span class='ings'>"+ingsHTML(all.colour, all.list)+"</span><span class='gains'>"+gainsHTML(all.fin)+"</span></button>";
+  }
+  $("bestGrid").innerHTML = h;
+}
+
+var finder = {want:[1,0,0,0,0], maxTier:4, ownedOnly:false, noDrops:true};
+STATS.forEach(function(s, i){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.dataset.want = i;
+  b.innerHTML = "<span class='dot "+s.fl+"'></span>"+s.name;
+  b.addEventListener("click", function(){
+    finder.want[i] = finder.want[i] ? 0 : 1;
+    if(!finder.want.some(Boolean)) finder.want[i] = 1;
+    renderFinder();
+  });
+  $("wantRow").appendChild(b);
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-tier]"), function(b){
+  b.addEventListener("click", function(){ finder.maxTier = +b.dataset.tier; renderFinder(); });
+});
+$("ownedOnlyFind").addEventListener("click", function(){
+  if(!ownedCount){ toast("tick berries in the tracker first"); return; }
+  finder.ownedOnly = !finder.ownedOnly; renderFinder();
+});
+$("noDrops").addEventListener("click", function(){ finder.noDrops = !finder.noDrops; renderFinder(); });
+
+function renderFinder(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-want]"), function(b){ b.setAttribute("aria-pressed", !!finder.want[+b.dataset.want]); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tier]"), function(b){ b.setAttribute("aria-pressed", +b.dataset.tier === finder.maxTier); });
+  $("ownedOnlyFind").setAttribute("aria-pressed", finder.ownedOnly);
+  $("noDrops").setAttribute("aria-pressed", finder.noDrops);
+  var res = search({want:finder.want, maxTier:finder.maxTier, ownedOnly:finder.ownedOnly, noDrops:finder.noDrops, limit:10});
+  if(!res.length){ $("results").innerHTML = "<p class='hint'>nothing fits those rules. try allowing more berries or letting a stat go down.</p>"; return; }
+  $("results").innerHTML = res.map(function(r){
+    var q = quality(total(r.fin));
+    return "<div class='rrow'>"+juiceHTML(r.colour, q)+"<span class='rn'>"+juiceName(r.colour, q)+"</span>"+
+      "<span class='ings'>"+ingsHTML(r.colour, r.list)+"</span><span class='gains'>"+gainsHTML(r.fin)+"</span>"+
+      "<button type='button' data-load='"+r.colour+"|"+r.list.join(",")+"'>load</button></div>";
+  }).join("");
+}
+
+/* ---------- rules tables ---------- */
+$("flavMap").innerHTML = STATS.map(function(s){
+  return "<tr><td><span class='fl "+s.fl+"'>"+s.fl+"</span></td><td>&rarr;</td><td><b>"+s.name+"</b></td></tr>";
+}).join("");
+$("ladder").innerHTML = LADDER.map(function(t,i){ return "<span><b>+"+(i+1)+"</b>"+t+"+</span>"; }).join("");
+$("apriTbl").innerHTML = COLOURS.map(function(c){
+  var m = APRI[c], parts = [];
+  m.forEach(function(v,i){ if(v) parts.push("<span class='"+cls(v)+"'>"+sign(v)+" "+SHORT[i]+"</span>"); });
+  if(c === "white") parts = ["<span class='neg'>-2 to every stat</span>"];
+  return "<tr><td><span class='cell' style='display:flex;align-items:center;gap:8px'><img class='px' src='img/apricorn_"+c+".png' alt='' style='width:22px;height:22px'>"+c+"</span></td><td>"+(parts.join(", ") || "<span class='zero'>nothing</span>")+"</td></tr>";
+}).join("");
+$("qualTbl").innerHTML = [["plain","under 4"],["tasty","4 to 7"],["delicious","8 or more"]].map(function(q){
+  return "<tr><td style='width:44px'><span style='display:inline-block;width:32px;height:32px'>"+juiceHTML("red", q[0]).replace("class='juice'","class='juice' style='width:32px;height:32px'")+"</span></td><td><b>"+q[0]+"</b></td><td>"+q[1]+" total</td></tr>";
+}).join("");
+
+/* ---------- berry table ---------- */
+var sortKey = "name", sortDir = 1, tq = "", tblOwned = false;
+var COLS = [{k:"name", label:"berry"}].concat(STATS.map(function(s,i){ return {k:i, label:s.fl, sub:s.name}; })).concat([{k:"sum", label:"total"},{k:"tier", label:"steps"}]);
+function renderTableHead(){
+  $("bthead").innerHTML = COLS.map(function(c){
+    var num = c.k !== "name";
+    var label = typeof c.k === "number" ? "<span class='dot "+c.label+"'></span>"+c.label+" <span class='small'>("+c.sub+")</span>" : c.label;
+    var sorted = sortKey === c.k ? " aria-sort='"+(sortDir > 0 ? "ascending" : "descending")+"'" : "";
+    return "<th class='"+(num?"n":"")+"'"+sorted+"><button type='button' data-sort='"+c.k+"'>"+label+"</button></th>";
+  }).join("");
+}
+$("bthead").addEventListener("click", function(e){
+  var b = e.target.closest("[data-sort]"); if(!b) return;
+  var k = b.dataset.sort; if(/^\d$/.test(k)) k = +k;
+  if(sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = k === "name" ? 1 : -1; }
+  renderTable();
+});
+function renderTable(){
+  renderTableHead();
+  var q = tq.trim().toLowerCase();
+  var rows = IDS.filter(function(id){ return (!q || id.indexOf(q) === 0) && (!tblOwned || owned[id]); });
+  function val(id){
+    if(sortKey === "name") return id;
+    if(sortKey === "sum") return FLV[id].reduce(function(a,b){ return a+b; }, 0);
+    if(sortKey === "tier") return TIER[id];
+    return FLV[id][sortKey];
+  }
+  rows.sort(function(a,b){ var x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : (a < b ? -1 : 1)) * sortDir; });
+  $("btbody").innerHTML = rows.map(function(id){
+    var f = FLV[id], mx = Math.max.apply(null, f), sum = f.reduce(function(a,b){ return a+b; }, 0);
+    return "<tr><td><button type='button' class='chip' data-add='"+id+"' title='add to calculator' style='padding:3px 10px 3px 5px'>"+berryImg(id)+cap(id)+(owned[id] ? " <span class='pos' title='you have this'>&#10003;</span>" : "")+"</button></td>"+
+      f.map(function(v,i){ return "<td class='n"+(v ? "" : " v0")+(v && v === mx ? " hi" : "")+"' style='"+(v ? "color:var(--"+STATS[i].fl+")" : "")+"'>"+v+"</td>"; }).join("")+
+      "<td class='n'>"+sum+"</td><td class='n'>"+(TIER[id] ? TIER[id] : "natural")+"</td></tr>";
+  }).join("") || "<tr><td colspan='8' class='muted'>no berries match.</td></tr>";
+}
+$("btbody").addEventListener("click", function(e){
+  var b = e.target.closest("[data-add]"); if(!b) return;
+  addBerry(b.dataset.add);
+  if(state.slots.indexOf(b.dataset.add) >= 0) toast(cap(b.dataset.add)+" added to the calculator");
+});
+$("tq").addEventListener("input", function(e){ tq = e.target.value; renderTable(); });
+$("ownedOnlyTbl").addEventListener("click", function(){
+  if(!ownedCount){ toast("tick berries in the tracker first"); return; }
+  tblOwned = !tblOwned; this.setAttribute("aria-pressed", tblOwned); renderTable();
+});
+
+$("ownedNote").innerHTML = ownedCount
+  ? "\"only ones I have\" uses the "+ownedCount+" berries you ticked in the <a href='../'>berry mutation tracker</a>."
+  : "tick berries in the <a href='../'>berry mutation tracker</a> to unlock the \"only ones I have\" filters here.";
+
+if(!readHash()){ state.colour = "red"; state.slots = ["enigma","enigma","kee"]; }
+renderPicker();
+renderCalc();
+touched = true;
+renderBest();
+renderFinder();
+renderTable();
+window.addEventListener("hashchange", function(){ if(readHash()) renderCalc(); });
+})();
+</script>
+</body>
+</html>
