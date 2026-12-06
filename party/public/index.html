@@ -79,9 +79,18 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border:0;border-radiu
 .qhead h2{font-size:1rem;font-weight:800;flex:1}
 .qhead .pill{padding:6px 12px;font-size:.82rem}
 ol{list-style:none;overflow:auto;flex:1;padding:6px}
-li{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;cursor:pointer;transition:background .12s}
+li{position:relative;display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;cursor:pointer;transition:background .12s}
 li:hover{background:#1b1b20}
 li.cur{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.grip{flex:none;width:28px;height:36px;margin-right:-6px;display:grid;place-items:center;color:#55555f;cursor:grab;touch-action:none;border-radius:8px;opacity:.55;transition:opacity .12s,color .12s}
+li:hover .grip,.grip:hover{opacity:1;color:#bbb}
+.grip svg{width:14px;height:14px;fill:currentColor}
+.nolock .grip{display:none}
+li.dragging{opacity:.4}
+.sorting li{cursor:grabbing}.sorting li:hover{background:none}.sorting li.cur:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+li.drop-before::after,li.drop-after::after{content:'';position:absolute;left:10px;right:10px;height:2px;border-radius:1px;background:var(--accent)}
+li.drop-before::after{top:-1px}
+li.drop-after::after{bottom:-1px}
 .nolock li{cursor:default}.nolock li:hover{background:none}.nolock li.cur:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)}
 li .n{width:20px;text-align:center;color:var(--dim);font-size:.85rem;flex:none;font-variant-numeric:tabular-nums}
 li.cur .n{color:var(--accent)}
@@ -207,7 +216,7 @@ function initHome() {
 function initParty(partyId) {
   const hostToken = localStorage.getItem('host:' + partyId) || '';
   const au = $('au');
-  let ws, S = null, isHost = false, offset = 0, bestRtt = Infinity, loadedIdx = -1, dead = false, nick = '';
+  let ws, S = null, isHost = false, offset = 0, bestRtt = Infinity, loadedId = null, dead = false, nick = '', drag = null;
   let actx = null, analyser = null, bins = null, tapToast = false;
 
   // ---- gate ----
@@ -295,12 +304,12 @@ function initParty(partyId) {
     document.title = (t ? (S.playing ? '▶ ' : '') + t.title + ' · ' : '') + ($('rtitle').textContent || 'party');
     $('ttl').textContent = t ? t.title : ' ';
     $('art').textContent = t ? t.artist : '';
-    setCover(t ? S.current : -1, t);
+    setCover(t);
     $('ppi').innerHTML = S.playing ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4.5v15l13-7.5z"/>';
-    if (!t) { au.pause(); loadedIdx = -1; return; }
-    if (loadedIdx !== S.current) {
-      loadedIdx = S.current;
-      au.src = '/api/party/' + partyId + '/track/' + S.current;
+    if (!t) { au.pause(); loadedId = null; return; }
+    if (loadedId !== t.id) {
+      loadedId = t.id;
+      au.src = '/api/party/' + partyId + '/track/' + t.id;
       au.load();
       mediaSession(t);
     }
@@ -325,19 +334,19 @@ function initParty(partyId) {
     if (w > 0.3 && isFinite(w)) au.currentTime = Math.min(w, (au.duration || w) - 0.05);
     if (S.playing) tryPlay();
   });
-  au.addEventListener('ended', () => send({ t: 'ended', i: loadedIdx }));
+  au.addEventListener('ended', () => { if (S) send({ t: 'ended', i: S.tracks.findIndex((x) => x.id === loadedId) }); });
   document.addEventListener('pointerdown', () => { if (S && S.playing && au.paused && entered) tryPlay(); }, true);
 
   // ---- cover + accent ----
   let coverKey = null;
-  function setCover(i, t) {
-    const key = t ? i + ':' + t.cover + ':' + t.title : '';
+  function setCover(t) {
+    const key = t ? t.id + ':' + t.cover : '';
     if (key === coverKey) return;
     coverKey = key;
     const img = $('cover');
     if (t && t.cover) {
       img.onload = () => { img.classList.remove('hide'); accentFrom(img); };
-      img.src = '/api/party/' + partyId + '/cover/' + i;
+      img.src = '/api/party/' + partyId + '/cover/' + t.id;
     } else {
       img.onload = null; img.classList.add('hide'); img.removeAttribute('src');
       setAccent(t ? 'hsl(' + hue(t.title) + ' 80% 68%)' : '#7d7dff');
@@ -380,7 +389,7 @@ function initParty(partyId) {
   function renderList() {
     const ol = $('list');
     const key = JSON.stringify(S.tracks) + '|' + S.current;
-    if (ol.dataset.k === key) return;
+    if (ol.dataset.k === key || drag) return;
     ol.dataset.k = key;
     ol.innerHTML = '';
     S.tracks.forEach((t, i) => {
@@ -390,17 +399,73 @@ function initParty(partyId) {
       li.appendChild(n);
       const th = document.createElement(t.cover ? 'img' : 'div');
       th.className = 'th';
-      if (t.cover) { th.loading = 'lazy'; th.alt = ''; th.src = '/api/party/' + partyId + '/cover/' + i; }
+      if (t.cover) { th.loading = 'lazy'; th.alt = ''; th.src = '/api/party/' + partyId + '/cover/' + t.id; }
       li.appendChild(th);
       const tx = document.createElement('div'); tx.className = 'tx';
       const a = document.createElement('div'); a.className = 'tt'; a.textContent = t.title;
       const b = document.createElement('div'); b.className = 'ar'; b.textContent = t.artist;
       tx.append(a, b); li.appendChild(tx);
       li.onclick = () => canCtl() && send({ t: 'select', i });
+      const grip = document.createElement('span');
+      grip.className = 'grip'; grip.title = 'drag to reorder';
+      grip.innerHTML = '<svg viewBox="0 0 14 14"><circle cx="4" cy="2.5" r="1.4"/><circle cx="10" cy="2.5" r="1.4"/><circle cx="4" cy="7" r="1.4"/><circle cx="10" cy="7" r="1.4"/><circle cx="4" cy="11.5" r="1.4"/><circle cx="10" cy="11.5" r="1.4"/></svg>';
+      grip.onclick = (e) => e.stopPropagation();
+      grip.onpointerdown = (e) => startDrag(e, i, li, grip);
+      li.appendChild(grip);
       ol.appendChild(li);
     });
     const cur = ol.children[S.current];
     if (cur) cur.scrollIntoView({ block: 'nearest' });
+  }
+
+  function startDrag(e, from, li, grip) {
+    if (!canCtl() || e.button > 0 || drag) return;
+    e.preventDefault();
+    const ol = $('list');
+    drag = { from, to: from, li, scroll: 0, raf: 0, y: e.clientY };
+    grip.setPointerCapture(e.pointerId);
+    li.classList.add('dragging');
+    ol.classList.add('sorting');
+    const items = () => [...ol.children];
+    const mark = () => {
+      const r = ol.getBoundingClientRect();
+      const y = drag.y;
+      drag.scroll = y < r.top + 36 ? -10 : y > r.bottom - 36 ? 10 : 0;
+      let pos = items().length;
+      items().forEach((el, idx) => { el.classList.remove('drop-before', 'drop-after'); });
+      for (let k = 0; k < items().length; k++) {
+        const b = items()[k].getBoundingClientRect();
+        if (y < b.top + b.height / 2) { pos = k; break; }
+      }
+      drag.to = pos > drag.from ? pos - 1 : pos;
+      if (drag.to !== drag.from) {
+        if (pos < items().length) items()[pos].classList.add('drop-before'); else items()[items().length - 1].classList.add('drop-after');
+      }
+    };
+    const tick = () => {
+      if (!drag) return;
+      if (drag.scroll) { ol.scrollTop += drag.scroll; mark(); }
+      drag.raf = requestAnimationFrame(tick);
+    };
+    const move = (ev) => { drag.y = ev.clientY; mark(); };
+    const end = (ev) => {
+      grip.removeEventListener('pointermove', move);
+      grip.removeEventListener('pointerup', end);
+      grip.removeEventListener('pointercancel', end);
+      cancelAnimationFrame(drag.raf);
+      const { from: f, to: t } = drag;
+      ol.classList.remove('sorting');
+      items().forEach((el) => el.classList.remove('dragging', 'drop-before', 'drop-after'));
+      const cancelled = ev.type === 'pointercancel';
+      drag = null;
+      if (!cancelled && f !== t) send({ t: 'move', from: f, to: t });
+      if (S) renderList();
+    };
+    grip.addEventListener('pointermove', move);
+    grip.addEventListener('pointerup', end);
+    grip.addEventListener('pointercancel', end);
+    mark();
+    drag.raf = requestAnimationFrame(tick);
   }
 
   // ---- progress, drift, visualizer ----
@@ -470,7 +535,7 @@ function initParty(partyId) {
 
   function mediaSession(t) {
     if (!('mediaSession' in navigator)) return;
-    navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.artist || '', album: $('rtitle').textContent, artwork: t.cover ? [{ src: '/api/party/' + partyId + '/cover/' + S.current }] : [] });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.artist || '', album: $('rtitle').textContent, artwork: t.cover ? [{ src: '/api/party/' + partyId + '/cover/' + t.id }] : [] });
     navigator.mediaSession.setActionHandler('play', togglePlay);
     navigator.mediaSession.setActionHandler('pause', togglePlay);
     navigator.mediaSession.setActionHandler('nexttrack', next);
@@ -551,7 +616,7 @@ function initParty(partyId) {
         if (!r.ok) { upMsg(items[i].name + ': ' + (j.error || r.status), null, true); return; }
         const pic = tags.picture;
         if (pic && /^image\/(jpeg|png|webp)$/.test(pic.format)) {
-          await fetch('/api/party/' + partyId + '/track/' + j.index + '/cover?host=' + encodeURIComponent(hostToken), { method: 'PUT', headers: { 'content-type': pic.format }, body: new Uint8Array(pic.data) }).catch(() => {});
+          await fetch('/api/party/' + partyId + '/track/' + j.id + '/cover?host=' + encodeURIComponent(hostToken), { method: 'PUT', headers: { 'content-type': pic.format }, body: new Uint8Array(pic.data) }).catch(() => {});
         }
       }
       upMsg('done', 100);

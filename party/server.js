@@ -24,7 +24,7 @@ const clean = (s, n) => String(s || '').replace(/[\u0000-\u001f]/g, '').trim().s
 
 function publicState(p) {
   return {
-    tracks: p.tracks.map((t) => ({ title: t.title, artist: t.artist, cover: !!t.cover })),
+    tracks: p.tracks.map((t) => ({ id: t.id, title: t.title, artist: t.artist, cover: !!t.cover })),
     current: p.current, playing: p.playing, pos: p.pos, at: p.at,
     open: p.open, name: p.name, now: Date.now(),
     listeners: [...p.clients].map((c) => ({ n: c.nick || 'guest', h: c.isHost })),
@@ -90,19 +90,21 @@ app.put('/api/party/:id/track', (req, res) => {
   out.on('finish', () => {
     if (dead) return;
     p.bytes += size;
+    const id = rid(5);
     p.tracks.push({
+      id,
       title: clean(req.query.title, 120) || fname.replace(/\.[^.]+$/, ''),
       artist: clean(req.query.artist, 120), file, cover: null,
     });
     p.last = Date.now();
     broadcast(p);
-    res.json({ ok: true, index: p.tracks.length - 1 });
+    res.json({ ok: true, id });
   });
 });
 
-app.put('/api/party/:id/track/:n/cover', express.raw({ type: () => true, limit: '6mb' }), (req, res) => {
+app.put('/api/party/:id/track/:tid/cover', express.raw({ type: () => true, limit: '6mb' }), (req, res) => {
   const p = parties.get(req.params.id);
-  const t = p && p.tracks[+req.params.n];
+  const t = p && p.tracks.find((x) => x.id === req.params.tid);
   if (!t) return res.status(404).json({ error: 'no such track' });
   if (req.query.host !== p.host) return res.status(403).json({ error: 'not host' });
   const ct = String(req.headers['content-type'] || '').split(';')[0];
@@ -116,15 +118,15 @@ app.put('/api/party/:id/track/:n/cover', express.raw({ type: () => true, limit: 
   });
 });
 
-app.get('/api/party/:id/track/:n', (req, res) => {
+app.get('/api/party/:id/track/:tid', (req, res) => {
   const p = parties.get(req.params.id);
-  const t = p && p.tracks[+req.params.n];
+  const t = p && p.tracks.find((x) => x.id === req.params.tid);
   if (!t) return res.status(404).end();
   res.sendFile(path.join(p.dir, t.file), { headers: { 'Cache-Control': 'private, max-age=3600' } });
 });
-app.get('/api/party/:id/cover/:n', (req, res) => {
+app.get('/api/party/:id/cover/:tid', (req, res) => {
   const p = parties.get(req.params.id);
-  const t = p && p.tracks[+req.params.n];
+  const t = p && p.tracks.find((x) => x.id === req.params.tid);
   if (!t || !t.cover) return res.status(404).end();
   res.sendFile(path.join(p.dir, t.cover.file), { headers: { 'Content-Type': t.cover.type, 'Cache-Control': 'private, max-age=3600' } });
 });
@@ -173,6 +175,14 @@ wss.on('connection', (ws, req) => {
       case 'select':
         if (!Number.isInteger(m.i) || m.i < 0 || m.i >= n) return;
         p.current = m.i; p.pos = 0; p.at = Date.now(); p.playing = true; break;
+      case 'move': {
+        const { from, to } = m;
+        if (!Number.isInteger(from) || !Number.isInteger(to) || from < 0 || to < 0 || from >= n || to >= n || from === to) return;
+        const cur = p.tracks[p.current];
+        p.tracks.splice(to, 0, p.tracks.splice(from, 1)[0]);
+        p.current = Math.max(0, p.tracks.indexOf(cur));
+        break;
+      }
       case 'open': if (!ws.isHost) return; p.open = !!m.v; break;
       default: return;
     }
