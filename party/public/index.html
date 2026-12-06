@@ -200,7 +200,7 @@ function initHome() {
     } catch { $('create').disabled = false; toast("couldn't reach the server"); }
   };
   $('create').onclick = go;
-  $('pname').onkeydown = (e) => e.key === 'Enter' && go();
+  $('pname').addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
   $('pname').focus();
 }
 
@@ -232,7 +232,7 @@ function initParty(partyId) {
     connect();
   };
   $('join').onclick = enter;
-  $('nick').onkeydown = (e) => e.key === 'Enter' && enter();
+  $('nick').addEventListener('keydown', (e) => { if (e.key === 'Enter') enter(); });
 
   function initAudio() {
     try {
