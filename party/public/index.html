@@ -57,6 +57,7 @@ canvas#viz{position:absolute;left:0;right:0;bottom:0;width:100%;height:38%;opaci
 .bar:hover .dot,.bar.drag .dot{transform:scale(1)}
 .nolock .bar{cursor:default}.nolock .bar:hover .dot{transform:scale(0)}
 .times{display:flex;justify-content:space-between;font-size:.8rem;color:var(--dim);margin-top:2px;font-variant-numeric:tabular-nums}
+.status{min-height:1.3em;text-align:center;font-size:.8rem;color:var(--dim);margin-top:6px}
 .ctl{display:flex;align-items:center;gap:10px}
 .ctl button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;transition:background .15s,transform .12s,opacity .15s}
 .ctl button:hover{background:var(--card)}.ctl button:active{transform:scale(.92)}
@@ -155,6 +156,7 @@ li .ar{font-size:.82rem;color:var(--dim);white-space:nowrap;overflow:hidden;text
       <div class="scrub">
         <div class="bar" id="bar"><div class="rail"><div class="fill" id="fill"></div><div class="dot" id="dot"></div></div></div>
         <div class="times"><span id="tcur">0:00</span><span id="tdur">0:00</span></div>
+        <div class="status" id="status"></div>
       </div>
       <div class="ctl">
         <button id="prev" aria-label="previous"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
@@ -259,7 +261,7 @@ function initParty(partyId) {
   // ---- socket + clock ----
   function connect() {
     ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws?party=' + partyId + '&host=' + encodeURIComponent(hostToken) + '&nick=' + encodeURIComponent(nick));
-    ws.onopen = () => { bestRtt = Infinity; for (let i = 0; i < 6; i++) setTimeout(ping, i * 300); };
+    ws.onopen = () => { bestRtt = Infinity; sentReady = ''; for (let i = 0; i < 6; i++) setTimeout(ping, i * 300); };
     ws.onclose = () => { if (!dead) setTimeout(connect, 1500); };
     ws.onmessage = (e) => {
       const d = JSON.parse(e.data);
@@ -296,30 +298,125 @@ function initParty(partyId) {
     if (S) { $('open').textContent = S.open ? 'everyone controls' : 'only me'; $('open').classList.toggle('on', S.open); }
   }
 
+  // ---- downloads ----
+  // Every track is pulled into memory in the background (current first, then the ones after it),
+  // so playing and seeking never wait on the network and a slow connection can't fall behind the clock.
+  const BUDGET = 600 * 1024 * 1024;
+  const blobs = new Map();     // track id -> { url, size }
+  const loading = new Map();   // track id -> { got, total }
+  const failures = new Map();  // track id -> consecutive failures
+  let blobBytes = 0, sentReady = '', startTimer = 0;
+  const trackUrl = (id) => '/api/party/' + partyId + '/track/' + id;
+
+  async function download(t) {
+    const prog = { got: 0, total: 0 };
+    loading.set(t.id, prog);
+    try {
+      const r = await fetch(trackUrl(t.id));
+      if (!r.ok) throw new Error('http ' + r.status);
+      prog.total = +r.headers.get('content-length') || 0;
+      const reader = r.body.getReader(), chunks = [];
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value); prog.got += value.length;
+      }
+      const blob = new Blob(chunks, { type: r.headers.get('content-type') || 'audio/mpeg' });
+      blobs.set(t.id, { url: URL.createObjectURL(blob), size: blob.size });
+      blobBytes += blob.size;
+      failures.delete(t.id);
+    } catch {
+      const n = (failures.get(t.id) || 0) + 1;
+      failures.set(t.id, n);
+      setTimeout(pump, Math.min(10000, 1500 * n));
+    } finally {
+      loading.delete(t.id);
+    }
+    prune();
+    pump();
+    if (S) apply();
+  }
+  function pump() {
+    if (!S || !entered) return;
+    const n = S.tracks.length;
+    for (let k = 0; k < n; k++) {
+      const t = S.tracks[(S.current + k) % n];
+      if (blobs.has(t.id) || loading.has(t.id) || (failures.get(t.id) || 0) >= 6) continue;
+      if (k > 0 && (loading.size >= 2 || blobBytes > BUDGET * 0.7)) break;
+      download(t);
+    }
+  }
+  function prune() {
+    if (!S || blobBytes <= BUDGET) return;
+    const n = S.tracks.length, idx = new Map(S.tracks.map((t, i) => [t.id, i]));
+    const dist = (id) => (idx.has(id) ? (idx.get(id) - S.current + n) % n : n + 1);
+    for (const id of [...blobs.keys()].sort((a, b) => dist(b) - dist(a))) {
+      if (blobBytes <= BUDGET * 0.8 || dist(id) <= 1) break;
+      const b = blobs.get(id);
+      URL.revokeObjectURL(b.url); blobBytes -= b.size; blobs.delete(id);
+    }
+  }
+  function paintStatus() {
+    const el = $('status');
+    if (!S) { el.textContent = ''; return; }
+    const t = S.tracks[S.current];
+    let msg = '';
+    if (t && !blobs.has(t.id) && (failures.get(t.id) || 0) < 6) {
+      const p = loading.get(t.id);
+      msg = p && p.total ? 'downloading ' + Math.round(p.got / p.total * 100) + '%' : 'downloading…';
+    } else if (S.gate) {
+      msg = 'waiting for everyone · ' + S.gate.ready + '/' + S.gate.total;
+    }
+    if (el.textContent !== msg) el.textContent = msg;
+  }
+
+  // ---- state -> ui/audio ----
   function apply() {
     refreshControls();
     renderFaces();
     renderList();
     const t = S.tracks[S.current];
     document.title = (t ? (S.playing ? '▶ ' : '') + t.title + ' · ' : '') + ($('rtitle').textContent || 'party');
-    $('ttl').textContent = t ? t.title : ' ';
+    $('ttl').textContent = t ? t.title : ' ';
     $('art').textContent = t ? t.artist : '';
     setCover(t);
-    $('ppi').innerHTML = S.playing ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4.5v15l13-7.5z"/>';
-    if (!t) { au.pause(); loadedId = null; return; }
+    $('ppi').innerHTML = S.playing || S.gate ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4.5v15l13-7.5z"/>';
+    clearTimeout(startTimer);
+    if (!t) { au.pause(); loadedId = null; paintStatus(); return; }
+    pump();
+
+    // play from the local copy; only stream from the server if downloading keeps failing
+    const b = blobs.get(t.id);
+    const src = b ? b.url : ((failures.get(t.id) || 0) >= 6 ? trackUrl(t.id) : null);
+    if (!src) { au.pause(); loadedId = null; paintStatus(); return; }
     if (loadedId !== t.id) {
       loadedId = t.id;
-      au.src = '/api/party/' + partyId + '/track/' + t.id;
+      au.src = src;
       au.load();
       mediaSession(t);
     }
+    // tell the server this track is ready for the shared start
+    if (S.gate && S.gate.id === t.id && sentReady !== S.gate.n) {
+      sentReady = S.gate.n;
+      send({ t: 'ready', id: t.id, n: S.gate.n });
+    }
+    paintStatus();
+    if (au.readyState === 0) return;   // loadedmetadata calls apply() again
+
     const want = target();
     if (S.playing) {
-      if (au.readyState > 0 && Math.abs(au.currentTime - want) > 0.4) au.currentTime = want;
-      tryPlay();
+      if (want < -0.02) {
+        // the shared start is a moment away: hold at 0 and start exactly then
+        au.pause();
+        if (au.currentTime > 0.05) au.currentTime = 0;
+        startTimer = setTimeout(apply, -want * 1000 + 15);
+      } else {
+        if (Math.abs(au.currentTime - want) > 0.4) au.currentTime = want;
+        tryPlay();
+      }
     } else {
       au.pause();
-      if (au.readyState > 0 && Math.abs(au.currentTime - want) > 0.1) au.currentTime = want;
+      if (Math.abs(au.currentTime - Math.max(0, want)) > 0.1) au.currentTime = Math.max(0, want);
     }
   }
   function tryPlay() {
@@ -328,12 +425,7 @@ function initParty(partyId) {
       if (e && e.name === 'NotAllowedError' && !tapToast) { tapToast = true; toast('tap anywhere to start audio'); setTimeout(() => { tapToast = false; }, 5000); }
     });
   }
-  au.addEventListener('loadedmetadata', () => {
-    if (!S) return;
-    const w = target();
-    if (w > 0.3 && isFinite(w)) au.currentTime = Math.min(w, (au.duration || w) - 0.05);
-    if (S.playing) tryPlay();
-  });
+  au.addEventListener('loadedmetadata', () => { if (S) apply(); });
   au.addEventListener('ended', () => { if (S) send({ t: 'ended', i: S.tracks.findIndex((x) => x.id === loadedId) }); });
   document.addEventListener('pointerdown', () => { if (S && S.playing && au.paused && entered) tryPlay(); }, true);
 
@@ -472,10 +564,11 @@ function initParty(partyId) {
   let dragging = false;
   setInterval(() => {
     if (!S) return;
-    if (S.playing && !au.paused && au.readyState > 2 && !dragging) {
+    if (S.playing && !au.paused && au.readyState > 2 && !au.seeking && !dragging && target() > 0) {
       if (Math.abs(au.currentTime - target()) > 0.35) au.currentTime = target();
     }
     if (!dragging) paintTime();
+    paintStatus();
   }, 250);
   function paintTime() {
     const d = au.duration || 0, c = au.currentTime || 0;
@@ -504,7 +597,7 @@ function initParty(partyId) {
   }
 
   // ---- controls ----
-  const togglePlay = () => { if (canCtl() && S && S.tracks.length) send(S.playing ? { t: 'pause' } : { t: 'play', pos: au.currentTime || S.pos }); };
+  const togglePlay = () => { if (canCtl() && S && S.tracks.length) send(S.playing || S.gate ? { t: 'pause' } : { t: 'play', pos: au.currentTime || S.pos }); };
   const next = () => { if (canCtl() && S && S.current + 1 < S.tracks.length) send({ t: 'select', i: S.current + 1 }); };
   const prev = () => { if (canCtl() && S && S.tracks.length) send(au.currentTime > 3 || S.current === 0 ? { t: 'seek', pos: 0 } : { t: 'select', i: S.current - 1 }); };
   $('pp').onclick = togglePlay; $('next').onclick = next; $('prev').onclick = prev;

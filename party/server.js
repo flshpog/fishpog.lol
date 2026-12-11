@@ -31,6 +31,7 @@ function publicState(p) {
   return {
     tracks: p.tracks.map((t) => ({ id: t.id, title: t.title, artist: t.artist, cover: !!t.cover })),
     current: p.current, playing: p.playing, pos: p.pos, at: p.at,
+    gate: p.gate ? { n: p.gate.n, id: p.gate.id, ready: p.gate.ready.size, total: p.clients.size } : null,
     open: p.open, name: p.name, now: Date.now(),
     listeners: [...p.clients].map((c) => ({ n: c.nick || 'guest', h: c.isHost })),
   };
@@ -63,6 +64,36 @@ async function extractAudio(src, dst) {
     r = await ffmpeg([...base, '-c:a', 'aac', '-b:a', '192k', dst]);
   }
   return r.code === 0 ? { ok: true } : { failed: true, err: r.err };
+}
+// Start gate: a track only starts from 0 once every listener has it downloaded (or GATE_MS passes),
+// and then starts at one shared moment a few hundred ms ahead, so nobody is dropped in late and silent.
+const GATE_MS = +process.env.GATE_MS || 8000;
+const START_DELAY_MS = 350;
+function openGate(p, g) {
+  if (p.gate !== g) return;
+  clearTimeout(g.timer);
+  p.gate = null;
+  p.playing = true; p.pos = 0; p.at = Date.now() + START_DELAY_MS;
+  broadcast(p);
+}
+function checkGate(p) {
+  const g = p.gate;
+  if (!g) return;
+  for (const c of p.clients) if (!g.ready.has(c)) return;
+  openGate(p, g);
+}
+function stopGate(p) {
+  if (p.gate) { clearTimeout(p.gate.timer); p.gate = null; }
+}
+function startGate(p) {
+  stopGate(p);
+  const t = p.tracks[p.current];
+  if (!t) return;
+  p.gateN = (p.gateN || 0) + 1;
+  const g = { n: p.gateN, id: t.id, ready: new Set(), timer: null };
+  g.timer = setTimeout(() => openGate(p, g), GATE_MS);
+  p.gate = g;
+  p.playing = false; p.pos = 0; p.at = Date.now();
 }
 const livePos = (p) => (p.playing ? p.pos + (Date.now() - p.at) / 1000 : p.pos);
 
@@ -206,9 +237,18 @@ wss.on('connection', (ws, req) => {
       ws.lastReact = Date.now();
       return emit(p, { t: 'react', e: m.e, n: ws.nick });
     }
+    if (m.t === 'ready') {
+      const g = p.gate;
+      if (g && m.id === g.id && m.n === g.n && !g.ready.has(ws)) {
+        g.ready.add(ws);
+        checkGate(p);
+        if (p.gate) broadcast(p);
+      }
+      return;
+    }
     if (m.t === 'ended') {
       if (m.i === p.current && p.playing) {
-        if (p.current + 1 < p.tracks.length) { p.current++; p.pos = 0; p.at = Date.now(); }
+        if (p.current + 1 < p.tracks.length) { p.current++; startGate(p); }
         else { p.playing = false; p.pos = 0; p.at = Date.now(); }
         broadcast(p);
       }
@@ -217,12 +257,18 @@ wss.on('connection', (ws, req) => {
     if (!(ws.isHost || p.open)) return;
     const n = p.tracks.length;
     switch (m.t) {
-      case 'play': if (!n) return; p.pos = Math.max(0, +m.pos || 0); p.at = Date.now(); p.playing = true; break;
-      case 'pause': p.pos = livePos(p); p.at = Date.now(); p.playing = false; break;
-      case 'seek': p.pos = Math.max(0, +m.pos || 0); p.at = Date.now(); break;
+      case 'play': {
+        if (!n) return;
+        const pos = Math.max(0, +m.pos || 0);
+        if (pos < 0.5) startGate(p);
+        else { stopGate(p); p.pos = pos; p.at = Date.now(); p.playing = true; }
+        break;
+      }
+      case 'pause': stopGate(p); p.pos = Math.max(0, livePos(p)); p.at = Date.now(); p.playing = false; break;
+      case 'seek': stopGate(p); p.pos = Math.max(0, +m.pos || 0); p.at = Date.now(); break;
       case 'select':
         if (!Number.isInteger(m.i) || m.i < 0 || m.i >= n) return;
-        p.current = m.i; p.pos = 0; p.at = Date.now(); p.playing = true; break;
+        p.current = m.i; startGate(p); break;
       case 'move': {
         const { from, to } = m;
         if (!Number.isInteger(from) || !Number.isInteger(to) || from < 0 || to < 0 || from >= n || to >= n || from === to) return;
@@ -236,7 +282,7 @@ wss.on('connection', (ws, req) => {
     }
     broadcast(p);
   });
-  ws.on('close', () => { p.clients.delete(ws); broadcast(p); });
+  ws.on('close', () => { p.clients.delete(ws); checkGate(p); broadcast(p); });
 });
 
 setInterval(() => {
@@ -247,6 +293,7 @@ setInterval(() => {
   const now = Date.now();
   for (const [id, p] of parties) {
     if (!p.clients.size && now - p.last > IDLE_MS) {
+      stopGate(p);
       fs.rm(p.dir, { recursive: true, force: true }, () => {});
       parties.delete(id);
     }
