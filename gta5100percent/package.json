@@ -1,0 +1,14 @@
+{
+  "name": "gta5-100-percent-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline GTA V completion map and achievement tracker. No accounts, no network.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "dev:lan": "node scripts/dev-server.mjs --lan",
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate.mjs",
+    "tiles": "node scripts/make-tiles.mjs"
+  }
+}

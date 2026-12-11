@@ -1,0 +1,28 @@
+{
+  "layer": "sonar-dock",
+  "markers": [
+    {
+      "id": "sonar-dock-001",
+      "layer": "sonar-dock",
+      "name": "Sonar Collections Dock",
+      "x": -1598.36,
+      "y": 5252.84,
+      "z": 0.0,
+      "region": "Paleto Cove",
+      "tip": "Submersible and a Dinghy spawn at this jetty once the dock is owned. Each barrel pays $23,000.",
+      "character": "any",
+      "requires": "Available after The Merryweather Heist",
+      "price": 250000,
+      "owner": [
+        "Michael",
+        "Franklin",
+        "Trevor"
+      ],
+      "underwater": false,
+      "needsAircraft": false,
+      "info": true,
+      "unverified": false,
+      "sourceNote": "Position = submersible vehicle generator in vehicle_gen_controller script (two separately published decompiles of the game script (calamity-inc and root-cause repos), identical values); the Dinghy generator sits 10 units away. Price $250,000 and any-protagonist purchase from gta.wiki Sonar Collections Dock page."
+    }
+  ]
+}

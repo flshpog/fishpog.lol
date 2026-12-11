@@ -1,0 +1,551 @@
+{
+  "layer": "misc-100",
+  "markers": [
+    {
+      "id": "misc-100-001",
+      "layer": "misc-100",
+      "name": "Downtown Cab Co. (private fares)",
+      "x": 898.3718,
+      "y": -177.07635,
+      "z": 72.68348,
+      "region": "East Vinewood",
+      "tip": "Buy it as Franklin, then take a private fare when the manager phones. Normal taxi fares do not count.",
+      "character": "Franklin",
+      "subtype": "taxi",
+      "requires": "own Downtown Cab Co.",
+      "achievements": [
+        "alls-fare-in-love-and-war"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c property blip table, root-cause/v-decompiled-scripts)"
+    },
+    {
+      "id": "misc-100-002",
+      "layer": "misc-100",
+      "name": "McKenzie Field (arms trafficking, air)",
+      "x": 2133.3525,
+      "y": 4784.4575,
+      "z": 40.0637,
+      "region": "Grapeseed",
+      "tip": "Five plane runs for Oscar. All 10 air and ground runs are needed.",
+      "character": "Trevor",
+      "subtype": "arms-trafficking",
+      "requires": "own McKenzie Field Hangar",
+      "achievements": [
+        "tp-industries-arms-race"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 105"
+    },
+    {
+      "id": "misc-100-003",
+      "layer": "misc-100",
+      "name": "McKenzie Field (arms trafficking, ground)",
+      "x": 2151.1934,
+      "y": 4797.4414,
+      "z": 40.1541,
+      "region": "Grapeseed",
+      "tip": "Five buggy runs for Oscar, night time.",
+      "character": "Trevor",
+      "subtype": "arms-trafficking",
+      "requires": "own McKenzie Field Hangar",
+      "achievements": [
+        "tp-industries-arms-race"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 106"
+    },
+    {
+      "id": "misc-100-004",
+      "layer": "misc-100",
+      "name": "Maude's trailer (bail bonds)",
+      "x": 2726.1,
+      "y": 4145,
+      "z": 44.3,
+      "region": "Grapeseed",
+      "tip": "Bring one target back alive for the achievement. Four targets, sent by email one at a time.",
+      "character": "Trevor",
+      "subtype": "bail-bonds",
+      "requires": "after Mr. Philips",
+      "achievements": [
+        "wanted-alive-or-alive"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled randomchar_controller.c launch table, root-cause/v-decompiled-scripts), entry Maude1"
+    },
+    {
+      "id": "misc-100-005",
+      "layer": "misc-100",
+      "name": "Bail bond target: quarry",
+      "x": 2956.3489,
+      "y": 2795.9553,
+      "z": 39.9217,
+      "region": "Davis Quartz",
+      "tip": "He runs. Stun gun or shoot the tyres, do not kill him.",
+      "character": "Trevor",
+      "subtype": "bail-bonds",
+      "info": true,
+      "achievements": [
+        "wanted-alive-or-alive"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled bailbond_launcher.c target table, root-cause/v-decompiled-scripts). Which email matches which spot follows the table order"
+    },
+    {
+      "id": "misc-100-006",
+      "layer": "misc-100",
+      "name": "Bail bond target: barn",
+      "x": 162.5572,
+      "y": 2289.1577,
+      "z": 93.1489,
+      "region": "Great Chaparral",
+      "tip": "Has armed friends with him. Deal with them, keep him alive.",
+      "character": "Trevor",
+      "subtype": "bail-bonds",
+      "info": true,
+      "achievements": [
+        "wanted-alive-or-alive"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled bailbond_launcher.c target table, root-cause/v-decompiled-scripts). Which email matches which spot follows the table order"
+    },
+    {
+      "id": "misc-100-007",
+      "layer": "misc-100",
+      "name": "Bail bond target: mountain top",
+      "x": 515.5,
+      "y": 5494.33,
+      "z": 766.77,
+      "region": "Mount Chiliad",
+      "tip": "He jumps off with a parachute. Bring your own or a helicopter.",
+      "character": "Trevor",
+      "subtype": "bail-bonds",
+      "info": true,
+      "achievements": [
+        "wanted-alive-or-alive"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled bailbond_launcher.c target table, root-cause/v-decompiled-scripts). Which email matches which spot follows the table order"
+    },
+    {
+      "id": "misc-100-008",
+      "layer": "misc-100",
+      "name": "Bail bond target: hobo camp",
+      "x": 1427.9722,
+      "y": 6351.139,
+      "z": 22.9853,
+      "region": "Dignity Village",
+      "tip": "Camp near the north coast road. He gives up fairly easily.",
+      "character": "Trevor",
+      "subtype": "bail-bonds",
+      "info": true,
+      "achievements": [
+        "wanted-alive-or-alive"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled bailbond_launcher.c target table, root-cause/v-decompiled-scripts). Which email matches which spot follows the table order"
+    },
+    {
+      "id": "misc-100-009",
+      "layer": "misc-100",
+      "name": "LSIA airfield (Three Man Army)",
+      "x": -1271.6487,
+      "y": -3380.6853,
+      "z": 12.9451,
+      "region": "LSIA",
+      "tip": "Hang out with all three together, then hold a 3 star wanted level for 3 minutes. The airfield gives the stars for free.",
+      "character": "any",
+      "subtype": "wanted",
+      "requires": "after Friends Reunited, all three alive",
+      "achievements": [
+        "three-man-army"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled vehicle_gen_controller.c, LSIA hangar slot, root-cause/v-decompiled-scripts). Used only as a point on the airfield"
+    },
+    {
+      "id": "misc-100-010",
+      "layer": "misc-100",
+      "name": "Deep water for sharks",
+      "x": -2800,
+      "y": -1500,
+      "z": 0,
+      "region": "Ocean west of Del Perro",
+      "tip": "Swim or jet ski out until the water on the minimap goes dark, then wait in the water for the red dot.",
+      "character": "any",
+      "subtype": "shark",
+      "achievements": [
+        "out-of-your-depth"
+      ],
+      "unverified": true,
+      "sourceNote": "estimated from description, not sourced: any deep ocean works, this is just an open sea point off the city"
+    },
+    {
+      "id": "misc-100-011",
+      "layer": "misc-100",
+      "name": "Cinema: Ten Cent Theater",
+      "x": 394.368,
+      "y": -711.8287,
+      "z": 28.2877,
+      "region": "Textile City",
+      "tip": "Watch any film once for the cinema tick. Friends count too.",
+      "character": "any",
+      "subtype": "cinema",
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 113"
+    },
+    {
+      "id": "misc-100-012",
+      "layer": "misc-100",
+      "name": "Cinema: Doppler",
+      "x": 283.7833,
+      "y": 200.428,
+      "z": 103.3739,
+      "region": "Downtown Vinewood",
+      "tip": "Other cinema, same tick.",
+      "character": "any",
+      "subtype": "cinema",
+      "info": true,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 112"
+    },
+    {
+      "id": "misc-100-013",
+      "layer": "misc-100",
+      "name": "Cinema: Tivoli",
+      "x": -1422.673,
+      "y": -214.3225,
+      "z": 45.9932,
+      "region": "Morningwood",
+      "tip": "Other cinema, same tick.",
+      "character": "any",
+      "subtype": "cinema",
+      "info": true,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 114"
+    },
+    {
+      "id": "misc-100-014",
+      "layer": "misc-100",
+      "name": "Store to hold up (24/7, Strawberry)",
+      "x": 24.088,
+      "y": -1345.6227,
+      "z": 29.5082,
+      "region": "Strawberry",
+      "tip": "Aim a gun at the clerk until the till is empty, then leave. One hold up is enough.",
+      "character": "any",
+      "subtype": "store",
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "game script (decompiled shoprobberies.c) and qb-core shop list (24.47, -1346.62)"
+    },
+    {
+      "id": "misc-100-015",
+      "layer": "misc-100",
+      "name": "Chop (walk and fetch), Forum Drive",
+      "x": -11.1495,
+      "y": -1425.5645,
+      "z": 29.6737,
+      "region": "Strawberry",
+      "tip": "Take Chop for a walk and throw the ball once.",
+      "character": "Franklin",
+      "subtype": "chop",
+      "requires": "after Chop",
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 138"
+    },
+    {
+      "id": "misc-100-016",
+      "layer": "misc-100",
+      "name": "Chop (walk and fetch), Vinewood Hills",
+      "x": 18.1531,
+      "y": 535.2469,
+      "z": 170.6324,
+      "region": "Vinewood Hills",
+      "tip": "Chop moves here with Franklin later in the story.",
+      "character": "Franklin",
+      "subtype": "chop",
+      "info": true,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 139"
+    },
+    {
+      "id": "misc-100-017",
+      "layer": "misc-100",
+      "name": "Booty call (Vanilla Unicorn)",
+      "x": 130.1238,
+      "y": -1300.2657,
+      "z": 28.2811,
+      "region": "Strawberry",
+      "tip": "Fill a dancer's like meter in private dances, take her home, then phone her later for the booty call.",
+      "character": "any",
+      "subtype": "booty-call",
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 94"
+    },
+    {
+      "id": "misc-100-018",
+      "layer": "misc-100",
+      "name": "Prostitute (night)",
+      "x": 140,
+      "y": -1330,
+      "z": 29,
+      "region": "Strawberry",
+      "tip": "After dark, stop a car beside one of the women on the pavements round here and sound the horn.",
+      "character": "any",
+      "subtype": "prostitute",
+      "time": "night",
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": true,
+      "sourceNote": "estimated from description, not sourced: streets near the Vanilla Unicorn, exact spawn points vary"
+    },
+    {
+      "id": "misc-100-019",
+      "layer": "misc-100",
+      "name": "Friend activity: bar",
+      "x": 250.3522,
+      "y": -1011.4058,
+      "z": 28.2686,
+      "region": "Pillbox Hill",
+      "tip": "Phone a friend, pick them up and drink at any bar.",
+      "character": "any",
+      "subtype": "friend-bar",
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 120"
+    },
+    {
+      "id": "misc-100-020",
+      "layer": "misc-100",
+      "name": "Bar",
+      "x": -1390.4315,
+      "y": -583.671,
+      "z": 29.2231,
+      "region": "Del Perro",
+      "tip": "Another bar for the friend drink.",
+      "character": "any",
+      "subtype": "friend-bar",
+      "info": true,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 117"
+    },
+    {
+      "id": "misc-100-021",
+      "layer": "misc-100",
+      "name": "Bar",
+      "x": -259.5521,
+      "y": 6288.3364,
+      "z": 30.4584,
+      "region": "Paleto Bay",
+      "tip": "Another bar for the friend drink.",
+      "character": "any",
+      "subtype": "friend-bar",
+      "info": true,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 118"
+    },
+    {
+      "id": "misc-100-022",
+      "layer": "misc-100",
+      "name": "Bar",
+      "x": 984.4781,
+      "y": -109.0157,
+      "z": 73.333,
+      "region": "East Vinewood",
+      "tip": "Another bar for the friend drink.",
+      "character": "any",
+      "subtype": "friend-bar",
+      "info": true,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 119"
+    },
+    {
+      "id": "misc-100-023",
+      "layer": "misc-100",
+      "name": "Bar",
+      "x": 496.759,
+      "y": -1543.728,
+      "z": 28.2452,
+      "region": "Rancho",
+      "tip": "Another bar for the friend drink.",
+      "character": "any",
+      "subtype": "friend-bar",
+      "info": true,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 121"
+    },
+    {
+      "id": "misc-100-024",
+      "layer": "misc-100",
+      "name": "Bar",
+      "x": -136.5119,
+      "y": 6380.4336,
+      "z": 30.5182,
+      "region": "Paleto Bay",
+      "tip": "Another bar for the friend drink.",
+      "character": "any",
+      "subtype": "friend-bar",
+      "info": true,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 122"
+    },
+    {
+      "id": "misc-100-025",
+      "layer": "misc-100",
+      "name": "Bar",
+      "x": 225.0345,
+      "y": 302.9392,
+      "z": 104.5327,
+      "region": "Downtown Vinewood",
+      "tip": "Another bar for the friend drink.",
+      "character": "any",
+      "subtype": "friend-bar",
+      "info": true,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 123"
+    },
+    {
+      "id": "misc-100-026",
+      "layer": "misc-100",
+      "name": "Bar",
+      "x": 2002.5234,
+      "y": 3052.922,
+      "z": 46.2141,
+      "region": "Grand Senora Desert",
+      "tip": "Another bar for the friend drink.",
+      "character": "any",
+      "subtype": "friend-bar",
+      "info": true,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 124"
+    },
+    {
+      "id": "misc-100-027",
+      "layer": "misc-100",
+      "name": "Friend activity: cinema",
+      "x": 394.368,
+      "y": -711.8287,
+      "z": 28.2877,
+      "region": "Textile City",
+      "tip": "Take a friend to see a film.",
+      "character": "any",
+      "subtype": "friend-cinema",
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 113"
+    },
+    {
+      "id": "misc-100-028",
+      "layer": "misc-100",
+      "name": "Friend activity: darts",
+      "x": 1992.27,
+      "y": 3050.6,
+      "z": 47.89,
+      "region": "Grand Senora Desert",
+      "tip": "Take a friend to the desert bar and play darts.",
+      "character": "any",
+      "subtype": "friend-darts",
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 67"
+    },
+    {
+      "id": "misc-100-029",
+      "layer": "misc-100",
+      "name": "Friend activity: strip club",
+      "x": 130.1238,
+      "y": -1300.2657,
+      "z": 28.2811,
+      "region": "Strawberry",
+      "tip": "Take a friend to the strip club.",
+      "character": "any",
+      "subtype": "friend-strip-club",
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 94"
+    },
+    {
+      "id": "misc-100-030",
+      "layer": "misc-100",
+      "name": "Friend activity: golf (optional)",
+      "x": -1370.6245,
+      "y": 56.1227,
+      "z": 52.70337,
+      "region": "Richman",
+      "tip": "Golf with a friend is on the list but not needed.",
+      "character": "any",
+      "subtype": "friend-golf",
+      "info": true,
+      "achievements": [],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 68"
+    },
+    {
+      "id": "misc-100-031",
+      "layer": "misc-100",
+      "name": "Friend activity: tennis (optional)",
+      "x": -1166.5565,
+      "y": -1614.499,
+      "z": 3.1734,
+      "region": "Vespucci Beach",
+      "tip": "Tennis with a friend is on the list but not needed.",
+      "character": "any",
+      "subtype": "friend-tennis",
+      "info": true,
+      "achievements": [],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 96"
+    }
+  ]
+}

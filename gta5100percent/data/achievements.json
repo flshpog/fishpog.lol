@@ -1,0 +1,2421 @@
+[
+  {
+    "id": "welcome-to-los-santos",
+    "name": "Welcome to Los Santos",
+    "description": "You repo'd a car and raced it through the heart of a sun-soaked metropolis.",
+    "mode": "story",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish the mission Franklin and Lamar."
+      }
+    ]
+  },
+  {
+    "id": "a-friendship-resurrected",
+    "name": "A Friendship Resurrected",
+    "description": "With friends like this who needs enemies?",
+    "mode": "story",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish the mission Fame or Shame."
+      }
+    ]
+  },
+  {
+    "id": "a-fair-days-pay",
+    "name": "A Fair Day's Pay",
+    "description": "It's time for a little getaway.",
+    "mode": "story",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish the mission Caida Libre."
+      }
+    ]
+  },
+  {
+    "id": "the-moment-of-truth",
+    "name": "The Moment of Truth",
+    "description": "You have uncovered the truth about Brad.",
+    "mode": "story",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish the mission Bury the Hatchet."
+      }
+    ]
+  },
+  {
+    "id": "to-live-or-die-in-los-santos",
+    "name": "To Live or Die in Los Santos",
+    "description": "Completed the final mission.",
+    "mode": "story",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish any of the three final missions."
+      }
+    ]
+  },
+  {
+    "id": "diamond-hard",
+    "name": "Diamond Hard",
+    "description": "You cleaned out Vangelico to pay back Martin Madrazo.",
+    "mode": "story",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish The Jewel Store Job."
+      }
+    ]
+  },
+  {
+    "id": "subversive",
+    "name": "Subversive",
+    "description": "You stole an experimental super weapon from Merryweather... and gave it back.",
+    "mode": "story",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish The Merryweather Heist."
+      }
+    ]
+  },
+  {
+    "id": "blitzed",
+    "name": "Blitzed",
+    "description": "You performed a classic blitz play.",
+    "mode": "story",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish the mission Blitz Play."
+      }
+    ]
+  },
+  {
+    "id": "small-town-big-job",
+    "name": "Small Town, Big Job",
+    "description": "You made a big impression at the Paleto Bay Chicken Festival.",
+    "mode": "story",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish The Paleto Score."
+      }
+    ]
+  },
+  {
+    "id": "the-government-gimps",
+    "name": "The Government Gimps",
+    "description": "You recovered sensitive information from a highly defended federal building.",
+    "mode": "story",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish The Bureau Raid."
+      }
+    ]
+  },
+  {
+    "id": "the-big-one",
+    "name": "The Big One!",
+    "description": "This ain't no dream no more.",
+    "mode": "story",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish The Big Score."
+      }
+    ]
+  },
+  {
+    "id": "solid-gold-baby",
+    "name": "Solid Gold, Baby!",
+    "description": "Earn any 70 Gold Medals on Missions, Strangers and Freaks.",
+    "mode": "story",
+    "tags": [
+      "solo",
+      "grind"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Open the pause menu replay lists (Missions, Strangers and Freaks) and count the golds you already have"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Replay the short, easy missions first and pick up their golds"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Reach 70 gold medals in total across story missions and Strangers and Freaks"
+      }
+    ],
+    "unverified": true,
+    "notes": "Any 70 golds count, from story missions and Strangers and Freaks in any mix. Hobby medals (races, flight school, shooting range) do not count. Total available is unconfirmed: one guide says 115 (69 story + 46 S&F), another says 116 (71 + 45). Either way you can skip about 45. Gold objectives can be collected over several replays of the same mission, except objectives a death voids (time, accuracy, damage). Replays are from the pause menu, so nothing here is missable."
+  },
+  {
+    "id": "career-criminal",
+    "name": "Career Criminal",
+    "description": "Attain 100% Game Completion.",
+    "mode": "story",
+    "tags": [
+      "solo",
+      "grind"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [
+      "spaceship",
+      "letter-scraps",
+      "under-the-bridge",
+      "stunt-jumps",
+      "knife-flights",
+      "random-events",
+      "strangers-freaks",
+      "hobbies",
+      "properties",
+      "misc-100"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish all 69 story missions (including the 5 Lester assassinations)"
+      },
+      {
+        "id": "s2",
+        "type": "layer",
+        "layer": "strangers-freaks",
+        "need": 20,
+        "text": "Finish the 20 Strangers and Freaks missions that count"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Complete 42 hobbies and pastimes (see the 100% tab for the list)"
+      },
+      {
+        "id": "s4",
+        "type": "layer",
+        "layer": "random-events",
+        "need": 14,
+        "text": "Complete any 14 random events"
+      },
+      {
+        "id": "s5",
+        "type": "layer",
+        "layer": "spaceship",
+        "need": 50,
+        "text": "Collect all 50 spaceship parts"
+      },
+      {
+        "id": "s6",
+        "type": "layer",
+        "layer": "letter-scraps",
+        "need": 50,
+        "text": "Collect all 50 letter scraps"
+      },
+      {
+        "id": "s7",
+        "type": "layer",
+        "layer": "under-the-bridge",
+        "need": 25,
+        "text": "Fly under 25 bridges"
+      },
+      {
+        "id": "s8",
+        "type": "layer",
+        "layer": "stunt-jumps",
+        "need": 25,
+        "text": "Land 25 stunt jumps"
+      },
+      {
+        "id": "s9",
+        "type": "layer",
+        "layer": "knife-flights",
+        "need": 8,
+        "text": "Complete 8 knife flights"
+      },
+      {
+        "id": "s10",
+        "type": "manual",
+        "text": "Own 5 income properties (the strip club does not count)"
+      },
+      {
+        "id": "s11",
+        "type": "manual",
+        "text": "Buy a vehicle from an in-game website"
+      },
+      {
+        "id": "s12",
+        "type": "manual",
+        "text": "Walk Chop and play fetch with him"
+      },
+      {
+        "id": "s13",
+        "type": "manual",
+        "text": "Complete a booty call"
+      },
+      {
+        "id": "s14",
+        "type": "manual",
+        "text": "Pick up a prostitute"
+      },
+      {
+        "id": "s15",
+        "type": "manual",
+        "text": "Hold up a store"
+      },
+      {
+        "id": "s16",
+        "type": "manual",
+        "text": "Visit a cinema"
+      },
+      {
+        "id": "s17",
+        "type": "manual",
+        "text": "Friend activities: bar, cinema, strip club and darts with a friend"
+      },
+      {
+        "id": "s18",
+        "type": "manual",
+        "text": "Check the pause menu stats or the Social Club checklist reads 100%"
+      }
+    ],
+    "notes": "Mirrors the in-game 100% checklist; the 100% tab has every item. The Social Club checklist is the source of truth if numbers disagree. Omega's last mission needs the 50 spaceship parts and Dreyfuss needs the 50 letter scraps, so those two collectibles are needed in full. One wiki also lists \"buy stocks\" and \"watch TV\" among the misc tasks, so do both to be safe. All 20 counted Strangers and Freaks are Franklin's, so 100% stays reachable on any ending."
+  },
+  {
+    "id": "san-andreas-sightseer",
+    "name": "San Andreas Sightseer",
+    "description": "Explore all of Los Santos and Blaine County.",
+    "mode": "story",
+    "tags": [
+      "solo",
+      "grind"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Open the pause map and note which areas are still fogged"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Fly low strips over the land in a fast aircraft until the land is uncovered"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Sweep the coast and the surrounding sea to clear the edges",
+        "unverified": true
+      },
+      {
+        "id": "s4",
+        "type": "manual",
+        "text": "Check the far corners and small leftover patches of fog"
+      }
+    ],
+    "notes": "Uncover the fog on the pause map. A jet or fast helicopter flown in back-and-forth strips is quickest. One guide says it pops at roughly 95% revealed, sea included; that figure is from a single source. Any character works and progress is shared."
+  },
+  {
+    "id": "alls-fare-in-love-and-war",
+    "name": "All's Fare in Love and War",
+    "description": "Purchase Downtown Cab Co. and complete a private fare.",
+    "mode": "story",
+    "tags": [
+      "solo",
+      "quick-win"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [
+      "misc-100"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "As Franklin, buy Downtown Cab Co. (about $200,000)"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Wait for the manager to phone with a private fare and accept it"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Complete that private fare as Franklin"
+      }
+    ],
+    "notes": "Franklin only. The call comes at random after the purchase; saving or sleeping moves time on. Ordinary taxi fares do not count, it has to be one of the private fares the manager phones about. Franklin survives every ending, so it is not ending locked."
+  },
+  {
+    "id": "tp-industries-arms-race",
+    "name": "TP Industries Arms Race",
+    "description": "Purchase McKenzie Field Hangar and win the arms race.",
+    "mode": "story",
+    "tags": [
+      "solo",
+      "missable"
+    ],
+    "owned": false,
+    "lockedByEnding": [
+      "A"
+    ],
+    "layers": [
+      "misc-100"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "As Trevor, buy McKenzie Field Hangar (about $150,000)"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Complete the 5 air trafficking runs (plane)",
+        "unverified": true
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Complete the 5 ground trafficking runs (dune buggy)",
+        "unverified": true
+      }
+    ],
+    "notes": "Trevor only, so ending A (Trevor dies) locks it unless it was already finished. The 5 air + 5 ground split comes from one guide; the achievement pops when the last arms trafficking mission is done."
+  },
+  {
+    "id": "multi-disciplined",
+    "name": "Multi-Disciplined",
+    "description": "Attain a gold medal in all applicable hobbies and pastimes.",
+    "mode": "story",
+    "tags": [
+      "solo"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [
+      "hobbies"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Gold on any one shooting range challenge at Ammu-Nation"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Gold on any one flight school lesson"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "1st place in any one triathlon"
+      },
+      {
+        "id": "s4",
+        "type": "manual",
+        "text": "1st place in any one sea race"
+      },
+      {
+        "id": "s5",
+        "type": "manual",
+        "text": "1st place in any one street race (unlocked by Hao's Shift Work as Franklin)"
+      },
+      {
+        "id": "s6",
+        "type": "manual",
+        "text": "1st place in any one offroad race"
+      }
+    ],
+    "notes": "Six hobby types award medals, and you need one gold in each type, not gold in every event. Golf, tennis, darts, parachuting and the strip club have no medals so they are not part of this (they still matter for 100%). Any character can earn each gold."
+  },
+  {
+    "id": "from-beyond-the-stars",
+    "name": "From Beyond the Stars",
+    "description": "Collect and return all spaceship parts.",
+    "mode": "story",
+    "tags": [
+      "solo",
+      "grind"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [
+      "spaceship"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "As Franklin, meet Omega (Far Out) to start the hunt"
+      },
+      {
+        "id": "s2",
+        "type": "layer",
+        "layer": "spaceship",
+        "need": 50,
+        "text": "Collect all 50 spaceship parts"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "As Franklin, return to Omega and finish The Final Frontier"
+      }
+    ],
+    "notes": "Parts only exist after Franklin has met Omega. Any character can pick them up but Franklin starts and ends the chain. Also needed for 100%."
+  },
+  {
+    "id": "a-mystery-solved",
+    "name": "A Mystery, Solved",
+    "description": "Solve the mystery of Leonora Johnson.",
+    "mode": "story",
+    "tags": [
+      "solo",
+      "grind"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [
+      "letter-scraps"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "layer",
+        "layer": "letter-scraps",
+        "need": 50,
+        "text": "Collect all 50 letter scraps"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "As Franklin, start A Starlet in Vinewood and deal with Peter Dreyfuss"
+      }
+    ],
+    "notes": "Scraps can be collected by anyone from the start of the game. The closing mission is Franklin's. Also needed for 100%."
+  },
+  {
+    "id": "waste-management",
+    "name": "Waste Management",
+    "description": "Purchase the old dock and collect all nuclear waste.",
+    "mode": "story",
+    "tags": [
+      "solo",
+      "grind"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [
+      "nuclear-waste",
+      "sonar-dock"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Buy the Sonar Collections Dock in Paleto Cove"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Take the submersible moored at the dock"
+      },
+      {
+        "id": "s3",
+        "type": "layer",
+        "layer": "nuclear-waste",
+        "need": 30,
+        "text": "Collect all 30 nuclear waste barrels"
+      }
+    ],
+    "notes": "The barrels only appear once the dock is owned, and the dock's submersible has the sonar that pings them. Each barrel pays out, so the dock pays for itself. Not needed for 100%."
+  },
+  {
+    "id": "red-mist",
+    "name": "Red Mist",
+    "description": "Complete all Rampages.",
+    "mode": "story",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish all 5 of Trevor's Rampages."
+      }
+    ],
+    "notes": "Trevor only; would be locked by ending A if not already done."
+  },
+  {
+    "id": "show-off",
+    "name": "Show Off",
+    "description": "Complete all Stunt Jumps.",
+    "mode": "story",
+    "tags": [
+      "solo",
+      "grind"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [
+      "stunt-jumps"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "layer",
+        "layer": "stunt-jumps",
+        "need": 50,
+        "text": "Land all 50 stunt jumps cleanly"
+      }
+    ],
+    "notes": "A jump only counts if you land on your wheels in the target area. A fast bike is the easiest tool for most of them. 100% only needs 25, this needs all 50. The game lists it as shared with GTA Online, but the story mode jumps are the sure route."
+  },
+  {
+    "id": "kifflom",
+    "name": "Kifflom!",
+    "description": "Complete your path to enlightenment... or not.",
+    "mode": "story",
+    "tags": [
+      "solo",
+      "missable",
+      "grind"
+    ],
+    "owned": false,
+    "lockedByEnding": [
+      "B"
+    ],
+    "layers": [
+      "epsilon"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "As Michael, take the Epsilon identity test on their website, then find the marker and do Seeking the Truth"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Donate $500 on the Epsilon website"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Accepting the Truth: meet Marnie, then donate $5,000"
+      },
+      {
+        "id": "s4",
+        "type": "manual",
+        "text": "Assuming the Truth: deliver car 1 of 5, a Declasse Tornado"
+      },
+      {
+        "id": "s5",
+        "type": "manual",
+        "text": "Deliver car 2 of 5, a Pegassi Vacca"
+      },
+      {
+        "id": "s6",
+        "type": "manual",
+        "text": "Deliver car 3 of 5, a Benefactor Surano"
+      },
+      {
+        "id": "s7",
+        "type": "manual",
+        "text": "Deliver car 4 of 5, an Enus Super Diamond"
+      },
+      {
+        "id": "s8",
+        "type": "manual",
+        "text": "Deliver car 5 of 5, a Dinka Double-T"
+      },
+      {
+        "id": "s9",
+        "type": "manual",
+        "text": "Chasing the Truth: scan for the artefacts, then donate $10,000"
+      },
+      {
+        "id": "s10",
+        "type": "manual",
+        "text": "Bearing the Truth: buy the Epsilon robes ($25,000) and wear them for 10 days in a row"
+      },
+      {
+        "id": "s11",
+        "type": "manual",
+        "text": "Delivering the Truth: fly the plane from Fort Zancudo to Sandy Shores"
+      },
+      {
+        "id": "s12",
+        "type": "manual",
+        "text": "Exercising the Truth: walk 5 miles in the desert wearing the robes"
+      },
+      {
+        "id": "s13",
+        "type": "manual",
+        "text": "Unknowing the Truth: bring $50,000 and the robes, then finish the final mission (steal or deliver the cash)"
+      }
+    ],
+    "notes": "Michael only, so ending B (Michael dies) locks it unless the chain was already finished. Donations total $40,500 plus $50,000 carried into the final mission. Wear the robes for the whole 10 days as Michael; sleeping as Michael passes time fastest. The desert walk must be on foot in the robes. Finishing the last mission is what counts; keeping the $2.1M is the profitable choice. Known snag: a step sometimes fails to trigger after a donation or after the cars, and passing time (sleep, or a trip to Online and back) usually moves it on. Finishing this also unlocks Cris Formage for Cult Movie."
+  },
+  {
+    "id": "three-man-army",
+    "name": "Three Man Army",
+    "description": "Survive 3 minutes on at least a 3 star Wanted Level with all three characters together off mission.",
+    "mode": "story",
+    "tags": [
+      "solo",
+      "missable",
+      "quick-win"
+    ],
+    "owned": false,
+    "lockedByEnding": [
+      "A",
+      "B"
+    ],
+    "layers": [
+      "misc-100"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Off mission, phone the other two protagonists and ask each to hang out"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Pick both up so all three are together"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Get a 3 star wanted level (or higher)"
+      },
+      {
+        "id": "s4",
+        "type": "manual",
+        "text": "Keep all three alive and wanted at 3+ stars for 3 minutes"
+      }
+    ],
+    "notes": "Needs Michael, Franklin and Trevor alive and available as friends, so endings A and B both lock it. On ending C it can be done any time after the credits. Do not lose the stars before the 3 minutes are up. Sitting in a sturdy vehicle somewhere hard to reach, such as inside a tunnel, makes surviving simple. The LSIA airfield is a handy place to earn the stars."
+  },
+  {
+    "id": "out-of-your-depth",
+    "name": "Out of Your Depth",
+    "description": "You're gonna need a bigger boat...",
+    "mode": "story",
+    "tags": [
+      "solo",
+      "quick-win"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [
+      "misc-100"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Take a boat or swim far out into deep water"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Swim around until a shark shows as a red blip on the radar"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Let the shark kill you"
+      }
+    ],
+    "notes": "Sharks only spawn in deep open water, so head well offshore and tread water. One guide says a shark wrecking your boat counts too. Any character."
+  },
+  {
+    "id": "altruist-acolyte",
+    "name": "Altruist Acolyte",
+    "description": "Deliver an unsuspecting victim to the Altruist Cult.",
+    "mode": "story",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "As Trevor, drive a hitchhiker from a random event to the Altruist camp."
+      }
+    ]
+  },
+  {
+    "id": "a-lot-of-cheddar",
+    "name": "A Lot of Cheddar",
+    "description": "Spend a total of $200 million across all three characters.",
+    "mode": "story",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Spend $200 million in total across the three characters."
+      }
+    ]
+  },
+  {
+    "id": "trading-pure-alpha",
+    "name": "Trading Pure Alpha",
+    "description": "Make a profit over your total investments in the stock market.",
+    "mode": "story",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "End up with more money out of the stock market than you put in."
+      }
+    ]
+  },
+  {
+    "id": "pimp-my-sidearm",
+    "name": "Pimp My Sidearm",
+    "description": "Fully mod a weapon.",
+    "mode": "story",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Buy every upgrade for one weapon at Ammu-Nation."
+      }
+    ]
+  },
+  {
+    "id": "wanted-alive-or-alive",
+    "name": "Wanted: Alive or Alive",
+    "description": "Deliver a bail bond target alive.",
+    "mode": "story",
+    "tags": [
+      "solo",
+      "missable"
+    ],
+    "owned": false,
+    "lockedByEnding": [
+      "A"
+    ],
+    "layers": [
+      "misc-100"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "As Trevor, meet Maude at her trailer near Grapeseed to unlock bail bonds"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Open Maude's email and work out where the target is hiding"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Capture the target without killing them (stun gun or a light hit after they give up)"
+      },
+      {
+        "id": "s4",
+        "type": "manual",
+        "text": "Drive the target to Maude alive"
+      }
+    ],
+    "notes": "Trevor only, so ending A locks it unless already done. There are 4 targets and one live delivery is enough. It is also missable on its own: if all four are killed there is nobody left to bring in."
+  },
+  {
+    "id": "los-santos-customs",
+    "name": "Los Santos Customs",
+    "description": "Fully mod a vehicle.",
+    "mode": "story",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Buy every upgrade category for one vehicle at a mod shop."
+      }
+    ]
+  },
+  {
+    "id": "close-shave",
+    "name": "Close Shave",
+    "description": "Complete all Under the Bridge and Knife Flight challenges.",
+    "mode": "story",
+    "tags": [
+      "solo",
+      "grind"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [
+      "under-the-bridge",
+      "knife-flights"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "layer",
+        "layer": "under-the-bridge",
+        "need": 50,
+        "text": "Fly under all 50 bridges"
+      },
+      {
+        "id": "s2",
+        "type": "layer",
+        "layer": "knife-flights",
+        "need": 15,
+        "text": "Complete all 15 knife flights"
+      }
+    ],
+    "notes": "100% only needs 25 bridges and 8 knife flights, this needs every one. A small helicopter is easiest for bridges; knife flights need a small plane tilted on its side through the gap. The game confirms each one with an on-screen counter, so watch for it before moving on."
+  },
+  {
+    "id": "a-new-perspective",
+    "name": "A New Perspective",
+    "description": "You played GTA V in first person mode for 15 hours.",
+    "mode": "story",
+    "tags": [
+      "solo",
+      "grind"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Switch to first person view"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Play 15 hours in total in first person"
+      }
+    ],
+    "notes": "Time adds up across sessions. The wiki lists it as shared between story mode and GTA Online. Simplest plan: do the collectible sweeps in first person so the hours come for free. Check that both on-foot and in-vehicle views are set to first person so time is not lost when you get in a car."
+  },
+  {
+    "id": "first-time-director",
+    "name": "First Time Director",
+    "description": "Enter Director Mode for the first time as an unlocked actor.",
+    "mode": "director",
+    "tags": [
+      "solo",
+      "quick-win"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "In story mode, off mission and on foot, open the Rockstar Editor menu and pick Director Mode"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Choose any unlocked actor and enter"
+      }
+    ],
+    "notes": "Director Mode will not open during a mission, with a wanted level or inside a vehicle. It can also be launched from the phone contacts."
+  },
+  {
+    "id": "vinewood-visionary",
+    "name": "Vinewood Visionary",
+    "description": "Create and export a video using the Rockstar Editor or enter Director Mode 5 times.",
+    "mode": "director",
+    "tags": [
+      "solo",
+      "quick-win"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Enter Director Mode 5 times (or export 1 video from the Rockstar Editor)"
+      }
+    ],
+    "notes": "Entering and leaving Director Mode five times is the quick route. The Location Scout run covers this on the way."
+  },
+  {
+    "id": "majestic",
+    "name": "Majestic",
+    "description": "Create and export 10 videos using the Rockstar Editor or enter Director Mode 10 times.",
+    "mode": "director",
+    "tags": [
+      "solo",
+      "quick-win"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Enter Director Mode 10 times (or export 10 videos from the Rockstar Editor)"
+      }
+    ],
+    "notes": "Same as Vinewood Visionary, just ten entries. Exporting ten videos is far slower."
+  },
+  {
+    "id": "method-actor",
+    "name": "Method Actor",
+    "description": "Enter Director Mode using any of your own GTA Online characters.",
+    "mode": "director",
+    "tags": [
+      "solo",
+      "quick-win"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Have at least one GTA Online character on the account"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "From story mode, open Director Mode, go to the Online Characters category and enter as your own character"
+      }
+    ],
+    "notes": "Your Online character already exists, so this is one trip into Director Mode."
+  },
+  {
+    "id": "location-scout",
+    "name": "Location Scout",
+    "description": "Visit all Locations in Director Mode.",
+    "mode": "director",
+    "tags": [
+      "solo",
+      "quick-win"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Load into: LS International Airport"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Load into: Docks"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Load into: LS Downtown"
+      },
+      {
+        "id": "s4",
+        "type": "manual",
+        "text": "Load into: Del Perro Pier"
+      },
+      {
+        "id": "s5",
+        "type": "manual",
+        "text": "Load into: Vinewood Hills"
+      },
+      {
+        "id": "s6",
+        "type": "manual",
+        "text": "Load into: Wind Farm"
+      },
+      {
+        "id": "s7",
+        "type": "manual",
+        "text": "Load into: Sandy Shores"
+      },
+      {
+        "id": "s8",
+        "type": "manual",
+        "text": "Load into: Stab City"
+      },
+      {
+        "id": "s9",
+        "type": "manual",
+        "text": "Load into: Fort Zancudo"
+      },
+      {
+        "id": "s10",
+        "type": "manual",
+        "text": "Load into: Canyon"
+      },
+      {
+        "id": "s11",
+        "type": "manual",
+        "text": "Load into: Cable Car"
+      },
+      {
+        "id": "s12",
+        "type": "manual",
+        "text": "Load into: Paleto Bay",
+        "unverified": true
+      },
+      {
+        "id": "s13",
+        "type": "manual",
+        "text": "Load into: The Lighthouse"
+      },
+      {
+        "id": "s14",
+        "type": "manual",
+        "text": "Load into: Vineyard"
+      },
+      {
+        "id": "s15",
+        "type": "manual",
+        "text": "Load into: Richards Majestic"
+      },
+      {
+        "id": "s16",
+        "type": "manual",
+        "text": "Load into: Golf Club"
+      },
+      {
+        "id": "s17",
+        "type": "manual",
+        "text": "Load into: Altruist Camp"
+      },
+      {
+        "id": "s18",
+        "type": "manual",
+        "text": "Load into: Power Station"
+      },
+      {
+        "id": "s19",
+        "type": "manual",
+        "text": "Load into: Sawmill"
+      },
+      {
+        "id": "s20",
+        "type": "manual",
+        "text": "Load into: Quarry Pit"
+      },
+      {
+        "id": "s21",
+        "type": "manual",
+        "text": "Load into: Land Act Dam"
+      },
+      {
+        "id": "s22",
+        "type": "manual",
+        "text": "Load into: Storm Drain"
+      },
+      {
+        "id": "s23",
+        "type": "manual",
+        "text": "Load into: Observatory"
+      },
+      {
+        "id": "s24",
+        "type": "manual",
+        "text": "Load into: Radio Telescope Array"
+      },
+      {
+        "id": "s25",
+        "type": "manual",
+        "text": "Load into: LSU"
+      },
+      {
+        "id": "s26",
+        "type": "manual",
+        "text": "Load into: Cove"
+      },
+      {
+        "id": "s27",
+        "type": "manual",
+        "text": "Load into: Mount Gordo"
+      }
+    ],
+    "notes": "In Director Mode open the interaction menu, change Location and confirm so the game actually loads you there, then repeat for all 27. The two user locations and the waypoint option are not needed. With the Location row selected you can bring up the map: the 27 spots show as dots and visited ones get a tick, so use that as the real checklist. Names here follow the in-game menu as reported by two sources; Paleto Bay appears in only one of the two lists, so it is flagged."
+  },
+  {
+    "id": "animal-lover",
+    "name": "Animal Lover",
+    "description": "Enter Director Mode as an unlocked animal actor for the first time.",
+    "mode": "director",
+    "tags": [
+      "solo",
+      "quick-win"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [
+      "peyote-land",
+      "peyote-air",
+      "peyote-sea"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Eat any one peyote plant to unlock an animal actor (pick a land or bird plant)",
+        "unverified": true
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Enter Director Mode and choose that animal from the Animals category"
+      }
+    ],
+    "notes": "One plant is enough. The Director Mode animal list contains land animals and birds only, no sea creatures, so use a land or bird plant; whether a sea plant alone would unlock anything usable is unconfirmed."
+  },
+  {
+    "id": "cryptozoologist",
+    "name": "Cryptozoologist",
+    "description": "You unlocked all animals for use in Director Mode... or did you?",
+    "mode": "director",
+    "tags": [
+      "solo",
+      "grind"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [
+      "peyote-land",
+      "peyote-air"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "layer",
+        "layer": "peyote-land",
+        "need": 15,
+        "text": "Eat all 15 land peyote plants"
+      },
+      {
+        "id": "s2",
+        "type": "layer",
+        "layer": "peyote-air",
+        "need": 6,
+        "text": "Eat all 6 bird peyote plants"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Check the Animals category in Director Mode shows all 21 regular animals unlocked"
+      },
+      {
+        "id": "s4",
+        "type": "manual",
+        "text": "If it has not popped, enter Director Mode as any animal",
+        "unverified": true
+      }
+    ],
+    "notes": "It needs the 21 animals usable in Director Mode, which come from the 15 land and 6 bird plants. The 6 sea plants are not needed. Despite the teasing description, the Sasquatch (\"Wild Animal\") and the golden peyote are NOT needed: those require 100%, The Last One and all 27 plants, and are a separate secret. The animal a plant gives is drawn from its pool and favours ones you have not had, so 21 plants give 21 animals. If a plant is missing, dying or restarting the game usually makes it respawn. Guides differ on whether you must also enter Director Mode as an animal, so the last step covers it."
+  },
+  {
+    "id": "humans-of-los-santos",
+    "name": "Humans of Los Santos",
+    "description": "Unlock all Special Characters and enter Director Mode as an actor from this category.",
+    "mode": "director",
+    "tags": [
+      "solo"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [
+      "special-characters"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "layer",
+        "layer": "special-characters",
+        "need": 12,
+        "text": "Find and talk to all 12 special characters"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Enter Director Mode as any actor from the Special Characters category"
+      }
+    ],
+    "notes": "Walk up to each one on foot and use the talk prompt; a message above the radar confirms the unlock. Several only appear in daytime (reports say after about 10:00), and if one is missing, drive off and come back. Other street performers (the mime, the dancing hillbilly) do not count. The 12: Andy Moon, Baygor, Bill Binder, Clinton, Griff, Impotent Rage, Jane, Jerome, Jesse, Mani, Pamela Drake, Zombie."
+  },
+  {
+    "id": "ensemble-piece",
+    "name": "Ensemble Piece",
+    "description": "Unlock all Story Characters and enter Director Mode as an actor from this category.",
+    "mode": "director",
+    "tags": [
+      "solo",
+      "missable"
+    ],
+    "owned": false,
+    "lockedByEnding": [
+      "A",
+      "B"
+    ],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish the story: unlocks the 22 story mission characters (Franklin, Michael, Trevor, Amanda, Brad, Tao Cheng, Dave Norton, Devin Weston, Fabien, Floyd, Jimmy, Lamar, Lazlow, Ron, Patricia, Simeon, Solomon, Steve Haines, Stretch, Tanisha, Tracey, Wade)"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Beverly: do Paparazzo as Franklin"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Maude: do her first Bail Bond meeting as Trevor"
+      },
+      {
+        "id": "s4",
+        "type": "manual",
+        "text": "Mrs. Thornhill: do Nigel and Mrs. Thornhill as Trevor"
+      },
+      {
+        "id": "s5",
+        "type": "manual",
+        "text": "Dr. Friedlander: attend a therapy session as Michael (Chaos)"
+      },
+      {
+        "id": "s6",
+        "type": "manual",
+        "text": "Cris Formage: finish the Epsilon chain as Michael (Unknowing the Truth)"
+      },
+      {
+        "id": "s7",
+        "type": "manual",
+        "text": "Check the Story Characters category shows all 27 unlocked"
+      },
+      {
+        "id": "s8",
+        "type": "manual",
+        "text": "Enter Director Mode as any Story Character"
+      }
+    ],
+    "unverified": true,
+    "notes": "27 story characters are needed; two sources give the same list. Five come from side content: Beverly (Franklin), Maude and Mrs. Thornhill (Trevor), Dr. Friedlander and Cris Formage (Michael). That makes it ending sensitive beyond the original spec: ending A removes Trevor's two if not already unlocked, ending B removes Michael's two. Friedlander is the easy one to miss; one guide says he can still be unlocked after the story through his last session. The ending lock here is inferred from who can start those missions, not stated outright by a source, so treat it as a caution."
+  },
+  {
+    "id": "cult-movie",
+    "name": "Cult Movie",
+    "description": "Enter Director Mode as Cris Formage.",
+    "mode": "director",
+    "tags": [
+      "solo",
+      "missable",
+      "quick-win"
+    ],
+    "owned": false,
+    "lockedByEnding": [
+      "B"
+    ],
+    "layers": [
+      "epsilon"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish the Epsilon chain as Michael (see Kifflom!) to unlock Cris Formage"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Enter Director Mode as Cris Formage from the Story Characters category"
+      }
+    ],
+    "notes": "Cris Formage only unlocks by completing Unknowing the Truth, so this follows straight after Kifflom! and shares its ending B lock."
+  },
+  {
+    "id": "off-the-plane",
+    "name": "Off the Plane",
+    "description": "GTA Online: Complete the Introduction.",
+    "mode": "online",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish the GTA Online introduction."
+      }
+    ]
+  },
+  {
+    "id": "three-bit-gangster",
+    "name": "Three-Bit Gangster",
+    "description": "GTA Online: Reach Rank 25.",
+    "mode": "online",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Reach rank 25."
+      }
+    ]
+  },
+  {
+    "id": "making-moves",
+    "name": "Making Moves",
+    "description": "GTA Online: Reach Rank 50.",
+    "mode": "online",
+    "tags": [
+      "solo",
+      "grind"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Reach rank 50 in GTA Online"
+      }
+    ],
+    "notes": "Comes naturally from heists, contact missions and double RP weeks. Rank 50 is also when you can send a mugger yourself."
+  },
+  {
+    "id": "above-the-law",
+    "name": "Above the Law",
+    "description": "GTA Online: Reach Rank 100.",
+    "mode": "online",
+    "tags": [
+      "solo",
+      "grind"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Reach rank 100 in GTA Online"
+      }
+    ],
+    "notes": "Pure RP grind. Stack it with the heist and Doomsday achievements and whatever event is paying double RP that week."
+  },
+  {
+    "id": "numero-uno",
+    "name": "Numero Uno",
+    "description": "GTA Online: Obtain first place in all competitive game types.",
+    "mode": "online",
+    "tags": [
+      "needs-friends",
+      "grind"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [
+      "survivals",
+      "gang-attacks"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Win a Deathmatch"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Win a Team Deathmatch"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Win a Land Race (standard)"
+      },
+      {
+        "id": "s4",
+        "type": "manual",
+        "text": "Win a GTA Race"
+      },
+      {
+        "id": "s5",
+        "type": "manual",
+        "text": "Win a Rally Race"
+      },
+      {
+        "id": "s6",
+        "type": "manual",
+        "text": "Win an Air Race"
+      },
+      {
+        "id": "s7",
+        "type": "manual",
+        "text": "Win a Sea Race"
+      },
+      {
+        "id": "s8",
+        "type": "manual",
+        "text": "Win at Arm Wrestling"
+      },
+      {
+        "id": "s9",
+        "type": "manual",
+        "text": "Win at Darts"
+      },
+      {
+        "id": "s10",
+        "type": "manual",
+        "text": "Win at Golf"
+      },
+      {
+        "id": "s11",
+        "type": "manual",
+        "text": "Win at Tennis"
+      },
+      {
+        "id": "s12",
+        "type": "manual",
+        "text": "Win a Shooting Range match"
+      },
+      {
+        "id": "s13",
+        "type": "manual",
+        "text": "Win a Parachuting job"
+      },
+      {
+        "id": "s14",
+        "type": "manual",
+        "text": "Complete a Survival (all 10 waves)"
+      },
+      {
+        "id": "s15",
+        "type": "manual",
+        "text": "Complete a Gang Attack"
+      },
+      {
+        "id": "s16",
+        "type": "manual",
+        "text": "Check Pause > Stats > Awards > Victory to see which wins are still missing"
+      }
+    ],
+    "unverified": true,
+    "notes": "The commonly cited list is these 15 competitive types (two guide sources agree), each won once. Only outright wins count, not ties or unfinished jobs, and a solo race does not count. Most need one friend; Rally and Team Deathmatch are usually said to need 4 players, though some report 2 works. Survival and Gang Attack can be solo. Short matches are fine (one hole of golf, one set of tennis, one leg of darts). UNVERIFIED: Rockstar's own support article on this achievement (updated 2025) could not be opened directly; a search summary of it mentions a list including Shooting Range (Random Target), Survival, Team Deathmatch and Tennis and says only Rockstar Created jobs count for job-based modes. One guide also claims Rockstar removed some parachuting and sea race jobs. So: host Rockstar Created jobs only, use the in-game Victory awards as the real tracker, and read the Rockstar article before starting."
+  },
+  {
+    "id": "the-midnight-club",
+    "name": "The Midnight Club",
+    "description": "GTA Online: Use custom vehicles to win 5 races.",
+    "mode": "online",
+    "tags": [
+      "needs-friends"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Own a personal vehicle with at least one modification"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Host a land race in that vehicle class with Custom Vehicles switched on",
+        "unverified": true
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Win 5 races while driving your custom vehicle"
+      }
+    ],
+    "notes": "A race on your own does not count, so bring one friend and trade or take the wins on a short track. One source for the \"no solo\" rule."
+  },
+  {
+    "id": "unnatural-selection",
+    "name": "Unnatural Selection",
+    "description": "GTA Online: Complete all 10 waves of a Survival.",
+    "mode": "online",
+    "tags": [
+      "solo"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [
+      "survivals"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Reach rank 15 to unlock Survival (or get invited by someone who has it)"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Start a Survival, Boneyard is the easy pick"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Clear all 10 waves"
+      }
+    ],
+    "notes": "One full 10 wave clear on any map. Can be done alone, though a second player makes the later waves safer. Stock up on armour and snacks first."
+  },
+  {
+    "id": "backseat-driver",
+    "name": "Backseat Driver",
+    "description": "GTA Online: Direct a driver to 1st place as co-driver in Rally Mode.",
+    "mode": "online",
+    "tags": [
+      "needs-friends"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Host a Rally Race with friends"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Take the co-driver seat"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Guide your driver to 1st place"
+      }
+    ],
+    "unverified": true,
+    "notes": "In Rally the driver has no map and the co-driver calls the turns. Guides usually say 4 players (two cars) are needed; some report a single pair works, so player count is unverified. This also ticks Rally for Numero Uno."
+  },
+  {
+    "id": "run-like-the-wind",
+    "name": "Run Like The Wind",
+    "description": "GTA Online: Survive for a day with a Bounty on your head.",
+    "mode": "online",
+    "tags": [
+      "needs-friends"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Get a bounty placed on you (ask a friend to set one through Lester)"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Stay alive in freemode for one full in-game day (48 real minutes)",
+        "unverified": true
+      }
+    ],
+    "notes": "A friend can place the bounty for a few thousand dollars; NPCs sometimes place one after you steal their car. Survive in a session where nobody will hunt you, such as invite only. Guides warn that time spent inside your apartment may not count and that idling gets you kicked, so stay out in the open and move now and then. The apartment detail is single source."
+  },
+  {
+    "id": "clean-sweep",
+    "name": "Clean Sweep",
+    "description": "GTA Online: Finish a Gang Attack without dying and kill at least 10 enemies.",
+    "mode": "online",
+    "tags": [
+      "solo",
+      "quick-win"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [
+      "gang-attacks"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Reach rank 18 so gang attacks appear"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Start a gang attack by entering its red area at the right time of day"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Kill at least 10 of the enemies yourself"
+      },
+      {
+        "id": "s4",
+        "type": "manual",
+        "text": "Finish the attack without dying"
+      }
+    ],
+    "notes": "Do it alone so nobody takes your kills. An armoured car or good cover makes the no-death part easy. Also ticks Gang Attack for Numero Uno."
+  },
+  {
+    "id": "decorated",
+    "name": "Decorated",
+    "description": "GTA Online: Earn 30 Platinum Awards.",
+    "mode": "online",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Earn 30 platinum awards."
+      }
+    ]
+  },
+  {
+    "id": "stick-up-kid",
+    "name": "Stick Up Kid",
+    "description": "GTA Online: Hold up all 20 Stores.",
+    "mode": "online",
+    "tags": [
+      "solo",
+      "grind"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [
+      "online-stores"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "layer",
+        "layer": "online-stores",
+        "need": 20,
+        "text": "Hold up all 20 stores"
+      }
+    ],
+    "notes": "Progress is saved per character, so do all 20 on one character. A store counts once you have taken the cash. Do it in an invite only session and lose the wanted level between stores. Pause > Stats shows how many are done."
+  },
+  {
+    "id": "enjoy-your-stay",
+    "name": "Enjoy Your Stay",
+    "description": "GTA Online: Participate in everything Los Santos has to offer.",
+    "mode": "online",
+    "tags": [
+      "needs-friends"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [
+      "online-activities",
+      "online-stores"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "layer",
+        "layer": "online-activities",
+        "need": 10,
+        "text": "Do each of the 10 mapped activities once (strip club dance, clothes, barber, tattoo, arm wrestling, darts, golf, tennis, shooting range, store hold-up)"
+      }
+    ],
+    "unverified": true,
+    "notes": "Three sources agree on 10 things: private dance at the strip club, buy clothes, haircut, tattoo, arm wrestle, darts, golf, tennis, a shooting range challenge and a store hold-up. The map layer covers nine and the store is the tenth. Tennis and arm wrestling need a second player; sources disagree on whether darts can be solo; golf can be solo. You have to finish each activity but not win. The sports unlock around rank 6 or 7. Known quirks: buy clothes outside the tutorial, and if it will not pop, get a torso tattoo and repeat the haircut. The cinema is not needed."
+  },
+  {
+    "id": "crew-cut",
+    "name": "Crew Cut",
+    "description": "GTA Online: Complete a Job as a member of a Crew.",
+    "mode": "online",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish any job while in a crew."
+      }
+    ]
+  },
+  {
+    "id": "full-refund",
+    "name": "Full Refund",
+    "description": "GTA Online: Kill the thief that mugged you.",
+    "mode": "online",
+    "tags": [
+      "needs-friends",
+      "quick-win"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Carry some cash in your pocket"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Have a rank 50+ friend phone Lamar and send a mugger after you"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Let the mugger rob you, then kill him before he escapes"
+      }
+    ],
+    "notes": "You do not need to be rank 50, only the friend who orders the mugger does. Stand somewhere open on foot so the mugger can reach you, and keep a gun ready."
+  },
+  {
+    "id": "dialling-digits",
+    "name": "Dialling Digits",
+    "description": "GTA Online: Call for a Backup Helicopter for the first time.",
+    "mode": "online",
+    "tags": [
+      "solo",
+      "quick-win"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Reach the rank that unlocks Merryweather services",
+        "unverified": true
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Phone Merryweather and request a Backup Helicopter (about $5,000)"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Wait for the helicopter to arrive"
+      }
+    ],
+    "notes": "One call. One guide says the option is available at rank 20; the exact rank is single source. The Steam wording says Backup Helicopter even though older lists describe it as gang backup."
+  },
+  {
+    "id": "american-dream",
+    "name": "American Dream",
+    "description": "GTA Online: Own an Apartment, Garage and an Insured Vehicle.",
+    "mode": "online",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Own an apartment, a garage and an insured vehicle."
+      }
+    ]
+  },
+  {
+    "id": "be-prepared",
+    "name": "Be Prepared",
+    "description": "GTA Online: You completed a Heist Setup mission.",
+    "mode": "heists",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish any heist setup mission."
+      }
+    ]
+  },
+  {
+    "id": "in-the-name-of-science",
+    "name": "In the Name of Science",
+    "description": "GTA Online: You completed The Humane Labs Raid and Series A Funding as Heist Leader or Crew.",
+    "mode": "heists",
+    "tags": [
+      "needs-friends"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish The Humane Labs Raid finale (leader or crew)"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Finish the Series A Funding finale (leader or crew)"
+      }
+    ],
+    "notes": "Both are 4 player heists. Joining someone else's finale counts, you do not have to host."
+  },
+  {
+    "id": "dead-presidents",
+    "name": "Dead Presidents",
+    "description": "GTA Online: You completed The Fleeca Job and The Pacific Standard Job as Heist Leader or Crew.",
+    "mode": "heists",
+    "tags": [
+      "needs-friends"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish The Fleeca Job finale (2 players)"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Finish The Pacific Standard Job finale (4 players)"
+      }
+    ],
+    "notes": "Fleeca needs only one partner. Pacific Standard needs a full crew of four. Crew member counts as well as leader."
+  },
+  {
+    "id": "parole-day",
+    "name": "Parole Day",
+    "description": "GTA Online: You completed The Prison Break as Heist Leader or Crew.",
+    "mode": "heists",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish The Prison Break finale."
+      }
+    ]
+  },
+  {
+    "id": "shot-caller",
+    "name": "Shot Caller",
+    "description": "GTA Online: Invest your hard earned cash to set up a Heist.",
+    "mode": "heists",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Pay the setup cost for a heist as leader."
+      }
+    ]
+  },
+  {
+    "id": "four-way",
+    "name": "Four Way",
+    "description": "GTA Online: As Heist Leader set the finale cut as 25% across all players.",
+    "mode": "heists",
+    "tags": [
+      "needs-friends",
+      "quick-win"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Host a 4 player heist finale as leader"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "On the planning screen set every player's cut to 25%"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Confirm the cuts and launch the finale"
+      }
+    ],
+    "notes": "Leader only, and it needs a 4 player heist, so not Fleeca. Combine it with a finale you are hosting anyway."
+  },
+  {
+    "id": "live-a-little",
+    "name": "Live a Little",
+    "description": "GTA Online: Spend a total of $8,000,000 purchasing vehicles included as part of The Heists Update.",
+    "mode": "heists",
+    "tags": [
+      "solo",
+      "grind"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Have the Heists Update vehicles unlocked (several unlock by finishing the original heists)"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Buy Heists Update vehicles in GTA Online until the total spent reaches $8,000,000"
+      }
+    ],
+    "notes": "Only GTA Online purchases of vehicles added with the Heists Update count; story mode spending does not. It tracks money spent, not what you keep, so the classic method is buying and reselling the Armored Kuruma (about $525,000 each time, roughly 16 purchases), which costs a few million net instead of eight. Selling many vehicles in a short time lowers resale value, so space it out. Otherwise big items do it fast: Hydra, Valkyrie, Savage, Insurgent, Technical. Prices have changed with patches."
+  },
+  {
+    "id": "cant-touch-this",
+    "name": "Can't Touch This",
+    "description": "GTA Online: Complete a Heist finale without taking any damage.",
+    "mode": "heists",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish a heist finale without taking any damage."
+      }
+    ]
+  },
+  {
+    "id": "mastermind",
+    "name": "Mastermind",
+    "description": "GTA Online: Earn 25 platinum medals across Heist Setups and Finales.",
+    "mode": "heists",
+    "tags": [
+      "needs-friends",
+      "grind"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Earn platinum medals on original heist setups and finales"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Reach 25 platinum medals (Pause > Stats > Awards > Heists shows the count)"
+      }
+    ],
+    "notes": "Counts medals from the five original heists only (Fleeca, Prison Break, Humane Labs, Series A, Pacific Standard), setups and finales. Not the Doomsday Heist. Medals depend on your own performance in the job, so play the active roles and avoid deaths. Whether repeat platinums on the same job count is not confirmed by a source."
+  },
+  {
+    "id": "getting-started",
+    "name": "Getting Started",
+    "description": "GTA Online: Set up The Doomsday Heist.",
+    "mode": "doomsday",
+    "tags": [
+      "needs-friends",
+      "quick-win"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Buy a Facility from Maze Bank Foreclosures"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Register as VIP, CEO or MC President"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Pay the setup fee for Act I on the Facility planning screen"
+      }
+    ],
+    "notes": "Only the Facility owner can start the heist. Every Doomsday mission runs with 2 to 4 players."
+  },
+  {
+    "id": "the-data-breaches",
+    "name": "The Data Breaches",
+    "description": "GTA Online: You completed Act I of The Doomsday Heist as Leader or Crew.",
+    "mode": "doomsday",
+    "tags": [
+      "needs-friends"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish the Act I preps (Paramedic Equipment, Deluxos, Akula)"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Finish the Act I setups (Dead Courier, Signal Intercepts, Server Farm)"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Finish The Data Breaches finale"
+      }
+    ],
+    "notes": "Leader or crew both count. Prep equipment can be bought instead of stolen, but do not pay to skip preps during a Criminal Mastermind run."
+  },
+  {
+    "id": "the-bogdan-problem",
+    "name": "The Bogdan Problem",
+    "description": "GTA Online: You completed Act II of The Doomsday Heist as Leader or Crew.",
+    "mode": "doomsday",
+    "tags": [
+      "needs-friends"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish the Act II preps (Keycards, ULP Intel, Riot Control Van, Strombergs, Torpedo ECU)"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Finish the Act II setups (Avenger, Rescue ULP, Salvage Hard Drives, Submarine Recon)"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Finish The Bogdan Problem finale"
+      }
+    ],
+    "notes": "Leader or crew both count."
+  },
+  {
+    "id": "the-doomsday-scenario",
+    "name": "The Doomsday Scenario",
+    "description": "GTA Online: You completed Act III of The Doomsday Heist as Leader or Crew.",
+    "mode": "doomsday",
+    "tags": [
+      "needs-friends"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish the Act III preps (Marked Cash, Recon, Chernobog, Flight Path, Test Site Intel, Onboard Computer)"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Finish the Act III setups (Rescue Agent 14, Escort ULP, Barrage, Khanjali, Air Defenses)"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Finish The Doomsday Scenario finale"
+      }
+    ],
+    "notes": "Leader or crew both count. The longest and hardest of the three finales."
+  },
+  {
+    "id": "a-world-worth-saving",
+    "name": "A World Worth Saving",
+    "description": "GTA Online: You completed The Doomsday Heist as Leader or Crew.",
+    "mode": "doomsday",
+    "tags": [
+      "needs-friends"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Finish the Act I finale"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Finish the Act II finale"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Finish the Act III finale"
+      }
+    ],
+    "notes": "Awarded for completing the whole heist, so it should arrive with the Act III finale once all three acts are done."
+  },
+  {
+    "id": "orbital-obliteration",
+    "name": "Orbital Obliteration",
+    "description": "GTA Online: Kill another player with the Orbital Cannon.",
+    "mode": "doomsday",
+    "tags": [
+      "solo"
+    ],
+    "owned": true,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Kill another player with the Facility's Orbital Cannon."
+      }
+    ]
+  },
+  {
+    "id": "elitist",
+    "name": "Elitist",
+    "description": "GTA Online: Complete all 3 Elite Challenges in The Doomsday Heist.",
+    "mode": "doomsday",
+    "tags": [
+      "needs-friends",
+      "grind"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Act I, The Data Breaches: finish in under 5:30, 78 kills, nobody dies",
+        "unverified": true
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Act II, The Bogdan Problem: finish in under 15:00, Avenger damage 5% or less, nobody dies"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Act III, The Doomsday Scenario: finish in under 30:00, 150 headshots, no failed hacks, nobody dies"
+      }
+    ],
+    "notes": "One elite challenge per act finale, all three needed, any order, any team. Two sources agree on these targets, but Rockstar has changed elite targets with patches, so check the result screen at the end of a finale for the current ones (one translated guide gives 5:20 and 75 kills for Act I). Normal difficulty is allowed. Any death voids the attempt, and guides say not to use trip skip. If a run is going badly, fail on purpose and restart before finishing: once a finale is completed you have to redo that act's preps and setups to try again. Can be done with 2 to 4 players; four is easiest for the kill and headshot counts."
+  },
+  {
+    "id": "masterminds",
+    "name": "Masterminds",
+    "description": "GTA Online: Complete all 3 Criminal Mastermind challenges in The Doomsday Heist.",
+    "mode": "doomsday",
+    "tags": [
+      "needs-friends",
+      "grind"
+    ],
+    "owned": false,
+    "lockedByEnding": [],
+    "layers": [],
+    "steps": [
+      {
+        "id": "s1",
+        "type": "manual",
+        "text": "Criminal Mastermind II: whole heist with the same 2 players, in order, on Hard, no deaths"
+      },
+      {
+        "id": "s2",
+        "type": "manual",
+        "text": "Criminal Mastermind III: whole heist with the same 3 players, in order, on Hard, no deaths"
+      },
+      {
+        "id": "s3",
+        "type": "manual",
+        "text": "Criminal Mastermind IV: whole heist with the same 4 players, in order, on Hard, no deaths"
+      }
+    ],
+    "notes": "Three complete runs of the Doomsday Heist, one each with 2, 3 and 4 players. Rules for each run: the same team throughout, every setup and finale in order from Act I to Act III, all on Hard, and nobody dies in a setup or finale. Preps can be done in any order and deaths in preps do not matter. Failing a setup or finale for a reason other than a death and using quick restart is fine. What resets a run: any team member dying in a setup or finale, playing a Doomsday mission with anyone outside the team, starting a different Mastermind run before finishing the current one, and (reported) paying to skip a prep or a disconnect mid mission. Runs can be spread over many days, and other activities in between do not break it. Progress is tracked per player. Play setups and finales in an invite only session with everyone in the same organisation. Common safety net: if someone dies, everybody force closes the game at once before it saves; this is not guaranteed. Several of the reset details come from player reports rather than Rockstar."
+  }
+]

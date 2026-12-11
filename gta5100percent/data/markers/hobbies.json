@@ -1,0 +1,1111 @@
+{
+  "layer": "hobbies",
+  "markers": [
+    {
+      "id": "hobbies-001",
+      "layer": "hobbies",
+      "name": "Street race: South Los Santos",
+      "subtype": "street-race",
+      "x": -155.84761,
+      "y": -1566.98,
+      "z": 34.00011,
+      "region": "Chamberlain Hills",
+      "tip": "Night race for Franklin. Bronze or better counts for 100%.",
+      "character": "Franklin",
+      "required": true,
+      "needs": "Gold in one street race is enough. Winning Shift Work already gives it.",
+      "requires": "after Shift Work",
+      "time": "20:00 to 05:00",
+      "checklist": [
+        "hob-030"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 86, race name matched by area"
+    },
+    {
+      "id": "hobbies-002",
+      "layer": "hobbies",
+      "name": "Street race: City Circuit",
+      "subtype": "street-race",
+      "x": 369.29,
+      "y": 312.41,
+      "z": 103.24,
+      "region": "Downtown Vinewood",
+      "tip": "Night race for Franklin. Bronze or better counts for 100%.",
+      "character": "Franklin",
+      "required": true,
+      "needs": "Gold in one street race is enough. Winning Shift Work already gives it.",
+      "requires": "after Shift Work",
+      "time": "20:00 to 05:00",
+      "checklist": [
+        "hob-026"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 87, race name matched by area"
+    },
+    {
+      "id": "hobbies-003",
+      "layer": "hobbies",
+      "name": "Street race: Airport",
+      "subtype": "street-race",
+      "x": -813.0546,
+      "y": -2546.738,
+      "z": 12.7888,
+      "region": "LSIA",
+      "tip": "Night race for Franklin. Bronze or better counts for 100%.",
+      "character": "Franklin",
+      "required": true,
+      "needs": "Gold in one street race is enough. Winning Shift Work already gives it.",
+      "requires": "after Shift Work",
+      "time": "20:00 to 05:00",
+      "checklist": [
+        "hob-027"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 88, race name matched by area"
+    },
+    {
+      "id": "hobbies-004",
+      "layer": "hobbies",
+      "name": "Street race: Freeway",
+      "subtype": "street-race",
+      "x": 791.59,
+      "y": -1160.85,
+      "z": 27.89,
+      "region": "La Mesa",
+      "tip": "Night race for Franklin. Bronze or better counts for 100%.",
+      "character": "Franklin",
+      "required": true,
+      "needs": "Gold in one street race is enough. Winning Shift Work already gives it.",
+      "requires": "after Shift Work",
+      "time": "20:00 to 05:00",
+      "checklist": [
+        "hob-028"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 89, race name matched by area"
+    },
+    {
+      "id": "hobbies-005",
+      "layer": "hobbies",
+      "name": "Street race: Vespucci Canals",
+      "subtype": "street-race",
+      "x": -1062.9856,
+      "y": -1153.3645,
+      "z": 1.129525,
+      "region": "Vespucci Canals",
+      "tip": "Night race for Franklin. Bronze or better counts for 100%.",
+      "character": "Franklin",
+      "required": true,
+      "needs": "Gold in one street race is enough. Winning Shift Work already gives it.",
+      "requires": "after Shift Work",
+      "time": "20:00 to 05:00",
+      "checklist": [
+        "hob-029"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 90, race name matched by area"
+    },
+    {
+      "id": "hobbies-006",
+      "layer": "hobbies",
+      "name": "Offroad race 1: Canyon Cliffs",
+      "subtype": "offroad-race",
+      "x": -1939.4829,
+      "y": 4443.9526,
+      "z": 37.3474,
+      "region": "Raton Canyon",
+      "tip": "Each race opens after the one before it. Bronze or better counts for 100%.",
+      "character": "any",
+      "required": true,
+      "needs": "Gold (1st place) in any one offroad race is enough.",
+      "checklist": [
+        "hob-001"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), offroad start table, track name is the usual name for that race number"
+    },
+    {
+      "id": "hobbies-007",
+      "layer": "hobbies",
+      "name": "Offroad race 2: Ridge Run",
+      "subtype": "offroad-race",
+      "x": -516.9256,
+      "y": 2008.014,
+      "z": 204.0998,
+      "region": "Great Chaparral",
+      "tip": "Each race opens after the one before it. Bronze or better counts for 100%.",
+      "character": "any",
+      "required": true,
+      "needs": "Gold (1st place) in any one offroad race is enough.",
+      "checklist": [
+        "hob-002"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), offroad start table, track name is the usual name for that race number"
+    },
+    {
+      "id": "hobbies-008",
+      "layer": "hobbies",
+      "name": "Offroad race 3: Mineward Spiral",
+      "subtype": "offroad-race",
+      "x": 2996.776,
+      "y": 2774.085,
+      "z": 43.26,
+      "region": "Davis Quartz",
+      "tip": "Each race opens after the one before it. Bronze or better counts for 100%.",
+      "character": "any",
+      "required": true,
+      "needs": "Gold (1st place) in any one offroad race is enough.",
+      "checklist": [
+        "hob-003"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), offroad start table, track name is the usual name for that race number"
+    },
+    {
+      "id": "hobbies-009",
+      "layer": "hobbies",
+      "name": "Offroad race 4: Valley Trail",
+      "subtype": "offroad-race",
+      "x": -223.6755,
+      "y": 4224.6436,
+      "z": 43.7304,
+      "region": "Mount Josiah foothills",
+      "tip": "Each race opens after the one before it. Bronze or better counts for 100%.",
+      "character": "any",
+      "required": true,
+      "needs": "Gold (1st place) in any one offroad race is enough.",
+      "checklist": [
+        "hob-004"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), offroad start table, track name is the usual name for that race number"
+    },
+    {
+      "id": "hobbies-010",
+      "layer": "hobbies",
+      "name": "Offroad race 5: Lakeside Splash",
+      "subtype": "offroad-race",
+      "x": 1606.5785,
+      "y": 3841.1882,
+      "z": 33.2931,
+      "region": "Sandy Shores",
+      "tip": "Each race opens after the one before it. Bronze or better counts for 100%.",
+      "character": "any",
+      "required": true,
+      "needs": "Gold (1st place) in any one offroad race is enough.",
+      "checklist": [
+        "hob-005"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), offroad start table, track name is the usual name for that race number"
+    },
+    {
+      "id": "hobbies-011",
+      "layer": "hobbies",
+      "name": "Offroad race 6: Eco Friendly",
+      "subtype": "offroad-race",
+      "x": 2037.6644,
+      "y": 2137.3862,
+      "z": 92.7095,
+      "region": "Ron Alternates Wind Farm",
+      "tip": "Each race opens after the one before it. Bronze or better counts for 100%.",
+      "character": "any",
+      "required": true,
+      "needs": "Gold (1st place) in any one offroad race is enough.",
+      "checklist": [
+        "hob-006"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), offroad start table, track name is the usual name for that race number"
+    },
+    {
+      "id": "hobbies-012",
+      "layer": "hobbies",
+      "name": "Sea race: East Coast",
+      "subtype": "sea-race",
+      "x": 3063.1135,
+      "y": 639.855,
+      "z": 0,
+      "region": "Palomino Highlands coast",
+      "tip": "Jet ski race. Bronze or better counts for 100%.",
+      "character": "any",
+      "required": true,
+      "needs": "Gold (1st place) in any one sea race is enough.",
+      "checklist": [
+        "hob-023"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 82, race name matched by area"
+    },
+    {
+      "id": "hobbies-013",
+      "layer": "hobbies",
+      "name": "Sea race: North East Coast",
+      "subtype": "sea-race",
+      "x": 3447.747,
+      "y": 5192.9956,
+      "z": 0,
+      "region": "Mount Gordo coast",
+      "tip": "Jet ski race. Bronze or better counts for 100%.",
+      "character": "any",
+      "required": true,
+      "needs": "Gold (1st place) in any one sea race is enough.",
+      "checklist": [
+        "hob-022"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 83, race name matched by area"
+    },
+    {
+      "id": "hobbies-014",
+      "layer": "hobbies",
+      "name": "Sea race: Raton Canyon",
+      "subtype": "sea-race",
+      "x": 198.1108,
+      "y": 3620.3972,
+      "z": 27.348772,
+      "region": "Alamo Sea west end",
+      "tip": "Jet ski race. Bronze or better counts for 100%.",
+      "character": "any",
+      "required": true,
+      "needs": "Gold (1st place) in any one sea race is enough.",
+      "checklist": [
+        "hob-024"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 84, race name matched by area"
+    },
+    {
+      "id": "hobbies-015",
+      "layer": "hobbies",
+      "name": "Sea race: Los Santos",
+      "subtype": "sea-race",
+      "x": 621.7491,
+      "y": -2136.798,
+      "z": 0,
+      "region": "Cypress Flats waterway",
+      "tip": "Jet ski race. Bronze or better counts for 100%.",
+      "character": "any",
+      "required": true,
+      "needs": "Gold (1st place) in any one sea race is enough.",
+      "checklist": [
+        "hob-025"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 85, race name matched by area"
+    },
+    {
+      "id": "hobbies-016",
+      "layer": "hobbies",
+      "name": "Triathlon 1 (Vespucci)",
+      "subtype": "triathlon",
+      "x": -1230.6222,
+      "y": -2049.97,
+      "z": 12.8882,
+      "region": "Shore west of LSIA",
+      "tip": "The short one. Easiest gold of the three. Bronze or better counts for 100%.",
+      "character": "any",
+      "required": true,
+      "needs": "Gold (1st place) in any one triathlon is enough.",
+      "checklist": [
+        "hob-019"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), triathlon start table, numbered by table order"
+    },
+    {
+      "id": "hobbies-017",
+      "layer": "hobbies",
+      "name": "Triathlon 2 (Alamo Sea)",
+      "subtype": "triathlon",
+      "x": 2434.4146,
+      "y": 4284.2495,
+      "z": 35.5059,
+      "region": "Alamo Sea east shore",
+      "tip": "Opens after the first triathlon. Bronze or better counts for 100%.",
+      "character": "any",
+      "required": true,
+      "needs": "Gold (1st place) in any one triathlon is enough.",
+      "checklist": [
+        "hob-020"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), triathlon start table, numbered by table order"
+    },
+    {
+      "id": "hobbies-018",
+      "layer": "hobbies",
+      "name": "Triathlon 3 (Coyote Cross Country)",
+      "subtype": "triathlon",
+      "x": 1591.686,
+      "y": 3813.4014,
+      "z": 33.3371,
+      "region": "Sandy Shores",
+      "tip": "About half an hour long. Opens after the second. Bronze or better counts for 100%.",
+      "character": "any",
+      "required": true,
+      "needs": "Gold (1st place) in any one triathlon is enough.",
+      "checklist": [
+        "hob-021"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), triathlon start table, numbered by table order"
+    },
+    {
+      "id": "hobbies-019",
+      "layer": "hobbies",
+      "name": "Flight school",
+      "subtype": "flight-school",
+      "x": -1154.1101,
+      "y": -2715.2026,
+      "z": 18.8824,
+      "region": "LSIA",
+      "tip": "12 lessons, each needs bronze or better for 100%.",
+      "character": "any",
+      "required": true,
+      "needs": "Gold in any one of the 12 lessons is enough.",
+      "checklist": [
+        "hob-031",
+        "hob-032",
+        "hob-033",
+        "hob-034",
+        "hob-035",
+        "hob-036",
+        "hob-037",
+        "hob-038",
+        "hob-039",
+        "hob-040",
+        "hob-041",
+        "hob-042"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 76"
+    },
+    {
+      "id": "hobbies-020",
+      "layer": "hobbies",
+      "name": "Parachute jump 1",
+      "subtype": "parachute",
+      "x": -829.3729,
+      "y": -1289.817,
+      "z": 4.0005,
+      "region": "Puerto Del Sol",
+      "tip": "All 13 jumps are needed for 100% and for Dom's last mission.",
+      "character": "any",
+      "required": true,
+      "needs": "Not needed for Multi-Disciplined.",
+      "checklist": [
+        "hob-015",
+        "hob-016"
+      ],
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), parachute jump table index 0. Base or heli type not established per jump"
+    },
+    {
+      "id": "hobbies-021",
+      "layer": "hobbies",
+      "name": "Parachute jump 2",
+      "subtype": "parachute",
+      "x": 1208.2003,
+      "y": 174.3914,
+      "z": 80.1245,
+      "region": "East Vinewood",
+      "tip": "All 13 jumps are needed for 100% and for Dom's last mission.",
+      "character": "any",
+      "required": true,
+      "needs": "Not needed for Multi-Disciplined.",
+      "checklist": [
+        "hob-015",
+        "hob-016"
+      ],
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), parachute jump table index 1. Base or heli type not established per jump"
+    },
+    {
+      "id": "hobbies-022",
+      "layer": "hobbies",
+      "name": "Parachute jump 3",
+      "subtype": "parachute",
+      "x": 2463.7935,
+      "y": 1509.9562,
+      "z": 35.0349,
+      "region": "Palmer-Taylor Power Station",
+      "tip": "All 13 jumps are needed for 100% and for Dom's last mission.",
+      "character": "any",
+      "required": true,
+      "needs": "Not needed for Multi-Disciplined.",
+      "checklist": [
+        "hob-015",
+        "hob-016"
+      ],
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), parachute jump table index 2. Base or heli type not established per jump"
+    },
+    {
+      "id": "hobbies-023",
+      "layer": "hobbies",
+      "name": "Parachute jump 4",
+      "subtype": "parachute",
+      "x": -274.6549,
+      "y": 6633.8984,
+      "z": 7.1166,
+      "region": "Paleto Bay coast",
+      "tip": "All 13 jumps are needed for 100% and for Dom's last mission.",
+      "character": "any",
+      "required": true,
+      "needs": "Not needed for Multi-Disciplined.",
+      "checklist": [
+        "hob-015",
+        "hob-016"
+      ],
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), parachute jump table index 3. Base or heli type not established per jump"
+    },
+    {
+      "id": "hobbies-024",
+      "layer": "hobbies",
+      "name": "Parachute jump 5",
+      "subtype": "parachute",
+      "x": -92.35,
+      "y": -854.3,
+      "z": 39.571,
+      "region": "Pillbox Hill",
+      "tip": "Start at street level, the jump is from the tower roof. All 13 jumps are needed for 100% and for Dom's last mission.",
+      "character": "any",
+      "required": true,
+      "needs": "Not needed for Multi-Disciplined.",
+      "checklist": [
+        "hob-015",
+        "hob-016"
+      ],
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), parachute jump table index 4. Base or heli type not established per jump"
+    },
+    {
+      "id": "hobbies-025",
+      "layer": "hobbies",
+      "name": "Parachute jump 6",
+      "subtype": "parachute",
+      "x": -120.92,
+      "y": -976.05,
+      "z": 295.49,
+      "region": "Pillbox Hill",
+      "tip": "Start point is high up on the building site crane. All 13 jumps are needed for 100% and for Dom's last mission.",
+      "character": "any",
+      "required": true,
+      "needs": "Not needed for Multi-Disciplined.",
+      "checklist": [
+        "hob-015",
+        "hob-016"
+      ],
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), parachute jump table index 5. Base or heli type not established per jump"
+    },
+    {
+      "id": "hobbies-026",
+      "layer": "hobbies",
+      "name": "Parachute jump 7",
+      "subtype": "parachute",
+      "x": -1237.2,
+      "y": 4540.75,
+      "z": 184.75,
+      "region": "Raton Canyon",
+      "tip": "Start point is up on the canyon rim. All 13 jumps are needed for 100% and for Dom's last mission.",
+      "character": "any",
+      "required": true,
+      "needs": "Not needed for Multi-Disciplined.",
+      "checklist": [
+        "hob-015",
+        "hob-016"
+      ],
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), parachute jump table index 6. Base or heli type not established per jump"
+    },
+    {
+      "id": "hobbies-027",
+      "layer": "hobbies",
+      "name": "Parachute jump 8",
+      "subtype": "parachute",
+      "x": -742.5269,
+      "y": 4493.315,
+      "z": 75.1444,
+      "region": "Raton Canyon",
+      "tip": "All 13 jumps are needed for 100% and for Dom's last mission.",
+      "character": "any",
+      "required": true,
+      "needs": "Not needed for Multi-Disciplined.",
+      "checklist": [
+        "hob-015",
+        "hob-016"
+      ],
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), parachute jump table index 7. Base or heli type not established per jump"
+    },
+    {
+      "id": "hobbies-028",
+      "layer": "hobbies",
+      "name": "Parachute jump 9",
+      "subtype": "parachute",
+      "x": -801.3582,
+      "y": 298.8532,
+      "z": 84.949,
+      "region": "West Vinewood",
+      "tip": "Start at street level, the jump is from the tower roof. All 13 jumps are needed for 100% and for Dom's last mission.",
+      "character": "any",
+      "required": true,
+      "needs": "Not needed for Multi-Disciplined.",
+      "checklist": [
+        "hob-015",
+        "hob-016"
+      ],
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), parachute jump table index 8. Base or heli type not established per jump"
+    },
+    {
+      "id": "hobbies-029",
+      "layer": "hobbies",
+      "name": "Parachute jump 10",
+      "subtype": "parachute",
+      "x": -1367.5952,
+      "y": 4381.9434,
+      "z": 41.132,
+      "region": "Raton Canyon",
+      "tip": "All 13 jumps are needed for 100% and for Dom's last mission.",
+      "character": "any",
+      "required": true,
+      "needs": "Not needed for Multi-Disciplined.",
+      "checklist": [
+        "hob-015",
+        "hob-016"
+      ],
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), parachute jump table index 9. Base or heli type not established per jump"
+    },
+    {
+      "id": "hobbies-030",
+      "layer": "hobbies",
+      "name": "Parachute jump 11",
+      "subtype": "parachute",
+      "x": 2517.9312,
+      "y": 4971.7524,
+      "z": 44.7082,
+      "region": "Grapeseed",
+      "tip": "All 13 jumps are needed for 100% and for Dom's last mission.",
+      "character": "any",
+      "required": true,
+      "needs": "Not needed for Multi-Disciplined.",
+      "checklist": [
+        "hob-015",
+        "hob-016"
+      ],
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), parachute jump table index 10. Base or heli type not established per jump"
+    },
+    {
+      "id": "hobbies-031",
+      "layer": "hobbies",
+      "name": "Parachute jump 12",
+      "subtype": "parachute",
+      "x": 1054.5343,
+      "y": -179.6562,
+      "z": 70.3066,
+      "region": "East Vinewood",
+      "tip": "All 13 jumps are needed for 100% and for Dom's last mission.",
+      "character": "any",
+      "required": true,
+      "needs": "Not needed for Multi-Disciplined.",
+      "checklist": [
+        "hob-015",
+        "hob-016"
+      ],
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), parachute jump table index 11. Base or heli type not established per jump"
+    },
+    {
+      "id": "hobbies-032",
+      "layer": "hobbies",
+      "name": "Parachute jump 13",
+      "subtype": "parachute",
+      "x": -767.415,
+      "y": 4331.792,
+      "z": 147.682,
+      "region": "Raton Canyon",
+      "tip": "Start point is up on the hillside. All 13 jumps are needed for 100% and for Dom's last mission.",
+      "character": "any",
+      "required": true,
+      "needs": "Not needed for Multi-Disciplined.",
+      "checklist": [
+        "hob-015",
+        "hob-016"
+      ],
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), parachute jump table index 12. Base or heli type not established per jump"
+    },
+    {
+      "id": "hobbies-033",
+      "layer": "hobbies",
+      "name": "Shooting range (Pillbox Hill Ammu-Nation)",
+      "subtype": "shooting-range",
+      "x": 5.7734,
+      "y": -1099.7821,
+      "z": 29.8447,
+      "region": "Pillbox Hill",
+      "tip": "6 weapon classes with 3 challenges each. Bronze in all 18 for 100%.",
+      "character": "any",
+      "required": true,
+      "needs": "Gold in any one of the 18 challenges is enough.",
+      "checklist": [
+        "hob-007",
+        "hob-008",
+        "hob-009",
+        "hob-010",
+        "hob-011",
+        "hob-012"
+      ],
+      "achievements": [
+        "multi-disciplined",
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 91"
+    },
+    {
+      "id": "hobbies-034",
+      "layer": "hobbies",
+      "name": "Shooting range (Cypress Flats Ammu-Nation)",
+      "subtype": "shooting-range",
+      "x": 827.518,
+      "y": -2158.57,
+      "z": 29.423,
+      "region": "Cypress Flats",
+      "tip": "Second range, same challenges.",
+      "character": "any",
+      "info": true,
+      "required": false,
+      "needs": "Gold in any one of the 18 challenges is enough.",
+      "achievements": [],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 92"
+    },
+    {
+      "id": "hobbies-035",
+      "layer": "hobbies",
+      "name": "Tennis (Vespucci Beach court)",
+      "subtype": "tennis",
+      "x": -1166.5565,
+      "y": -1614.499,
+      "z": 3.1734,
+      "region": "Vespucci Beach",
+      "tip": "Win one match for 100%. Any court works.",
+      "character": "any",
+      "required": true,
+      "needs": "Not needed for Multi-Disciplined.",
+      "checklist": [
+        "hob-013"
+      ],
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 96"
+    },
+    {
+      "id": "hobbies-036",
+      "layer": "hobbies",
+      "name": "Tennis court",
+      "subtype": "tennis",
+      "x": -773.0469,
+      "y": 162.0946,
+      "z": 66.475,
+      "region": "Michael's house, Rockford Hills",
+      "tip": "Another court for the same tennis tick.",
+      "character": "any",
+      "info": true,
+      "required": false,
+      "needs": "Not needed for Multi-Disciplined.",
+      "achievements": [],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 97"
+    },
+    {
+      "id": "hobbies-037",
+      "layer": "hobbies",
+      "name": "Tennis court",
+      "subtype": "tennis",
+      "x": 487.5186,
+      "y": -217.7697,
+      "z": 52.7864,
+      "region": "Hawick",
+      "tip": "Another court for the same tennis tick.",
+      "character": "any",
+      "info": true,
+      "required": false,
+      "needs": "Not needed for Multi-Disciplined.",
+      "achievements": [],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 98"
+    },
+    {
+      "id": "hobbies-038",
+      "layer": "hobbies",
+      "name": "Tennis court",
+      "subtype": "tennis",
+      "x": -1223.9077,
+      "y": 338.3685,
+      "z": 78.9859,
+      "region": "Richman",
+      "tip": "Another court for the same tennis tick.",
+      "character": "any",
+      "info": true,
+      "required": false,
+      "needs": "Not needed for Multi-Disciplined.",
+      "achievements": [],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 99"
+    },
+    {
+      "id": "hobbies-039",
+      "layer": "hobbies",
+      "name": "Tennis court",
+      "subtype": "tennis",
+      "x": -1618.4875,
+      "y": 266.4701,
+      "z": 58.5552,
+      "region": "Richman",
+      "tip": "Another court for the same tennis tick.",
+      "character": "any",
+      "info": true,
+      "required": false,
+      "needs": "Not needed for Multi-Disciplined.",
+      "achievements": [],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 100"
+    },
+    {
+      "id": "hobbies-040",
+      "layer": "hobbies",
+      "name": "Tennis court",
+      "subtype": "tennis",
+      "x": -936.0361,
+      "y": -1261.9667,
+      "z": 6.9773,
+      "region": "Puerto Del Sol",
+      "tip": "Another court for the same tennis tick.",
+      "character": "any",
+      "info": true,
+      "required": false,
+      "needs": "Not needed for Multi-Disciplined.",
+      "achievements": [],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 101"
+    },
+    {
+      "id": "hobbies-041",
+      "layer": "hobbies",
+      "name": "Tennis court",
+      "subtype": "tennis",
+      "x": -1371.2748,
+      "y": -107.9437,
+      "z": 49.7046,
+      "region": "Golf club",
+      "tip": "Another court for the same tennis tick.",
+      "character": "any",
+      "info": true,
+      "required": false,
+      "needs": "Not needed for Multi-Disciplined.",
+      "achievements": [],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 102"
+    },
+    {
+      "id": "hobbies-042",
+      "layer": "hobbies",
+      "name": "Tennis court",
+      "subtype": "tennis",
+      "x": -2869.9915,
+      "y": 9.2297,
+      "z": 10.6083,
+      "region": "Pacific Bluffs",
+      "tip": "Another court for the same tennis tick.",
+      "character": "any",
+      "info": true,
+      "required": false,
+      "needs": "Not needed for Multi-Disciplined.",
+      "achievements": [],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 103"
+    },
+    {
+      "id": "hobbies-043",
+      "layer": "hobbies",
+      "name": "Golf (Los Santos Golf Club)",
+      "subtype": "golf",
+      "x": -1370.6245,
+      "y": 56.1227,
+      "z": 52.70337,
+      "region": "Richman",
+      "tip": "Play 9 holes and finish at par or better for 100%.",
+      "character": "any",
+      "required": true,
+      "needs": "Not needed for Multi-Disciplined.",
+      "checklist": [
+        "hob-014"
+      ],
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 68"
+    },
+    {
+      "id": "hobbies-044",
+      "layer": "hobbies",
+      "name": "Darts (Yellow Jack Inn)",
+      "subtype": "darts",
+      "x": 1992.27,
+      "y": 3050.6,
+      "z": 47.89,
+      "region": "Grand Senora Desert",
+      "tip": "Win one game for 100%.",
+      "character": "any",
+      "required": true,
+      "needs": "Not needed for Multi-Disciplined.",
+      "checklist": [
+        "hob-018"
+      ],
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 67"
+    },
+    {
+      "id": "hobbies-045",
+      "layer": "hobbies",
+      "name": "Strip club (Vanilla Unicorn)",
+      "subtype": "strip-club",
+      "x": 130.1238,
+      "y": -1300.2657,
+      "z": 28.2811,
+      "region": "Strawberry",
+      "tip": "Buy one private dance for 100%.",
+      "character": "any",
+      "required": true,
+      "needs": "Not needed for Multi-Disciplined.",
+      "checklist": [
+        "hob-017"
+      ],
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 94"
+    },
+    {
+      "id": "hobbies-046",
+      "layer": "hobbies",
+      "name": "Yoga (Michael's house)",
+      "subtype": "yoga",
+      "x": -790.906,
+      "y": 186.293,
+      "z": 71.8351,
+      "region": "Rockford Hills",
+      "tip": "Optional. Not one of the 42.",
+      "character": "Michael",
+      "required": false,
+      "needs": "Not needed for Multi-Disciplined.",
+      "requires": "after Did Somebody Say Yoga?",
+      "achievements": [],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 110"
+    },
+    {
+      "id": "hobbies-047",
+      "layer": "hobbies",
+      "name": "Yoga spot",
+      "subtype": "yoga",
+      "x": 2862.152,
+      "y": 5945.49,
+      "z": 357.119,
+      "region": "Mount Gordo",
+      "tip": "Second yoga spot, on the hilltop.",
+      "character": "Michael",
+      "info": true,
+      "required": false,
+      "needs": "Not needed for Multi-Disciplined.",
+      "achievements": [],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 111"
+    },
+    {
+      "id": "hobbies-048",
+      "layer": "hobbies",
+      "name": "Stock car races",
+      "subtype": "stock-car",
+      "x": 1967.042,
+      "y": 3116.0051,
+      "z": 45.8901,
+      "region": "Grand Senora Desert",
+      "tip": "Optional extra. Not one of the 42.",
+      "character": "any",
+      "required": false,
+      "needs": "Not needed for Multi-Disciplined.",
+      "achievements": [],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 65"
+    },
+    {
+      "id": "hobbies-049",
+      "layer": "hobbies",
+      "name": "Hunting",
+      "subtype": "hunting",
+      "x": -1702.46,
+      "y": 4666.36,
+      "z": 22.1255,
+      "region": "Raton Canyon",
+      "tip": "Optional. Not one of the 42.",
+      "character": "Trevor",
+      "required": false,
+      "needs": "Not needed for Multi-Disciplined.",
+      "requires": "after Fair Game",
+      "achievements": [],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 69"
+    },
+    {
+      "id": "hobbies-050",
+      "layer": "hobbies",
+      "name": "Stunt plane time trials",
+      "subtype": "stunt-plane",
+      "x": 1694.7395,
+      "y": 3276.5024,
+      "z": 41.2796,
+      "region": "Sandy Shores Airfield",
+      "tip": "Optional. Not one of the 42.",
+      "character": "any",
+      "required": false,
+      "needs": "Not needed for Multi-Disciplined.",
+      "needsAircraft": true,
+      "achievements": [],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, root-cause/v-decompiled-scripts), blip 95"
+    }
+  ]
+}

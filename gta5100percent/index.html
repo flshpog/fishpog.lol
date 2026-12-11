@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d1a">
+  <meta name="referrer" content="no-referrer">
+  <title>GTA V 100% tracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0d1a'/%3E%3Cpath d='M8 16.500l5.500 5.500L24.500 10' fill='none' stroke='%235fd068' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="vendor/leaflet.markercluster/MarkerCluster.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app" class="app" data-drawer="peek">
+    <aside id="sidebar" class="sidebar" aria-label="Tracker">
+      <button id="drawer-handle" class="drawer-handle" type="button" aria-label="Open or close the panel"><span></span></button>
+
+      <header class="hud">
+        <div class="hud-title">
+          <span class="hud-brand">Los Santos <b>100%</b></span>
+          <button id="btn-collapse" class="icon-btn only-desktop" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"></button>
+        </div>
+        <div class="hud-stats">
+          <button class="stat" type="button" data-goto="achievements" title="Open achievements">
+            <span class="stat-label">Achievements</span>
+            <span class="stat-value"><b id="hud-ach">0</b><i id="hud-ach-total">/77</i></span>
+            <span class="bar"><span id="hud-ach-bar"></span></span>
+          </button>
+          <button class="stat" type="button" data-goto="completion" title="Open the 100% checklist">
+            <span class="stat-label">Est. 100%</span>
+            <span class="stat-value"><b id="hud-pct">0.0</b><i>%</i></span>
+            <span class="bar"><span id="hud-pct-bar"></span></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="search" role="search">
+        <span class="search-ico" id="search-ico"></span>
+        <input id="search" type="search" placeholder="Search" aria-label="Search markers, achievements and steps" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <kbd class="only-desktop">/</kbd>
+        <div id="search-results" class="search-results" role="listbox" hidden></div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button role="tab" id="tabbtn-layers" data-tab="layers" aria-controls="tab-layers" type="button"><kbd>1</kbd>Map layers</button>
+        <button role="tab" id="tabbtn-achievements" data-tab="achievements" aria-controls="tab-achievements" type="button"><kbd>2</kbd>Achievements</button>
+        <button role="tab" id="tabbtn-completion" data-tab="completion" aria-controls="tab-completion" type="button"><kbd>3</kbd>100%</button>
+      </nav>
+
+      <div class="panels">
+        <section id="tab-layers" class="panel" role="tabpanel" aria-labelledby="tabbtn-layers" tabindex="-1"></section>
+        <section id="tab-achievements" class="panel" role="tabpanel" aria-labelledby="tabbtn-achievements" tabindex="-1" hidden></section>
+        <section id="tab-completion" class="panel" role="tabpanel" aria-labelledby="tabbtn-completion" tabindex="-1" hidden></section>
+      </div>
+
+      <footer class="side-foot">
+        <button id="btn-undo" class="btn btn-small" type="button" disabled></button>
+        <span class="spacer"></span>
+        <button id="btn-bigtext" class="btn btn-small" type="button" aria-pressed="false" title="Big text for reading from across the desk">Aa</button>
+        <button id="btn-export" class="btn btn-small" type="button" title="Download a backup of your progress"></button>
+        <button id="btn-settings" class="btn btn-small" type="button" title="Settings, backup and calibration"></button>
+      </footer>
+    </aside>
+
+    <div id="resizer" class="resizer only-desktop" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" tabindex="0"></div>
+
+    <main id="mapwrap" class="mapwrap">
+      <div id="map" class="map" aria-label="Map of San Andreas"></div>
+      <div id="mapchips" class="mapchips">
+        <button id="btn-expand" class="tool only-desktop" type="button" aria-label="Open sidebar" title="Open sidebar" hidden></button>
+        <button id="cal-chip" class="warn-chip" type="button" hidden></button>
+        <div id="storage-banner" class="warn-chip warn-chip-block" role="alert" hidden></div>
+      </div>
+      <div id="maptools" class="maptools"></div>
+      <div id="calpanel" class="calpanel" hidden></div>
+      <div id="boot" class="boot">Loading the map</div>
+    </main>
+  </div>
+
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+  <noscript><p style="padding:2rem;color:#fff">This tracker needs JavaScript. Nothing is sent anywhere: it all runs on this machine.</p></noscript>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/leaflet.markercluster/leaflet.markercluster.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

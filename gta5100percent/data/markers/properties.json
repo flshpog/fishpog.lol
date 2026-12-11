@@ -1,0 +1,592 @@
+{
+  "layer": "properties",
+  "markers": [
+    {
+      "id": "properties-001",
+      "layer": "properties",
+      "name": "LSPD Auto Impound (towing)",
+      "subtype": "business",
+      "x": 408.34286,
+      "y": -1623.8357,
+      "z": 28.29278,
+      "region": "Davis",
+      "tip": "No weekly income. Pays per car towed.",
+      "owner": "Franklin",
+      "character": "Franklin",
+      "price": 150000,
+      "income": 0,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c property blip table, root-cause/v-decompiled-scripts). Price and income match main.c and the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-002",
+      "layer": "properties",
+      "name": "Downtown Cab Co.",
+      "subtype": "business",
+      "x": 898.3718,
+      "y": -177.07635,
+      "z": 72.68348,
+      "region": "East Vinewood",
+      "tip": "Needed for the private fare achievement.",
+      "owner": "Franklin",
+      "character": "Franklin",
+      "price": 200000,
+      "income": 2000,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c property blip table, root-cause/v-decompiled-scripts). Price and income match main.c and the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-003",
+      "layer": "properties",
+      "name": "McKenzie Field Hangar",
+      "subtype": "business",
+      "x": 2147.3167,
+      "y": 4795.2075,
+      "z": 40.08961,
+      "region": "Grapeseed",
+      "tip": "No weekly income. Pays per arms run. Needed for the arms trafficking achievement.",
+      "owner": "Trevor",
+      "character": "Trevor",
+      "price": 150000,
+      "income": 0,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c property blip table, root-cause/v-decompiled-scripts). Price and income match main.c and the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-004",
+      "layer": "properties",
+      "name": "Sonar Collections Dock",
+      "subtype": "business",
+      "x": -1584.333,
+      "y": 5193.4873,
+      "z": 2.95912,
+      "region": "Paleto Cove",
+      "tip": "No weekly income. Pays per nuclear waste barrel. Comes with the submarine.",
+      "owner": [
+        "Michael",
+        "Franklin",
+        "Trevor"
+      ],
+      "character": "any",
+      "price": 250000,
+      "income": 0,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c property blip table, root-cause/v-decompiled-scripts). Price and income match main.c and the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-005",
+      "layer": "properties",
+      "name": "Los Santos Customs (Route 68)",
+      "subtype": "business",
+      "x": 1191.3021,
+      "y": 2672.064,
+      "z": 36.73154,
+      "region": "Grand Senora Desert",
+      "tip": "Free mods at this shop for the owner.",
+      "owner": "Franklin",
+      "character": "Franklin",
+      "price": 349000,
+      "income": 1600,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c property blip table, root-cause/v-decompiled-scripts). Price and income match main.c and the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-006",
+      "layer": "properties",
+      "name": "Doppler Cinema",
+      "subtype": "business",
+      "x": 336.20697,
+      "y": 172.42506,
+      "z": 102.20552,
+      "region": "Downtown Vinewood",
+      "tip": "Late game buy.",
+      "owner": "Michael",
+      "character": "Michael",
+      "price": 10000000,
+      "income": 132200,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c property blip table, root-cause/v-decompiled-scripts). Price and income match main.c and the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-007",
+      "layer": "properties",
+      "name": "Ten Cent Theater",
+      "subtype": "business",
+      "x": 394.54953,
+      "y": -703.37946,
+      "z": 28.27281,
+      "region": "Textile City",
+      "tip": "Late game buy.",
+      "owner": "Michael",
+      "character": "Michael",
+      "price": 20000000,
+      "income": 264000,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c property blip table, root-cause/v-decompiled-scripts). Price and income match main.c and the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-008",
+      "layer": "properties",
+      "name": "Tivoli Cinema",
+      "subtype": "business",
+      "x": -1413.1844,
+      "y": -206.05553,
+      "z": 46.29474,
+      "region": "Morningwood",
+      "tip": "Late game buy.",
+      "owner": "Michael",
+      "character": "Michael",
+      "price": 30000000,
+      "income": 142300,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c property blip table, root-cause/v-decompiled-scripts). Price and income match main.c and the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-009",
+      "layer": "properties",
+      "name": "Los Santos Golf Club",
+      "subtype": "business",
+      "x": -1339.4886,
+      "y": -21.19435,
+      "z": 50.34566,
+      "region": "Richman",
+      "tip": "Only realistic after the stock market missions.",
+      "owner": [
+        "Michael",
+        "Franklin",
+        "Trevor"
+      ],
+      "character": "any",
+      "price": 150000000,
+      "income": 264500,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c property blip table, root-cause/v-decompiled-scripts). Price and income match main.c and the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-010",
+      "layer": "properties",
+      "name": "Car Scrapyard",
+      "subtype": "business",
+      "x": 1524.3289,
+      "y": -2108.269,
+      "z": 75.7248,
+      "region": "El Burro Heights",
+      "tip": "Pays $150 per car destroyed, capped at $5,000 a week.",
+      "owner": [
+        "Michael",
+        "Franklin",
+        "Trevor"
+      ],
+      "character": "any",
+      "price": 275000,
+      "income": 0,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c property blip table, root-cause/v-decompiled-scripts). Price and income match main.c and the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-011",
+      "layer": "properties",
+      "name": "Smoke on the Water",
+      "subtype": "business",
+      "x": -1172.195,
+      "y": -1577.427,
+      "z": 3.38152,
+      "region": "Vespucci Beach",
+      "tip": "Sends delivery side jobs now and then.",
+      "owner": "Franklin",
+      "character": "Franklin",
+      "price": 204000,
+      "income": 9300,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c property blip table, root-cause/v-decompiled-scripts). Price and income match main.c and the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-012",
+      "layer": "properties",
+      "name": "Tequi-la-la",
+      "subtype": "business",
+      "x": -560.38086,
+      "y": 274.54758,
+      "z": 82.02014,
+      "region": "West Vinewood",
+      "tip": "Bar with side jobs.",
+      "owner": [
+        "Michael",
+        "Franklin",
+        "Trevor"
+      ],
+      "character": "any",
+      "price": 2000000,
+      "income": 16500,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c property blip table, root-cause/v-decompiled-scripts). Price and income match main.c and the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-013",
+      "layer": "properties",
+      "name": "Pitchers",
+      "subtype": "business",
+      "x": 221.08446,
+      "y": 340.78488,
+      "z": 104.58835,
+      "region": "Downtown Vinewood",
+      "tip": "Bar with side jobs.",
+      "owner": [
+        "Michael",
+        "Franklin",
+        "Trevor"
+      ],
+      "character": "any",
+      "price": 750000,
+      "income": 7100,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c property blip table, root-cause/v-decompiled-scripts). Price and income match main.c and the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-014",
+      "layer": "properties",
+      "name": "The Hen House",
+      "subtype": "business",
+      "x": -296.71542,
+      "y": 6259.7324,
+      "z": 30.49339,
+      "region": "Paleto Bay",
+      "tip": "Cheapest income property.",
+      "owner": [
+        "Michael",
+        "Franklin",
+        "Trevor"
+      ],
+      "character": "any",
+      "price": 80000,
+      "income": 920,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c property blip table, root-cause/v-decompiled-scripts). Price and income match main.c and the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-015",
+      "layer": "properties",
+      "name": "Hookies",
+      "subtype": "business",
+      "x": -2201.4016,
+      "y": 4291,
+      "z": 47.32429,
+      "region": "North Chumash",
+      "tip": "Trevor cannot buy this one.",
+      "owner": [
+        "Michael",
+        "Franklin"
+      ],
+      "character": [
+        "Michael",
+        "Franklin"
+      ],
+      "price": 600000,
+      "income": 4700,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c property blip table, root-cause/v-decompiled-scripts). Price and income match main.c and the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-016",
+      "layer": "properties",
+      "name": "Vinewood Garage",
+      "subtype": "garage",
+      "x": -62.62,
+      "y": 80.03,
+      "z": 70.62,
+      "region": "Vinewood",
+      "tip": "Four car garage.",
+      "owner": "Michael",
+      "character": "Michael",
+      "price": 30000,
+      "income": 0,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled vehicle_gen_controller.c storage table, root-cause/v-decompiled-scripts). Price matches the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-017",
+      "layer": "properties",
+      "name": "Grove Street Garage",
+      "subtype": "garage",
+      "x": -71.29,
+      "y": -1821.68,
+      "z": 25.94,
+      "region": "Davis",
+      "tip": "Four car garage.",
+      "owner": "Franklin",
+      "character": "Franklin",
+      "price": 30000,
+      "income": 0,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled vehicle_gen_controller.c storage table, root-cause/v-decompiled-scripts). Price matches the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-018",
+      "layer": "properties",
+      "name": "Pillbox Hill Garage",
+      "subtype": "garage",
+      "x": -218.35,
+      "y": -1162.18,
+      "z": 22.02,
+      "region": "Pillbox Hill",
+      "tip": "Four car garage.",
+      "owner": "Trevor",
+      "character": "Trevor",
+      "price": 30000,
+      "income": 0,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled vehicle_gen_controller.c storage table, root-cause/v-decompiled-scripts). Price matches the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-019",
+      "layer": "properties",
+      "name": "LSIA Hangar (Michael)",
+      "subtype": "hangar",
+      "x": -1652.0043,
+      "y": -3142.3484,
+      "z": 12.9921,
+      "region": "LSIA",
+      "tip": "Stores bought aircraft and lets you onto the airfield without a wanted level.",
+      "owner": "Michael",
+      "character": "Michael",
+      "price": 1378600,
+      "income": 0,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled vehicle_gen_controller.c storage table, root-cause/v-decompiled-scripts). Price matches the GTA Wiki properties list. Marker is the aircraft slot"
+    },
+    {
+      "id": "properties-020",
+      "layer": "properties",
+      "name": "LSIA Hangar (Franklin)",
+      "subtype": "hangar",
+      "x": -1271.6487,
+      "y": -3380.6853,
+      "z": 12.9451,
+      "region": "LSIA",
+      "tip": "Stores bought aircraft and lets you onto the airfield without a wanted level.",
+      "owner": "Franklin",
+      "character": "Franklin",
+      "price": 1378600,
+      "income": 0,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled vehicle_gen_controller.c storage table, root-cause/v-decompiled-scripts). Price matches the GTA Wiki properties list. Marker is the aircraft slot"
+    },
+    {
+      "id": "properties-021",
+      "layer": "properties",
+      "name": "Vespucci Helipad (Michael)",
+      "subtype": "helipad",
+      "x": -745.857,
+      "y": -1433.9036,
+      "z": 4.0005,
+      "region": "Puerto Del Sol",
+      "tip": "Stores bought helicopters.",
+      "owner": "Michael",
+      "character": "Michael",
+      "price": 419850,
+      "income": 0,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled vehicle_gen_controller.c storage table, root-cause/v-decompiled-scripts). Price matches the GTA Wiki properties list. Marker is the helicopter slot"
+    },
+    {
+      "id": "properties-022",
+      "layer": "properties",
+      "name": "Vespucci Helipad (Franklin)",
+      "subtype": "helipad",
+      "x": -761.8486,
+      "y": -1453.8293,
+      "z": 4.0005,
+      "region": "Puerto Del Sol",
+      "tip": "Stores bought helicopters.",
+      "owner": "Franklin",
+      "character": "Franklin",
+      "price": 419850,
+      "income": 0,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled vehicle_gen_controller.c storage table, root-cause/v-decompiled-scripts). Price matches the GTA Wiki properties list. Marker is the helicopter slot"
+    },
+    {
+      "id": "properties-023",
+      "layer": "properties",
+      "name": "Marina slip (Michael)",
+      "subtype": "marina",
+      "x": -846.27,
+      "y": -1363.19,
+      "z": 0.22,
+      "region": "Puerto Del Sol",
+      "tip": "Stores bought boats.",
+      "owner": "Michael",
+      "character": "Michael",
+      "price": 75000,
+      "income": 0,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled vehicle_gen_controller.c storage table, root-cause/v-decompiled-scripts). Price matches the GTA Wiki properties list. Marker is the boat slot"
+    },
+    {
+      "id": "properties-024",
+      "layer": "properties",
+      "name": "Marina slip (Franklin)",
+      "subtype": "marina",
+      "x": -849.47,
+      "y": -1354.99,
+      "z": 0.24,
+      "region": "Puerto Del Sol",
+      "tip": "Stores bought boats.",
+      "owner": "Franklin",
+      "character": "Franklin",
+      "price": 75000,
+      "income": 0,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled vehicle_gen_controller.c storage table, root-cause/v-decompiled-scripts). Price matches the GTA Wiki properties list. Marker is the boat slot"
+    },
+    {
+      "id": "properties-025",
+      "layer": "properties",
+      "name": "Marina slip (Trevor)",
+      "subtype": "marina",
+      "x": -852.47,
+      "y": -1346.2,
+      "z": 0.21,
+      "region": "Puerto Del Sol",
+      "tip": "Stores bought boats.",
+      "owner": "Trevor",
+      "character": "Trevor",
+      "price": 75000,
+      "income": 0,
+      "achievements": [
+        "career-criminal"
+      ],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled vehicle_gen_controller.c storage table, root-cause/v-decompiled-scripts). Price matches the GTA Wiki properties list. Marker is the boat slot"
+    },
+    {
+      "id": "properties-026",
+      "layer": "properties",
+      "name": "Sandy Shores Hangar (Trevor)",
+      "subtype": "hangar",
+      "x": 1735.5863,
+      "y": 3294.5305,
+      "z": 40.1651,
+      "region": "Sandy Shores Airfield",
+      "tip": "Free with the story, nothing to buy.",
+      "owner": "Trevor",
+      "character": "Trevor",
+      "price": 0,
+      "income": 0,
+      "info": true,
+      "achievements": [],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled vehicle_gen_controller.c storage table, root-cause/v-decompiled-scripts). Price matches the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-027",
+      "layer": "properties",
+      "name": "Sandy Shores Helipad (Trevor)",
+      "subtype": "helipad",
+      "x": 1769.3,
+      "y": 3244,
+      "z": 41.1,
+      "region": "Sandy Shores Airfield",
+      "tip": "Free with the story, nothing to buy.",
+      "owner": "Trevor",
+      "character": "Trevor",
+      "price": 0,
+      "income": 0,
+      "info": true,
+      "achievements": [],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled vehicle_gen_controller.c storage table, root-cause/v-decompiled-scripts). Price matches the GTA Wiki properties list"
+    },
+    {
+      "id": "properties-028",
+      "layer": "properties",
+      "name": "Vanilla Unicorn",
+      "subtype": "business",
+      "x": 130.1238,
+      "y": -1300.2657,
+      "z": 28.2811,
+      "region": "Strawberry",
+      "tip": "Trevor gets it from the story (Hang Ten). It is not a purchase and does not count toward the five.",
+      "owner": "Trevor",
+      "character": "Trevor",
+      "price": 0,
+      "income": 5000,
+      "info": true,
+      "achievements": [],
+      "unverified": false,
+      "sourceNote": "single source: game script (decompiled standard_global_init.c static blip table, blip 94, root-cause/v-decompiled-scripts). Income and ownership from the GTA Wiki properties list"
+    }
+  ]
+}

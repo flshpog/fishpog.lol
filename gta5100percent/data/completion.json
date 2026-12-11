@@ -1,0 +1,611 @@
+{
+ "note": "Rockstar Games Social Club's own 100% checklist is the source of truth. If any number here disagrees with it, trust the Social Club page.",
+ "sourceNote": "Structure, line names, which lines count and the group weights come from the game's own completion table (decompiled standard_global_reg.c). See data/sources/checklist.md.",
+ "groups": [
+  {
+   "id": "missions",
+   "name": "Missions",
+   "total": 69,
+   "need": 69,
+   "weight": 55,
+   "note": "Order is the game's own checklist order (grouped by story strand), not play order. Lines marked dependsOn change with the heist approach or the ending picked, but any choice completes the line.",
+   "items": [
+    {
+     "id": "msn-001",
+     "text": "Franklin and Lamar"
+    },
+    {
+     "id": "msn-002",
+     "text": "Repossession"
+    },
+    {
+     "id": "msn-003",
+     "text": "Complications"
+    },
+    {
+     "id": "msn-004",
+     "text": "I Fought the Law..."
+    },
+    {
+     "id": "msn-005",
+     "text": "Eye in the Sky"
+    },
+    {
+     "id": "msn-006",
+     "text": "Deep Inside"
+    },
+    {
+     "id": "msn-007",
+     "text": "Pack Man"
+    },
+    {
+     "id": "msn-008",
+     "text": "Trevor Philips Industries"
+    },
+    {
+     "id": "msn-009",
+     "text": "Crystal Maze"
+    },
+    {
+     "id": "msn-010",
+     "text": "Minor Turbulence"
+    },
+    {
+     "id": "msn-011",
+     "text": "Predator"
+    },
+    {
+     "id": "msn-012",
+     "text": "Derailed"
+    },
+    {
+     "id": "msn-013",
+     "text": "Father/Son"
+    },
+    {
+     "id": "msn-014",
+     "text": "Daddy's Little Girl"
+    },
+    {
+     "id": "msn-015",
+     "text": "Marriage Counseling"
+    },
+    {
+     "id": "msn-016",
+     "text": "Fame or Shame"
+    },
+    {
+     "id": "msn-017",
+     "text": "Did Somebody Say Yoga?"
+    },
+    {
+     "id": "msn-018",
+     "text": "Reuniting the Family"
+    },
+    {
+     "id": "msn-019",
+     "text": "Dead Man Walking"
+    },
+    {
+     "id": "msn-020",
+     "text": "Three's Company"
+    },
+    {
+     "id": "msn-021",
+     "text": "By the Book"
+    },
+    {
+     "id": "msn-022",
+     "text": "Blitz Play prep: Trash Truck"
+    },
+    {
+     "id": "msn-023",
+     "text": "Blitz Play prep: Tow Truck"
+    },
+    {
+     "id": "msn-024",
+     "text": "Blitz Play prep: Getaway Vehicle"
+    },
+    {
+     "id": "msn-025",
+     "text": "Blitz Play prep: Masks"
+    },
+    {
+     "id": "msn-026",
+     "text": "Blitz Play prep: Boiler Suits"
+    },
+    {
+     "id": "msn-027",
+     "text": "Blitz Play"
+    },
+    {
+     "id": "msn-028",
+     "text": "Monkey Business"
+    },
+    {
+     "id": "msn-029",
+     "text": "Chop"
+    },
+    {
+     "id": "msn-030",
+     "text": "Hood Safari"
+    },
+    {
+     "id": "msn-031",
+     "text": "Lamar Down"
+    },
+    {
+     "id": "msn-032",
+     "text": "The Long Stretch"
+    },
+    {
+     "id": "msn-033",
+     "text": "Friend Request"
+    },
+    {
+     "id": "msn-034",
+     "text": "Bury the Hatchet"
+    },
+    {
+     "id": "msn-035",
+     "text": "Fresh Meat"
+    },
+    {
+     "id": "msn-036",
+     "text": "The Wrap Up"
+    },
+    {
+     "id": "msn-037",
+     "text": "Meltdown"
+    },
+    {
+     "id": "msn-038",
+     "text": "Prologue"
+    },
+    {
+     "id": "msn-039",
+     "text": "Caida Libre"
+    },
+    {
+     "id": "msn-040",
+     "text": "Mr. Richards"
+    },
+    {
+     "id": "msn-041",
+     "text": "The Ballad of Rocco"
+    },
+    {
+     "id": "msn-042",
+     "text": "Legal Trouble"
+    },
+    {
+     "id": "msn-043",
+     "text": "Mr. Philips"
+    },
+    {
+     "id": "msn-044",
+     "text": "Nervous Ron"
+    },
+    {
+     "id": "msn-045",
+     "text": "Friends Reunited"
+    },
+    {
+     "id": "msn-046",
+     "text": "Hang Ten"
+    },
+    {
+     "id": "msn-047",
+     "text": "Cleaning out the Bureau"
+    },
+    {
+     "id": "msn-048",
+     "text": "Architect's Plans"
+    },
+    {
+     "id": "msn-049",
+     "text": "The Bureau Raid",
+     "dependsOn": "approach",
+     "note": "Either approach counts (Fire Crew or Roof Entry). Its own prep job depends on the approach."
+    },
+    {
+     "id": "msn-050",
+     "text": "Planning the Big Score",
+     "unverified": true,
+     "note": "Game label FHPB has no readable name in the source. Name inferred, treat as unconfirmed."
+    },
+    {
+     "id": "msn-051",
+     "text": "Surveying the Score"
+    },
+    {
+     "id": "msn-052",
+     "text": "The Big Score",
+     "dependsOn": "approach",
+     "note": "Either approach counts (Subtle or Obvious)."
+    },
+    {
+     "id": "msn-053",
+     "text": "Casing the Jewel Store"
+    },
+    {
+     "id": "msn-054",
+     "text": "Jewel Store Job prep",
+     "dependsOn": "approach",
+     "note": "Smart approach: BZ Gas Grenades and Bugstars Equipment. Loud approach: Carbine Rifles."
+    },
+    {
+     "id": "msn-055",
+     "text": "The Jewel Store Job"
+    },
+    {
+     "id": "msn-056",
+     "text": "Paleto Score Setup"
+    },
+    {
+     "id": "msn-057",
+     "text": "Military Hardware"
+    },
+    {
+     "id": "msn-058",
+     "text": "The Paleto Score"
+    },
+    {
+     "id": "msn-059",
+     "text": "Minisub",
+     "unverified": true,
+     "note": "Game label DHP1. Name taken from the matching map blip label."
+    },
+    {
+     "id": "msn-060",
+     "text": "Scouting the Port"
+    },
+    {
+     "id": "msn-061",
+     "text": "The Merryweather Heist",
+     "dependsOn": "approach",
+     "note": "Either approach counts (Freighter or Offshore)."
+    },
+    {
+     "id": "msn-062",
+     "text": "The Big Score prep, stage 1",
+     "dependsOn": "approach",
+     "note": "Subtle: Stingers and Gauntlets. Obvious: Driller and Sidetracked."
+    },
+    {
+     "id": "msn-063",
+     "text": "The Big Score prep, stage 2",
+     "dependsOn": "approach",
+     "note": "Second half of the prep jobs for the approach you picked."
+    },
+    {
+     "id": "msn-064",
+     "text": "The Big Decision (final mission)",
+     "dependsOn": "ending",
+     "note": "Any ending counts: A Something Sensible, B The Time's Come, C The Third Way."
+    },
+    {
+     "id": "msn-065",
+     "text": "The Hotel Assassination",
+     "note": "Lester assassination. Label order ASS1 to ASS5 assumed to follow the usual mission order."
+    },
+    {
+     "id": "msn-066",
+     "text": "The Multi Target Assassination",
+     "note": "Lester assassination. Label order ASS1 to ASS5 assumed to follow the usual mission order."
+    },
+    {
+     "id": "msn-067",
+     "text": "The Vice Assassination",
+     "note": "Lester assassination. Label order ASS1 to ASS5 assumed to follow the usual mission order."
+    },
+    {
+     "id": "msn-068",
+     "text": "The Bus Assassination",
+     "note": "Lester assassination. Label order ASS1 to ASS5 assumed to follow the usual mission order."
+    },
+    {
+     "id": "msn-069",
+     "text": "The Construction Assassination",
+     "note": "Lester assassination. Label order ASS1 to ASS5 assumed to follow the usual mission order."
+    }
+   ],
+   "layerLinks": []
+  },
+  {
+   "id": "strangers-freaks",
+   "name": "Strangers & Freaks",
+   "total": 20,
+   "need": 20,
+   "weight": 10,
+   "note": "Counts only the markers with required: true. All 20 are Franklin's.",
+   "items": [],
+   "layerLinks": [
+    {
+     "layer": "strangers-freaks",
+     "need": 20
+    }
+   ]
+  },
+  {
+   "id": "hobbies",
+   "name": "Hobbies & Pastimes",
+   "total": 59,
+   "need": 42,
+   "weight": 10,
+   "note": "The 42 lines below are the ones the game counts. Lines and map markers do not match one to one (13 parachute jumps are 2 lines, one shooting range is 6 lines, flight school is 12), so these are manual ticks. Hobby markers list the lines they feed in their checklist field. The total of 59 is not confirmed: the game table holds 42 counted lines plus 3 uncounted ones, and one wiki says 61.",
+   "totalUnverified": true,
+   "items": [
+    {
+     "id": "hob-001",
+     "text": "Offroad race 1"
+    },
+    {
+     "id": "hob-002",
+     "text": "Offroad race 2"
+    },
+    {
+     "id": "hob-003",
+     "text": "Offroad race 3"
+    },
+    {
+     "id": "hob-004",
+     "text": "Offroad race 4"
+    },
+    {
+     "id": "hob-005",
+     "text": "Offroad race 5"
+    },
+    {
+     "id": "hob-006",
+     "text": "Offroad race 6"
+    },
+    {
+     "id": "hob-007",
+     "text": "Shooting range: hand guns"
+    },
+    {
+     "id": "hob-008",
+     "text": "Shooting range: submachine guns"
+    },
+    {
+     "id": "hob-009",
+     "text": "Shooting range: assault rifles"
+    },
+    {
+     "id": "hob-010",
+     "text": "Shooting range: light machine guns"
+    },
+    {
+     "id": "hob-011",
+     "text": "Shooting range: heavy"
+    },
+    {
+     "id": "hob-012",
+     "text": "Shooting range: shotguns"
+    },
+    {
+     "id": "hob-013",
+     "text": "Tennis"
+    },
+    {
+     "id": "hob-014",
+     "text": "Golf"
+    },
+    {
+     "id": "hob-015",
+     "text": "Parachuting: base jumps"
+    },
+    {
+     "id": "hob-016",
+     "text": "Parachuting: heli jumps"
+    },
+    {
+     "id": "hob-017",
+     "text": "Strip club"
+    },
+    {
+     "id": "hob-018",
+     "text": "Darts"
+    },
+    {
+     "id": "hob-019",
+     "text": "Triathlon 1"
+    },
+    {
+     "id": "hob-020",
+     "text": "Triathlon 2"
+    },
+    {
+     "id": "hob-021",
+     "text": "Triathlon 3"
+    },
+    {
+     "id": "hob-022",
+     "text": "Sea race: North Coast"
+    },
+    {
+     "id": "hob-023",
+     "text": "Sea race: South Coast"
+    },
+    {
+     "id": "hob-024",
+     "text": "Sea race: Canyon"
+    },
+    {
+     "id": "hob-025",
+     "text": "Sea race: Los Santos"
+    },
+    {
+     "id": "hob-026",
+     "text": "Street race: City Circuit"
+    },
+    {
+     "id": "hob-027",
+     "text": "Street race: Airport"
+    },
+    {
+     "id": "hob-028",
+     "text": "Street race: Freeway"
+    },
+    {
+     "id": "hob-029",
+     "text": "Street race: Vespucci Canals"
+    },
+    {
+     "id": "hob-030",
+     "text": "Street race: South Los Santos"
+    },
+    {
+     "id": "hob-031",
+     "text": "Flight school: Training Take Off"
+    },
+    {
+     "id": "hob-032",
+     "text": "Flight school: Runway Landing"
+    },
+    {
+     "id": "hob-033",
+     "text": "Flight school: Inverted Flight"
+    },
+    {
+     "id": "hob-034",
+     "text": "Flight school: Knife Flight"
+    },
+    {
+     "id": "hob-035",
+     "text": "Flight school: Loop the Loop"
+    },
+    {
+     "id": "hob-036",
+     "text": "Flight school: Flat Hatting"
+    },
+    {
+     "id": "hob-037",
+     "text": "Flight school: Touch Down"
+    },
+    {
+     "id": "hob-038",
+     "text": "Flight school: Earn Your Wings"
+    },
+    {
+     "id": "hob-039",
+     "text": "Flight school: Helicopter Course"
+    },
+    {
+     "id": "hob-040",
+     "text": "Flight school: Helicopter Speed Run"
+    },
+    {
+     "id": "hob-041",
+     "text": "Flight school: Skydiving"
+    },
+    {
+     "id": "hob-042",
+     "text": "Flight school: Drop Zone"
+    }
+   ],
+   "layerLinks": []
+  },
+  {
+   "id": "random-events",
+   "name": "Random Events",
+   "total": 57,
+   "need": 14,
+   "weight": 5,
+   "note": "Any 14 count. Enhanced adds 3 more events (Duel, Sea Plane, Monkey Mosaic), shown as info markers.",
+   "items": [],
+   "layerLinks": [
+    {
+     "layer": "random-events",
+     "need": 14
+    }
+   ]
+  },
+  {
+   "id": "miscellaneous",
+   "name": "Miscellaneous",
+   "total": 16,
+   "need": 16,
+   "weight": 20,
+   "note": "16 lines worth 1.25% each: 12 misc lines (15%) plus 4 friend activities (5%). Golf and tennis with a friend, yoga, cable car, car wash, fairground, clothes, car mods, haircut, tattoo, weapon purchase, TV, stocks, diving and sonar collections are listed in game but do not count.",
+   "items": [
+    {
+     "id": "misc-001",
+     "text": "Buy a vehicle from an in-game website"
+    },
+    {
+     "id": "misc-002",
+     "text": "Walk Chop and play fetch",
+     "layerHint": "misc-100"
+    },
+    {
+     "id": "misc-003",
+     "text": "Booty call",
+     "layerHint": "misc-100"
+    },
+    {
+     "id": "misc-004",
+     "text": "Pick up a prostitute",
+     "layerHint": "misc-100"
+    },
+    {
+     "id": "misc-005",
+     "text": "Hold up a store",
+     "layerHint": "misc-100"
+    },
+    {
+     "id": "misc-006",
+     "text": "Visit a cinema",
+     "layerHint": "misc-100"
+    },
+    {
+     "id": "misc-007",
+     "text": "Friend activity: bar",
+     "layerHint": "misc-100"
+    },
+    {
+     "id": "misc-008",
+     "text": "Friend activity: cinema",
+     "layerHint": "misc-100"
+    },
+    {
+     "id": "misc-009",
+     "text": "Friend activity: darts",
+     "layerHint": "misc-100"
+    },
+    {
+     "id": "misc-010",
+     "text": "Friend activity: strip club",
+     "layerHint": "misc-100"
+    }
+   ],
+   "layerLinks": [
+    {
+     "layer": "spaceship",
+     "need": 50
+    },
+    {
+     "layer": "letter-scraps",
+     "need": 50
+    },
+    {
+     "layer": "under-the-bridge",
+     "need": 25
+    },
+    {
+     "layer": "stunt-jumps",
+     "need": 25
+    },
+    {
+     "layer": "knife-flights",
+     "need": 8
+    },
+    {
+     "layer": "properties",
+     "need": 5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,312 @@
+{
+  "tiles": {
+    "size": 256,
+    "minZoom": 0,
+    "maxZoom": 7,
+    "width": 11000,
+    "height": 11000,
+    "styles": [
+      {
+        "id": "atlas",
+        "name": "Atlas",
+        "path": "tiles/atlas",
+        "ext": "webp",
+        "overlay": false
+      },
+      {
+        "id": "satellite",
+        "name": "Satellite",
+        "path": "tiles/satellite",
+        "ext": "webp",
+        "overlay": false
+      },
+      {
+        "id": "road",
+        "name": "Road",
+        "path": "tiles/road",
+        "ext": "webp",
+        "overlay": false
+      },
+      {
+        "id": "uv",
+        "name": "UV",
+        "path": "tiles/uv",
+        "ext": "webp",
+        "overlay": false
+      },
+      {
+        "id": "street",
+        "name": "Street names",
+        "path": "tiles/street",
+        "ext": "webp",
+        "overlay": true
+      }
+    ],
+    "defaultStyle": "atlas"
+  },
+  "worldBounds": {
+    "minX": -5703.5,
+    "maxX": 6738.5,
+    "minY": -4047.6,
+    "maxY": 8394.6
+  },
+  "calibration": {
+    "provisional": false,
+    "points": [
+      {
+        "name": "Maze Bank Tower, roof helipad (centre)",
+        "world": {
+          "x": -74.98,
+          "y": -818.42
+        },
+        "pixel": {
+          "x": 4976.93,
+          "y": 8146.47
+        },
+        "measuredPixel": {
+          "x": 4977,
+          "y": 8146
+        },
+        "note": "Pixel is the least-squares position from 8 landmarks; the position read off the satellite tiles is 0.5 px (0.5 world units) away."
+      },
+      {
+        "name": "Fort Zancudo control tower (top)",
+        "world": {
+          "x": -2357.11,
+          "y": 3249.2
+        },
+        "pixel": {
+          "x": 2957.3,
+          "y": 4546.73
+        },
+        "measuredPixel": {
+          "x": 2957.6,
+          "y": 4546.5
+        },
+        "note": "Pixel is the least-squares position from 8 landmarks; the position read off the satellite tiles is 0.4 px (0.4 world units) away."
+      },
+      {
+        "name": "El Gordo lighthouse (red lantern roof)",
+        "world": {
+          "x": 3433.66,
+          "y": 5175.41
+        },
+        "pixel": {
+          "x": 8078.14,
+          "y": 2845.98
+        },
+        "measuredPixel": {
+          "x": 8077.5,
+          "y": 2846
+        },
+        "note": "Pixel is the least-squares position from 8 landmarks; the position read off the satellite tiles is 0.6 px (0.7 world units) away."
+      }
+    ],
+    "checkPoints": [
+      {
+        "name": "Galileo Observatory, main dome (centre)",
+        "world": {
+          "x": -438.8,
+          "y": 1076.1
+        },
+        "pixel": {
+          "x": 4655.5,
+          "y": 6471.5
+        },
+        "residual": {
+          "world": 1.7,
+          "px": 1.5
+        },
+        "usedInFit": true,
+        "note": "One source (\"Galileo Observatory Roof\")."
+      },
+      {
+        "name": "Bolingbroke Penitentiary, guard tower at the west wall corner",
+        "world": {
+          "x": 1541.63,
+          "y": 2470.14
+        },
+        "pixel": {
+          "x": 6404.5,
+          "y": 5237.5
+        },
+        "residual": {
+          "world": 1.5,
+          "px": 1.3
+        },
+        "usedInFit": true,
+        "note": "One source (\"Prison Tower\")."
+      },
+      {
+        "name": "Del Perro Pier Ferris wheel (hub)",
+        "world": {
+          "x": -1664.17,
+          "y": -1126.53
+        },
+        "pixel": {
+          "x": 3570.4,
+          "y": 8418
+        },
+        "residual": {
+          "world": 1.3,
+          "px": 1.1
+        },
+        "usedInFit": true,
+        "note": "\"Middle of Ferris Wheel\". A second source gives the boarding spot at ground level, 6.7 units away (-1670.7,-1125.0)."
+      },
+      {
+        "name": "Sandy Shores building-site crane (mast top)",
+        "world": {
+          "x": 1051.21,
+          "y": 2280.45
+        },
+        "pixel": {
+          "x": 5972,
+          "y": 5405.5
+        },
+        "residual": {
+          "world": 0.2,
+          "px": 0.2
+        },
+        "usedInFit": true,
+        "note": "One source (\"Sandy Shores Building Site Crane\")."
+      },
+      {
+        "name": "RON Alternates wind farm, turbine the trainer teleports onto",
+        "world": {
+          "x": 2026.68,
+          "y": 1842.68
+        },
+        "pixel": {
+          "x": 6836.4,
+          "y": 5793.9
+        },
+        "residual": {
+          "world": 1.8,
+          "px": 1.6
+        },
+        "usedInFit": true,
+        "note": "One source (\"Windmill Top\"). Pixel = tower base in the satellite image."
+      },
+      {
+        "name": "Grand Senora radio telescope dish (on the dish)",
+        "world": {
+          "x": 2034.99,
+          "y": 2953.11
+        },
+        "pixel": {
+          "x": 6846,
+          "y": 4812
+        },
+        "residual": {
+          "world": 4.8,
+          "px": 4.3
+        },
+        "usedInFit": false,
+        "note": "Source point is somewhere on a tilted dish about 20 px across; pixel = dish centre."
+      },
+      {
+        "name": "Mount Chiliad summit platform",
+        "world": {
+          "x": 450.03,
+          "y": 5567.58
+        },
+        "pixel": {
+          "x": 5442,
+          "y": 2498
+        },
+        "residual": {
+          "world": 3.2,
+          "px": 2.8
+        },
+        "usedInFit": false,
+        "note": "World = mean of two sources (450.72,5566.61 and 449.35,5568.54). Summit is a soft shape in the image, +-5 px."
+      },
+      {
+        "name": "Paleto Bay pier, end platform",
+        "world": {
+          "x": -275.52,
+          "y": 6635.84
+        },
+        "pixel": {
+          "x": 4800,
+          "y": 1555
+        },
+        "residual": {
+          "world": 4.7,
+          "px": 4.2
+        },
+        "usedInFit": false,
+        "note": "Source point is somewhere on the end platform; pixel = platform centre."
+      },
+      {
+        "name": "Chumash pier, end platform",
+        "world": {
+          "x": -3426.68,
+          "y": 967.74
+        },
+        "pixel": {
+          "x": 2019,
+          "y": 6567
+        },
+        "residual": {
+          "world": 8.3,
+          "px": 7.4
+        },
+        "usedInFit": false,
+        "note": "Source point is somewhere on the end platform (20 x 30 px); pixel = platform centre."
+      },
+      {
+        "name": "Elysian Island, large round storage tank (roof centre)",
+        "world": {
+          "x": 338.2,
+          "y": -2715.9
+        },
+        "pixel": {
+          "x": 5343,
+          "y": 9830
+        },
+        "residual": {
+          "world": 5.3,
+          "px": 4.7
+        },
+        "usedInFit": false,
+        "note": "Source point (\"Elysian Island\", z 38.5) is on the tank roof, not necessarily its centre; tank is about 55 px across."
+      },
+      {
+        "name": "LSIA, taxiway crossing between the two parallel runways",
+        "world": {
+          "x": -1336,
+          "y": -3044
+        },
+        "pixel": {
+          "x": 3862,
+          "y": 10114
+        },
+        "residual": {
+          "world": 0.8,
+          "px": 0.7
+        },
+        "usedInFit": false,
+        "note": "Source point (\"Airport Runway\") is rounded to whole units and assumed to be this crossing."
+      },
+      {
+        "name": "Northernmost islet off Paleto/Procopio",
+        "world": {
+          "x": 24.78,
+          "y": 7644.1
+        },
+        "pixel": {
+          "x": 5062,
+          "y": 668
+        },
+        "residual": {
+          "world": 8.9,
+          "px": 7.9
+        },
+        "usedInFit": false,
+        "note": "Source point (\"Far North San Andreas\") is somewhere on an islet about 50 x 90 px; pixel = islet centre."
+      }
+    ]
+  }
+}
