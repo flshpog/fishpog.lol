@@ -179,7 +179,7 @@ li .ar{font-size:.82rem;color:var(--dim);white-space:nowrap;overflow:hidden;text
   </div>
 </div>
 
-<input type="file" id="file" accept=".zip,audio/*,.mp3,.m4a,.aac,.flac,.ogg,.opus,.wav" multiple class="hide">
+<input type="file" id="file" accept=".zip,audio/*,video/mp4,.mp3,.m4a,.mp4,.m4v,.aac,.flac,.ogg,.opus,.wav" multiple class="hide">
 <div id="toasts"></div>
 <audio id="au" preload="auto"></audio>
 
@@ -192,7 +192,7 @@ const show = (v) => views.forEach((x) => $(x).classList.toggle('hide', x !== v))
 const fmt = (s) => { s = isFinite(s) ? Math.max(0, s | 0) : 0; return (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); };
 const hue = (str) => { let h = 0; for (const c of str) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
 const toast = (msg) => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = msg; $('toasts').appendChild(d); setTimeout(() => d.remove(), 2800); };
-const AUDIO_RE = /\.(mp3|m4a|aac|ogg|opus|wav|flac)$/i;
+const AUDIO_RE = /\.(mp3|m4a|mp4|m4v|aac|ogg|opus|wav|flac)$/i;
 
 const match = location.pathname.match(/^\/p\/([\w-]+)/);
 if (!match) initHome(); else initParty(match[1]);
@@ -572,7 +572,7 @@ function initParty(partyId) {
 
   let uploading = false;
   const readTags = (blob) => new Promise((res) => {
-    if (!window.jsmediatags || !/\.mp3$/i.test(blob.name || '')) return res({});
+    if (!window.jsmediatags || !/\.(mp3|m4a|mp4|m4v)$/i.test(blob.name || '')) return res({});
     const to = setTimeout(() => res({}), 4000);
     try {
       jsmediatags.read(blob, {

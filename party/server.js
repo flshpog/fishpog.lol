@@ -4,6 +4,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
+const { spawn } = require('child_process');
 const { WebSocketServer } = require('ws');
 
 const PORT = process.env.PORT || 3000;
@@ -12,6 +13,10 @@ const MAX_PARTY_BYTES = (+process.env.MAX_PARTY_MB || 800) * 1024 * 1024;
 const MAX_TRACKS = 300;
 const IDLE_MS = 12 * 3600 * 1000;
 const EXTS = new Set(['.mp3', '.m4a', '.aac', '.ogg', '.opus', '.wav', '.flac']);
+const VIDEO_EXTS = new Set(['.mp4', '.m4v']); // only the audio track is kept
+const MAX_FILE_BYTES = (+process.env.MAX_FILE_MB || 500) * 1024 * 1024;
+let FFMPEG = process.env.FFMPEG_PATH || 'ffmpeg';
+if (!process.env.FFMPEG_PATH) { try { FFMPEG = require('ffmpeg-static') || 'ffmpeg'; } catch { /* fall back to ffmpeg on PATH */ } }
 const COVER_TYPES = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' };
 const EMOJI = new Set(['🔥', '❤️', '😭', '🙌', '💀', '🤯']);
 
@@ -37,6 +42,27 @@ function broadcast(p) {
 function emit(p, obj, except) {
   const msg = JSON.stringify(obj);
   for (const c of p.clients) if (c !== except && c.readyState === 1) c.send(msg);
+}
+function ffmpeg(args) {
+  return new Promise((resolve) => {
+    let err = '';
+    const c = spawn(FFMPEG, args, { stdio: ['ignore', 'ignore', 'pipe'] });
+    c.stderr.on('data', (d) => { err = (err + d).slice(-3000); });
+    c.on('error', (e) => resolve({ code: -1, missing: e.code === 'ENOENT', err: String(e) }));
+    c.on('close', (code) => resolve({ code, err }));
+  });
+}
+// pulls the first audio stream out of a video file into an .m4a, copying it when possible
+async function extractAudio(src, dst) {
+  const base = ['-y', '-v', 'error', '-i', src, '-map', '0:a:0', '-vn', '-movflags', '+faststart'];
+  let r = await ffmpeg([...base, '-c:a', 'copy', dst]);
+  if (r.missing) return { missing: true };
+  if (r.code !== 0) {
+    if (/matches no streams|Stream map/i.test(r.err)) return { noAudio: true };
+    fs.rmSync(dst, { force: true });
+    r = await ffmpeg([...base, '-c:a', 'aac', '-b:a', '192k', dst]);
+  }
+  return r.code === 0 ? { ok: true } : { failed: true, err: r.err };
 }
 const livePos = (p) => (p.playing ? p.pos + (Date.now() - p.at) / 1000 : p.pos);
 
@@ -69,7 +95,8 @@ app.put('/api/party/:id/track', (req, res) => {
   if (req.query.host !== p.host) return res.status(403).json({ error: 'not host' });
   const fname = path.basename(String(req.query.name || 'track'));
   const ext = path.extname(fname).toLowerCase();
-  if (!EXTS.has(ext)) return res.status(415).json({ error: 'unsupported file type' });
+  const isVideo = VIDEO_EXTS.has(ext);
+  if (!EXTS.has(ext) && !isVideo) return res.status(415).json({ error: 'unsupported file type' });
   if (p.tracks.length >= MAX_TRACKS) return res.status(413).json({ error: 'too many tracks' });
   const file = `${rid(8)}${ext}`;
   const full = path.join(p.dir, file);
@@ -82,19 +109,40 @@ app.put('/api/party/:id/track', (req, res) => {
     if (!res.headersSent) res.set('Connection', 'close').status(code).json({ error: msg });
     req.resume();
   };
-  req.on('data', (d) => { size += d.length; if (p.bytes + size > MAX_PARTY_BYTES) fail(413, 'party storage full'); });
+  req.on('data', (d) => {
+    size += d.length;
+    if (size > MAX_FILE_BYTES) fail(413, 'file too large');
+    else if (!isVideo && p.bytes + size > MAX_PARTY_BYTES) fail(413, 'party storage full');
+  });
   req.on('error', () => fail(400, 'upload failed'));
   req.on('aborted', () => fail(400, 'upload aborted'));
   req.pipe(out);
   out.on('error', () => fail(500, 'write failed'));
-  out.on('finish', () => {
+  out.on('finish', async () => {
     if (dead) return;
-    p.bytes += size;
+    dead = true;
+    let stored = file, storedSize = size;
+    const drop = (...names) => names.forEach((n) => fs.rm(path.join(p.dir, n), { force: true }, () => {}));
+    if (isVideo) {
+      const audio = rid(8) + '.m4a';
+      const r = await extractAudio(full, path.join(p.dir, audio));
+      if (r.missing) {
+        console.warn('ffmpeg not found, keeping the video file as is');
+      } else {
+        drop(file);
+        if (r.noAudio) { drop(audio); return res.status(422).json({ error: 'no audio track in that file' }); }
+        if (!r.ok) { drop(audio); console.warn('ffmpeg failed:', r.err); return res.status(422).json({ error: "couldn't read the audio from that file" }); }
+        stored = audio;
+        try { storedSize = fs.statSync(path.join(p.dir, audio)).size; } catch { drop(audio); return res.status(500).json({ error: 'write failed' }); }
+      }
+    }
+    if (p.bytes + storedSize > MAX_PARTY_BYTES) { drop(stored); return res.status(413).json({ error: 'party storage full' }); }
+    p.bytes += storedSize;
     const id = rid(5);
     p.tracks.push({
       id,
       title: clean(req.query.title, 120) || fname.replace(/\.[^.]+$/, ''),
-      artist: clean(req.query.artist, 120), file, cover: null,
+      artist: clean(req.query.artist, 120), file: stored, cover: null,
     });
     p.last = Date.now();
     broadcast(p);
