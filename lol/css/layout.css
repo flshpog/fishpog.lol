@@ -1,0 +1,263 @@
+:root {
+    --cream: #e8c19c;
+    --dark-cream: #dab696;
+    --accent: #a3190f;
+    --dark-accent: #5e0f09;
+    --accent2: #d37c0a;
+    --dark-accent2: #8d5205;
+    --accent3: #606926;
+    --dark-accent3: #424915;
+}
+
+@font-face {
+    font-family: Lubalin;
+    src: url(../media/fonts/ITC\ Lubalin\ Graph\ Std\ Bold.otf);
+}
+
+@font-face {
+    font-family: ITC;
+    src: url(../media/fonts/ITC.ttf);
+}
+
+body, html {
+    cursor: url("../media/reg.png"), auto;
+}
+
+a, a:hover, button, button:hover {
+    cursor: url("../media/link.png"), auto;
+}
+
+body {
+    margin: 0;
+    background: var(--accent) url(../media/bg.png) no-repeat fixed;
+    background-size: cover;
+    font-family: Verdana;
+    font-size: 14px;
+}
+
+.wrapper {
+    display: flex;
+    align-items: stretch;
+    min-height: 100vh;
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    width: 500px;
+    padding: 10px;
+    box-sizing: border-box;
+    background-color: var(--cream);
+    background-image: url(../media/bg2.png);
+    background-size: 100%;
+}
+
+.main p {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    line-height: 0.96;
+    padding: 0;
+}
+
+.main h1 {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 0;
+    color: var(--accent);
+    font-family: ITC;
+    letter-spacing: 6px;
+    display: flex;
+    align-items: center; 
+    gap: 12px;  
+}
+
+.main h1::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background-color: var(--accent2);
+}
+
+.main a {
+    color: var(--accent2);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.main a:hover {
+    color: var(--dark-accent2)
+}
+
+.form {
+    zoom: 0.8;
+    margin-bottom: 10px;
+}
+
+ul {
+    margin: 0;
+}
+
+li {
+    margin: 0;
+    padding: 0;
+}
+
+strong {
+    color: var(--accent);
+}
+
+.header {
+    margin: -10px -10px 0 -10px;
+}
+
+.header img {
+    width: 100%;
+    display: block;
+}
+
+.bar {
+    width: 155px;
+    flex-shrink: 0;
+    padding-top: 232px;
+    box-sizing: border-box;
+    background: linear-gradient(90deg, var(--dark-accent3) 0%, var(--accent3) 45%, var(--accent3) 65%, var(--dark-accent3) 100%);
+    border-right: 1px solid white;
+}
+
+.bar p {
+    color: white;
+    font-family: ITC;
+    font-weight: bold;
+    font-size: 22px;
+    padding: 10px;
+    margin: 0;
+}
+
+.nav {
+    background-color: var(--cream);
+    box-shadow: inset -8px 8px 8px -4px #0000006e;
+    margin-right: 10px;
+    padding: 10px;
+    position: relative;
+    border-radius: 0px 10px 10px 0px;
+    font-family: ITC;
+    font-weight: bold;
+    font-size: 20px;
+    letter-spacing: 3px;
+    line-height: 1.5;
+}
+
+.nav a {
+    display: block;
+    text-decoration: none;
+    color: var(--accent3);
+}
+
+.nav a:hover {
+    border-left: 1px solid var(--accent);
+    padding-left: 10px;
+}
+
+.title {
+    font-family: ITC;
+    color: white;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.tiny {
+    font-size: 10px;
+    color: rgb(116, 81, 81);
+}
+
+footer {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 2px solid var(--accent2);
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+hr {
+    margin: 10px 0;
+    border: 0;
+    border-top: 2px solid var(--accent2);
+}
+
+.light {
+    color: var(--accent3);
+    font-weight: bold;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 12px;
+    background-color: white;
+}
+
+.table th,
+.table td {
+    border: 1px solid black;
+    padding: 3px;
+}
+
+.table th {
+    background-color: var(--accent);
+    color: white;
+    font-weight: normal;
+}
+
+.aboutjay {
+    float: left;
+    width: 45%;
+    margin-top: 10px;
+    shape-outside: url(../media/aboutjay.png);
+    shape-image-threshold: 0.5;
+    shape-margin: 20px;
+}
+
+.bio {
+    display: flow-root;
+}
+
+@media (max-width: 600px) {
+    .wrapper {
+        flex-direction: column-reverse;
+    }
+
+    .main {
+        width: 100%;
+        flex-grow: 1;
+    }
+
+    .header {
+        height: auto;
+    }
+
+    .bar {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(to top, var(--dark-accent3) 0%, var(--accent3) 45%, var(--accent3) 65%, var(--dark-accent3) 100%);
+    }
+
+    .nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 14px;
+        margin-right: 0;
+        border-radius: 10px;
+        font-size: 16px;
+        letter-spacing: 2px;
+    }
+
+    .nav a:hover {
+        border-left: 0;
+        padding-left: 0;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+}
