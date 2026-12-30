@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>everybody hates chris</title>
+<link rel="icon" type="image/x-icon" href="../../images/pogger.png">
+<style>
+body { margin: 40px 16px; background: #fff; color: #000; font: 16px Arial, sans-serif; text-align: center; }
+video { width: 480px; max-width: 100%; }
+input, select, button { font: inherit; }
+input { width: 70px; }
+button { touch-action: manipulation; }
+</style>
+</head>
+<body>
+<video id="vid" src="https://static.klipy.com/ii/35ccce3d852f7995dd2da910f2abd795/6c/ae/3BGmmlYr.mp4" autoplay loop muted playsinline></video>
+<p>
+  <label>bpm <input id="bpm" type="number" min="20" max="400" step="any" value="85"></label>
+  <button id="tap" type="button">tap</button>
+</p>
+<p>
+  <label>speed <select id="beats">
+    <option value="4">half</option>
+    <option value="2" selected>normal</option>
+    <option value="1">double</option>
+  </select></label>
+</p>
+<p>tap along to the song to line it up</p>
+
+<script>
+const vid = document.getElementById('vid');
+const bpmBox = document.getElementById('bpm');
+const beatsBox = document.getElementById('beats');
+const tapBtn = document.getElementById('tap');
+
+let bpm = 85;
+let start = performance.now(); // when a beat landed
+let taps = [];
+
+bpmBox.oninput = () => {
+  const n = parseFloat(bpmBox.value);
+  if (n >= 20 && n <= 400) bpm = n;
+};
+
+function tap() {
+  const now = performance.now();
+  if (taps.length && now - taps[taps.length - 1] > 2500) taps = [];
+  taps.push(now);
+  if (taps.length > 12) taps.shift();
+  start = now;
+  if (taps.length >= 4) {
+    const n = 60000 * (taps.length - 1) / (now - taps[0]);
+    if (n >= 20 && n <= 400) {
+      bpm = Math.round(n * 10) / 10;
+      bpmBox.value = bpm;
+    }
+  }
+}
+tapBtn.onpointerdown = tap;
+tapBtn.onclick = e => { if (e.detail === 0) tap(); }; // keyboard
+
+// setting playbackRate alone drifts off the beat after a while,
+// so keep nudging it towards where it should be
+function sync() {
+  const len = vid.duration;
+  if (len && !vid.seeking) {
+    const loop = beatsBox.value * 60 / bpm;
+    const rate = len / loop;
+    const want = ((performance.now() - start) / 1000 % loop) * rate;
+    let off = want - vid.currentTime;
+    if (off > len / 2) off -= len;
+    if (off < -len / 2) off += len;
+    const nudge = Math.max(-0.25, Math.min(0.25, off * 2));
+    vid.playbackRate = Math.max(0.1, Math.min(8, rate * (1 + nudge)));
+    if (vid.paused) vid.play().catch(() => {});
+  }
+}
+setInterval(sync, 50);
+</script>
+</body>
+</html>
